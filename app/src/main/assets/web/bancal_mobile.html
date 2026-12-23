@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bancal ! — Mobile</title>
+  <link rel="stylesheet" href="/style.css?v=5.12" />
+  <link rel="stylesheet" href="/css/bancal.css?v=1.0" />
+  <style>
+    body { margin: 0; overflow: hidden; background: #4e7b96; }
+  </style>
+</head>
+<body class="bancal-full-mode">
+  <div id="bancal-standalone-root"></div>
+
+  <script src="/js/matter.min.js"></script>
+  <script src="/js/bancal.js?v=1.0"></script>
+  <script>
+    (async function () {
+      const root = document.getElementById("bancal-standalone-root");
+      const resp = await fetch("/views/bancal.html");
+      root.innerHTML = await resp.text();
+
+      const params = new URLSearchParams(location.search);
+      window.myPlayerId = params.get("pid") || localStorage.getItem("partytv_pid") || null;
+
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      const ws = new WebSocket(`${proto}//${location.host}/ws`);
+      window._bancalWs = ws;
+      window.send = (obj) => {
+        if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+      };
+
+      ws.onopen = () => {
+        if (window.myPlayerId) {
+          ws.send(JSON.stringify({ type: "join", playerId: window.myPlayerId }));
+        }
+      };
+      ws.onmessage = (ev) => {
+        const data = JSON.parse(ev.data);
+        if (data.type === "lobby_state" && data.yourPlayerId) {
+          window.myPlayerId = data.yourPlayerId;
+        } else if (data.type === "bancal_state") {
+          window.BancalUI?.update(data);
+        } else if (data.type === "bancal_attack_incoming") {
+          window.BancalUI?.onAttackIncoming(data);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

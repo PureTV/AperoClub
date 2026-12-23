@@ -1,0 +1,842 @@
+{
+  "resolution": {
+    "width": 3840,
+    "height": 2160
+  },
+  "camera": {
+    "name": "cam_5_aa",
+    "location": [
+      -13.8,
+      -12.6,
+      10.2
+    ],
+    "type": "PERSP"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "x": 3540.41,
+      "y": 614.46,
+      "depth": 22.2866,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3540.41,
+        "y": 614.46
+      },
+      "name": "DÉPART",
+      "type": "corner",
+      "accents": [],
+      "z_order": 21
+    },
+    {
+      "id": 1,
+      "x": 3413.65,
+      "y": 638.95,
+      "depth": 22.051,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3413.65,
+        "y": 638.95
+      },
+      "name": "Boire 1 coup",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 22
+    },
+    {
+      "id": 2,
+      "x": 3337.72,
+      "y": 690.52,
+      "depth": 21.5274,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3337.72,
+        "y": 690.52
+      },
+      "name": "Boire 2 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 24
+    },
+    {
+      "id": 3,
+      "x": 3258.0,
+      "y": 744.66,
+      "depth": 21.0039,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3258.0,
+        "y": 744.66
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 26
+    },
+    {
+      "id": 4,
+      "x": 3174.21,
+      "y": 801.57,
+      "depth": 20.4804,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3174.21,
+        "y": 801.57
+      },
+      "name": "Bleu & Vert ne boivent pas",
+      "type": "ivory",
+      "accents": [
+        "blue",
+        "green"
+      ],
+      "z_order": 28
+    },
+    {
+      "id": 5,
+      "x": 3086.02,
+      "y": 861.46,
+      "depth": 19.9568,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3086.02,
+        "y": 861.46
+      },
+      "name": "Personne ne boit",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 30
+    },
+    {
+      "id": 6,
+      "x": 2993.08,
+      "y": 924.58,
+      "depth": 19.4333,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2993.08,
+        "y": 924.58
+      },
+      "name": "Vert boit 1 coup",
+      "type": "ivory",
+      "accents": [
+        "green"
+      ],
+      "z_order": 32
+    },
+    {
+      "id": 7,
+      "x": 2894.99,
+      "y": 991.2,
+      "depth": 18.9098,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2894.99,
+        "y": 991.2
+      },
+      "name": "Violet boit 2 coups",
+      "type": "ivory",
+      "accents": [
+        "purple"
+      ],
+      "z_order": 33
+    },
+    {
+      "id": 8,
+      "x": 2791.31,
+      "y": 1061.61,
+      "depth": 18.3862,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2791.31,
+        "y": 1061.61
+      },
+      "name": "Retour DÉPART",
+      "type": "ivory",
+      "accents": [
+        "blue"
+      ],
+      "z_order": 35
+    },
+    {
+      "id": 9,
+      "x": 2681.56,
+      "y": 1136.15,
+      "depth": 17.8627,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2681.56,
+        "y": 1136.15
+      },
+      "name": "Boire 1 coup et rejouer",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 37
+    },
+    {
+      "id": 10,
+      "x": 2565.19,
+      "y": 1215.19,
+      "depth": 17.3392,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2565.19,
+        "y": 1215.19
+      },
+      "name": "Donner 1 coup",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 39
+    },
+    {
+      "id": 11,
+      "x": 2441.56,
+      "y": 1299.15,
+      "depth": 16.8157,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2441.56,
+        "y": 1299.15
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 41
+    },
+    {
+      "id": 12,
+      "x": 2309.99,
+      "y": 1388.5,
+      "depth": 16.2921,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2309.99,
+        "y": 1388.5
+      },
+      "name": "Blanc & Jaune boivent",
+      "type": "ivory",
+      "accents": [
+        "ivory",
+        "yellow"
+      ],
+      "z_order": 43
+    },
+    {
+      "id": 13,
+      "x": 2169.68,
+      "y": 1483.79,
+      "depth": 15.7686,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2169.68,
+        "y": 1483.79
+      },
+      "name": "Donner 2 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 45
+    },
+    {
+      "id": 14,
+      "x": 2019.74,
+      "y": 1585.63,
+      "depth": 15.2451,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2019.74,
+        "y": 1585.63
+      },
+      "name": "Reculer de 3 cases",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 47
+    },
+    {
+      "id": 15,
+      "x": 1859.13,
+      "y": 1694.7,
+      "depth": 14.7215,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1859.13,
+        "y": 1694.7
+      },
+      "name": "Rouge boit 1 coup",
+      "type": "ivory",
+      "accents": [
+        "red"
+      ],
+      "z_order": 49
+    },
+    {
+      "id": 16,
+      "x": 1778.28,
+      "y": 1858.31,
+      "depth": 13.9866,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1778.28,
+        "y": 1858.31
+      },
+      "name": "ALCOOLIQUE ANONYME",
+      "type": "corner",
+      "accents": [],
+      "z_order": 51
+    },
+    {
+      "id": 17,
+      "x": 1438.6,
+      "y": 1694.7,
+      "depth": 14.7215,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1438.6,
+        "y": 1694.7
+      },
+      "name": "Bleu boit 2 coups",
+      "type": "ivory",
+      "accents": [
+        "blue"
+      ],
+      "z_order": 50
+    },
+    {
+      "id": 18,
+      "x": 1296.62,
+      "y": 1585.63,
+      "depth": 15.2451,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1296.62,
+        "y": 1585.63
+      },
+      "name": "Vos voisins boivent",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 48
+    },
+    {
+      "id": 19,
+      "x": 1164.06,
+      "y": 1483.79,
+      "depth": 15.7686,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1164.06,
+        "y": 1483.79
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 46
+    },
+    {
+      "id": 20,
+      "x": 1040.02,
+      "y": 1388.5,
+      "depth": 16.2921,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1040.02,
+        "y": 1388.5
+      },
+      "name": "Boire 1 coup & avancer 4",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 44
+    },
+    {
+      "id": 21,
+      "x": 923.71,
+      "y": 1299.15,
+      "depth": 16.8157,
+      "in_frame": true,
+      "building_slot": {
+        "x": 923.71,
+        "y": 1299.15
+      },
+      "name": "Blanc & Bleu boivent",
+      "type": "ivory",
+      "accents": [
+        "ivory",
+        "blue"
+      ],
+      "z_order": 42
+    },
+    {
+      "id": 22,
+      "x": 814.41,
+      "y": 1215.19,
+      "depth": 17.3392,
+      "in_frame": true,
+      "building_slot": {
+        "x": 814.41,
+        "y": 1215.19
+      },
+      "name": "Avancer de 2 ou 4 cases",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 40
+    },
+    {
+      "id": 23,
+      "x": 711.53,
+      "y": 1136.15,
+      "depth": 17.8627,
+      "in_frame": true,
+      "building_slot": {
+        "x": 711.53,
+        "y": 1136.15
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 38
+    },
+    {
+      "id": 24,
+      "x": 614.5,
+      "y": 1061.61,
+      "depth": 18.3862,
+      "in_frame": true,
+      "building_slot": {
+        "x": 614.5,
+        "y": 1061.61
+      },
+      "name": "Choisir qui boit 3 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 36
+    },
+    {
+      "id": 25,
+      "x": 522.85,
+      "y": 991.2,
+      "depth": 18.9098,
+      "in_frame": true,
+      "building_slot": {
+        "x": 522.85,
+        "y": 991.2
+      },
+      "name": "Trinquer 2 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 34
+    },
+    {
+      "id": 26,
+      "x": 512.53,
+      "y": 913.47,
+      "depth": 19.5042,
+      "in_frame": true,
+      "building_slot": {
+        "x": 512.53,
+        "y": 913.47
+      },
+      "name": "BONNE DESCENTE",
+      "type": "corner",
+      "accents": [],
+      "z_order": 31
+    },
+    {
+      "id": 27,
+      "x": 615.38,
+      "y": 827.43,
+      "depth": 20.251,
+      "in_frame": true,
+      "building_slot": {
+        "x": 615.38,
+        "y": 827.43
+      },
+      "name": "Blanc & Violet boivent",
+      "type": "ivory",
+      "accents": [
+        "ivory",
+        "purple"
+      ],
+      "z_order": 29
+    },
+    {
+      "id": 28,
+      "x": 764.58,
+      "y": 769.24,
+      "depth": 20.7745,
+      "in_frame": true,
+      "building_slot": {
+        "x": 764.58,
+        "y": 769.24
+      },
+      "name": "Violet & Jaune boivent 2",
+      "type": "ivory",
+      "accents": [
+        "purple",
+        "yellow"
+      ],
+      "z_order": 27
+    },
+    {
+      "id": 29,
+      "x": 906.45,
+      "y": 713.92,
+      "depth": 21.298,
+      "in_frame": true,
+      "building_slot": {
+        "x": 906.45,
+        "y": 713.92
+      },
+      "name": "Bleu & Vert boivent",
+      "type": "ivory",
+      "accents": [
+        "blue",
+        "green"
+      ],
+      "z_order": 25
+    },
+    {
+      "id": 30,
+      "x": 1041.51,
+      "y": 661.24,
+      "depth": 21.8215,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1041.51,
+        "y": 661.24
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 23
+    },
+    {
+      "id": 31,
+      "x": 1170.24,
+      "y": 611.04,
+      "depth": 22.3451,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1170.24,
+        "y": 611.04
+      },
+      "name": "Boire 1 verre entier",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 20
+    },
+    {
+      "id": 32,
+      "x": 1293.08,
+      "y": 563.13,
+      "depth": 22.8686,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1293.08,
+        "y": 563.13
+      },
+      "name": "Bleu & Jaune boivent",
+      "type": "ivory",
+      "accents": [
+        "blue",
+        "yellow"
+      ],
+      "z_order": 19
+    },
+    {
+      "id": 33,
+      "x": 1410.42,
+      "y": 517.37,
+      "depth": 23.3921,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1410.42,
+        "y": 517.37
+      },
+      "name": "Reculer de 2 cases",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 17
+    },
+    {
+      "id": 34,
+      "x": 1522.62,
+      "y": 473.61,
+      "depth": 23.9157,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1522.62,
+        "y": 473.61
+      },
+      "name": "Retour dernière position",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 15
+    },
+    {
+      "id": 35,
+      "x": 1630.02,
+      "y": 431.73,
+      "depth": 24.4392,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1630.02,
+        "y": 431.73
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 13
+    },
+    {
+      "id": 36,
+      "x": 1732.91,
+      "y": 391.6,
+      "depth": 24.9627,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1732.91,
+        "y": 391.6
+      },
+      "name": "Avancer de 1 ou 6 cases",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 11
+    },
+    {
+      "id": 37,
+      "x": 1831.57,
+      "y": 353.12,
+      "depth": 25.4863,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1831.57,
+        "y": 353.12
+      },
+      "name": "Vos voisins boivent 2",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 9
+    },
+    {
+      "id": 38,
+      "x": 1926.26,
+      "y": 316.19,
+      "depth": 26.0098,
+      "in_frame": true,
+      "building_slot": {
+        "x": 1926.26,
+        "y": 316.19
+      },
+      "name": "Bleu Rouge Vert ne boivent pas",
+      "type": "ivory",
+      "accents": [
+        "blue",
+        "red",
+        "green"
+      ],
+      "z_order": 7
+    },
+    {
+      "id": 39,
+      "x": 2017.22,
+      "y": 280.72,
+      "depth": 26.5333,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2017.22,
+        "y": 280.72
+      },
+      "name": "Voisin gauche boit 2 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 5
+    },
+    {
+      "id": 40,
+      "x": 2104.65,
+      "y": 246.62,
+      "depth": 27.0568,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2104.65,
+        "y": 246.62
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 3
+    },
+    {
+      "id": 41,
+      "x": 2188.77,
+      "y": 213.81,
+      "depth": 27.5804,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2188.77,
+        "y": 213.81
+      },
+      "name": "Rouge & Vert ne boivent pas",
+      "type": "ivory",
+      "accents": [
+        "red",
+        "green"
+      ],
+      "z_order": 1
+    },
+    {
+      "id": 42,
+      "x": 2309.74,
+      "y": 198.86,
+      "depth": 27.7984,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2309.74,
+        "y": 198.86
+      },
+      "name": "BISTRO",
+      "type": "corner",
+      "accents": [],
+      "z_order": 0
+    },
+    {
+      "id": 43,
+      "x": 2413.23,
+      "y": 213.81,
+      "depth": 27.5804,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2413.23,
+        "y": 213.81
+      },
+      "name": "Voisin droite boit 2 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 2
+    },
+    {
+      "id": 44,
+      "x": 2512.09,
+      "y": 246.62,
+      "depth": 27.0568,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2512.09,
+        "y": 246.62
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 4
+    },
+    {
+      "id": 45,
+      "x": 2614.86,
+      "y": 280.72,
+      "depth": 26.5333,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2614.86,
+        "y": 280.72
+      },
+      "name": "Jaune Bleu Violet ne boivent pas",
+      "type": "ivory",
+      "accents": [
+        "yellow",
+        "blue",
+        "purple"
+      ],
+      "z_order": 6
+    },
+    {
+      "id": 46,
+      "x": 2721.75,
+      "y": 316.19,
+      "depth": 26.0098,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2721.75,
+        "y": 316.19
+      },
+      "name": "Tout le monde boit sauf vous",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 8
+    },
+    {
+      "id": 47,
+      "x": 2833.04,
+      "y": 353.12,
+      "depth": 25.4863,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2833.04,
+        "y": 353.12
+      },
+      "name": "Rouge & Vert boivent",
+      "type": "ivory",
+      "accents": [
+        "red",
+        "green"
+      ],
+      "z_order": 10
+    },
+    {
+      "id": 48,
+      "x": 2949.0,
+      "y": 391.6,
+      "depth": 24.9627,
+      "in_frame": true,
+      "building_slot": {
+        "x": 2949.0,
+        "y": 391.6
+      },
+      "name": "CARTES",
+      "type": "card",
+      "accents": [],
+      "z_order": 12
+    },
+    {
+      "id": 49,
+      "x": 3069.93,
+      "y": 431.73,
+      "depth": 24.4392,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3069.93,
+        "y": 431.73
+      },
+      "name": "Changer place avec dernier",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 14
+    },
+    {
+      "id": 50,
+      "x": 3196.14,
+      "y": 473.61,
+      "depth": 23.9157,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3196.14,
+        "y": 473.61
+      },
+      "name": "Reculer de 6 cases",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 16
+    },
+    {
+      "id": 51,
+      "x": 3328.01,
+      "y": 517.37,
+      "depth": 23.3921,
+      "in_frame": true,
+      "building_slot": {
+        "x": 3328.01,
+        "y": 517.37
+      },
+      "name": "Boire 2 coups",
+      "type": "ivory",
+      "accents": [],
+      "z_order": 18
+    }
+  ]
+}

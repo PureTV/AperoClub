@@ -1,0 +1,110 @@
+﻿    <section id="screen-casse" class="screen casse-mobile-screen">
+      <div class="casse-m-header">
+        <div class="casse-m-brand">
+          <div class="casse-m-title">CASSE <span>ROYAL</span></div>
+          <div class="casse-m-vault-row">
+            <div id="casse-m-round" class="casse-m-sub">MANCHE 1/4 • VERROUS 0/4</div>
+            <div class="casse-m-progress-track">
+              <div id="casse-m-progress-fill" class="casse-m-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="casse-m-hdr-right">
+          <button class="rules-help-btn rules-theme-casse" type="button" data-rules-game="casse_royal" aria-label="Règles Casse Royal">?</button>
+          <span id="casse-m-timer-pill" class="casse-m-timer-pill hidden">25s</span>
+          <button id="btn-casse-return-lobby" class="pk-salon-btn hidden" type="button">Salon</button>
+        </div>
+      </div>
+
+      <!-- Classified Role Peek Button (zero layout jump: opens centered overlay) -->
+      <div id="casse-role-wrap" class="casse-m-role-wrap">
+        <button id="btn-casse-role" class="casse-role-hold-btn" type="button">
+          <img src="/tv/tex/casse_card_back.jpg" class="casse-role-mini-back" alt="" />
+          <div class="casse-role-btn-copy">
+            <strong>MON RÔLE SECRET</strong>
+            <span>Toucher ou maintenir pour ouvrir</span>
+          </div>
+          <span class="casse-role-eye-pill">VOIR</span>
+        </button>
+      </div>
+
+      <!-- Classified Role Overlay Modal -->
+      <div id="casse-role-badge" class="casse-role-modal hidden" role="dialog" aria-modal="true">
+        <div id="casse-role-dialog" class="casse-role-badge">
+          <img id="casse-role-art" src="/tv/tex/casse_role_braqueur.jpg" class="casse-role-art" alt="Rôle" />
+          <div class="casse-role-overlay">
+            <div id="casse-role-title" class="casse-role-title">BRAQUEUR</div>
+            <div id="casse-role-desc" class="casse-role-desc">Débloque tous les Verrous Verts avant la fin !</div>
+            <button id="btn-casse-role-close" class="casse-role-close-btn" type="button">Masquer le dossier</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Observation Countdown -->
+      <div id="casse-obs-box" class="casse-m-card casse-obs-card hidden">
+        <div class="casse-obs-head">
+          <span>OBSERVATION DES TERMINAUX</span>
+          <span id="casse-obs-sec" class="casse-obs-sec">15s</span>
+        </div>
+        <div class="casse-obs-bar-bg">
+          <div id="casse-obs-bar" class="casse-obs-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Disconnect Pause -->
+      <div id="casse-pause-box" class="casse-m-card casse-pause-card hidden">
+        <div class="casse-pause-badge">BRAQUAGE EN PAUSE</div>
+        <div id="casse-pause-msg" class="casse-pause-msg">Un joueur est hors ligne...</div>
+        <button id="btn-casse-force-resume" class="casse-resume-btn hidden" type="button">Reprendre sans attendre</button>
+      </div>
+
+      <!-- Phase Status Banner -->
+      <div id="casse-status-box" class="casse-m-card casse-status-card">
+        <div id="casse-status-inner" class="casse-status-inner">
+          <img id="casse-status-decryptor" src="/tv/tex/casse_decryptor.png" class="casse-status-dec hidden" alt="" />
+          <div id="casse-m-status" class="casse-m-status">En attente...</div>
+        </div>
+      </div>
+
+      <!-- Live Players Strip -->
+      <div id="casse-players-box" class="casse-m-card">
+        <div class="casse-m-section-head">
+          <span class="casse-m-section-title">ÉQUIPE EN SALLE</span>
+          <span id="casse-m-turns-hint" class="casse-m-section-hint"></span>
+        </div>
+        <div id="casse-players-strip" class="casse-players-strip"></div>
+      </div>
+
+      <!-- Hack Target Terminal Cards (when holding Decryptor) -->
+      <div id="casse-action-box" class="casse-m-card casse-action-card hidden">
+        <div class="casse-m-section-head">
+          <span class="casse-m-section-title" style="color:#00e676">DÉCRYPTEUR ACTIF — PIRATE UN TERMINAL</span>
+        </div>
+        <div id="casse-targets-list" class="casse-targets-list"></div>
+      </div>
+
+      <!-- My Illustrated Terminal Cards -->
+      <div id="casse-my-cards-box" class="casse-m-card">
+        <div class="casse-m-section-head">
+          <span class="casse-m-section-title">MES TERMINAUX</span>
+          <span id="casse-my-cards-hint" class="casse-m-section-hint">Mémorise tes câbles</span>
+        </div>
+        <div id="casse-my-cards-summary" class="casse-my-summary hidden"></div>
+        <div id="casse-my-cards" class="casse-my-cards"></div>
+      </div>
+
+      <!-- Game Over -->
+      <div id="casse-gameover-box" class="casse-m-card casse-go-card center hidden">
+        <img id="casse-go-badge" src="/tv/tex/casse_badge_braqueurs.png" class="casse-go-badge" alt="" />
+        <div id="casse-go-camp" class="casse-go-camp">VICTOIRE DES BRAQUEURS</div>
+        <h2 id="casse-go-title" class="casse-go-title">FIN DU BRAQUAGE</h2>
+        <p id="casse-go-reason" class="casse-go-reason"></p>
+        <div id="casse-go-gage" class="casse-go-gage hidden"></div>
+        <div id="casse-go-roles" class="casse-go-roles"></div>
+        <p id="casse-go-wait" class="muted hidden" style="margin:10px 0 0;font-size:12px;">En attente de l'hôte...</p>
+        <div id="casse-go-host" class="btn-row hidden" style="margin-top:12px;">
+          <button id="btn-casse-replay" class="btn btn-primary" type="button">Rejouer</button>
+          <button id="btn-casse-go-lobby" class="btn btn-outline" type="button">Salon</button>
+        </div>
+      </div>
+    </section>

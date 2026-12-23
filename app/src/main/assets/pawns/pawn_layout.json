@@ -1,0 +1,44 @@
+{
+  "sprite_size": {
+    "width": 512,
+    "height": 640
+  },
+  "cameras": {
+    "cam_0": {
+      "selfie_center": {
+        "x": 256.0,
+        "y": 278.03
+      },
+      "selfie_radius_px": 123.7
+    },
+    "cam_1": {
+      "selfie_center": {
+        "x": 256.0,
+        "y": 277.96
+      },
+      "selfie_radius_px": 106.73
+    },
+    "cam_2": {
+      "selfie_center": {
+        "x": 256.0,
+        "y": 278.03
+      },
+      "selfie_radius_px": 123.7
+    },
+    "cam_3": {
+      "selfie_center": {
+        "x": 256.0,
+        "y": 277.96
+      },
+      "selfie_radius_px": 119.65
+    }
+  },
+  "colors": [
+    "purple",
+    "yellow",
+    "red",
+    "blue",
+    "green",
+    "white"
+  ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drunkopoly</title>
+  <link rel="stylesheet" href="/tv/tv.css" />
+</head>
+<body>
+  <div id="viewport">
+    <!-- LAYER 1: 2.5D Perspective Camera & Large-Format Board -->
+    <div id="perspective-stage">
+      <div id="camera-world">
+        <div id="board-stage">
+          <div id="board-grid"></div>
+          <div id="center-arena">
+            <div id="dice-wrapper" class="dice-wrapper">
+              <div id="dice-stage" class="dice-stage">
+                <div class="dice-contact-coaster"></div>
+                <img id="tv-die-3d-img" class="tv-die-3d-img" src="/tv/tex/die_3d_5.png" alt="Dé" />
+              </div>
+            </div>
+          </div>
+          <div id="pawns-layer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAYER 2: Fixed Screen-Space Top HUD & Top Status Toast -->
+    <div id="tv-hud-top">
+      <div class="logo-block">
+        <span id="round-badge" class="round-badge">Manche 1</span>
+      </div>
+      <div id="players-strip" class="players-strip"></div>
+      <div id="turn-pill" class="turn-pill hidden">
+        <div id="turn-avatar" class="turn-avatar"></div>
+        <span id="turn-name">Tour de ...</span>
+      </div>
+    </div>
+
+    <div id="hud-bottom-toast">
+      <div id="status-pill" class="status-pill hidden">En attente...</div>
+    </div>
+
+    <!-- LAYER 4: Zoom Carte / Card Reveal Overlay -->
+    <div id="zoom-overlay" class="hidden">
+      <!-- Mode A: Zoomed Landed Tile Event Card -->
+      <div id="tile-zoom-card" class="hidden">
+        <div id="tz-art" class="tz-art">
+          <div id="tz-gems" class="tz-gems"></div>
+          <div id="tz-badge" class="tz-badge">ACTION</div>
+        </div>
+        <div class="tz-body">
+          <div id="tz-players" class="tz-players"></div>
+          <div id="tz-title" class="tz-title">Titre</div>
+          <div id="tz-rule" class="tz-rule">Règle complète</div>
+        </div>
+      </div>
+
+      <!-- Mode B: 3D Flipping Classic French Playing Card -->
+      <div id="card-reveal-wrap" class="hidden">
+        <div id="card-stage" class="card-stage">
+          <div id="flip-card" class="flip-card">
+            <div class="card-face card-back">
+              <div class="card-back-pattern"></div>
+            </div>
+            <div class="card-face card-front">
+              <div id="card-corner-top" class="card-corner">
+                <span class="c-rank">A</span>
+                <span class="c-suit">♥</span>
+              </div>
+              <div id="card-center-art" class="card-center-art"></div>
+              <div id="card-corner-bottom" class="card-corner bottom">
+                <span class="c-rank">A</span>
+                <span class="c-suit">♥</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="card-rule-banner" class="card-rule-banner">
+          <div id="card-title-fr" class="card-title-fr">Roi de Cœur</div>
+          <div id="card-rule-fr" class="card-rule-fr">Règle</div>
+        </div>
+        <div id="card-players" class="tz-players"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/tv/drunkopoly3d.js"></script>
+</body>
+</html>

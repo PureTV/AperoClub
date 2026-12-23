@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #1b0908;
+  color: #f7f1e3;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+#tv-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#poker-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#poker-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.folded-seat {
+  opacity: 0.48;
+}
+
+#winner-banner {
+  position: absolute;
+  left: 50%;
+  top: 23%;
+  transform: translateX(-50%);
+  padding: 16px 40px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(46, 20, 11, 0.96), rgba(20, 8, 5, 0.98));
+  border: 2.5px solid #f2d279;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.85), 0 0 32px rgba(242, 210, 121, 0.45);
+  text-align: center;
+  z-index: 30;
+}
+
+#winner-title {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: #f7cf73;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+#winner-sub {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff6e5;
+  margin-top: 4px;
+}
+
+#waiting-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 6, 5, 0.72);
+  z-index: 40;
+}
+
+.waiting-card {
+  padding: 40px 64px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #33180f, #180a06);
+  border: 2px solid #d4a853;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.waiting-card h1 {
+  font-family: Georgia, serif;
+  font-size: 46px;
+  color: #f7cf73;
+  letter-spacing: 3px;
+}
+
+.waiting-card p {
+  font-size: 21px;
+  color: #dfcbb0;
+  margin-top: 12px;
+}
+
+.hidden {
+  display: none !important;
+}

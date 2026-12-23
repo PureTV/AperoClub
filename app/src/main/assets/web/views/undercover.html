@@ -1,0 +1,78 @@
+﻿    <section id="screen-undercover" class="screen uc-mobile-screen">
+      <div class="uc-m-header">
+        <div>
+          <div class="uc-m-title">UNDER<span>COVER</span></div>
+          <div id="uc-m-sub" class="uc-m-sub">DOSSIER AGENT • MISSION #1 • TOUR 1</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="rules-help-btn rules-theme-uc" type="button" data-rules-game="undercover" aria-label="Règles Undercover">?</button>
+          <button id="btn-uc-return-lobby" class="pk-salon-btn hidden" type="button">Salon</button>
+        </div>
+      </div>
+
+      <!-- Hold-to-Reveal Secret Dossier -->
+      <div id="uc-secret-card" class="uc-secret-card" role="button" tabindex="0">
+        <div class="uc-secret-top-row">
+          <div class="uc-secret-seal">CONFIDENTIEL</div>
+          <span class="uc-secret-ref">DOSSIER CLASSIFIÉ</span>
+        </div>
+        <div class="uc-wax-ring" aria-hidden="true"></div>
+        <div id="uc-secret-value" class="uc-secret-value hidden">MOT</div>
+        <div id="uc-secret-hint" class="uc-secret-hint">Maintiens appuyé sur le sceau pour révéler ton mot</div>
+      </div>
+
+      <!-- Briefing Ready -->
+      <div id="uc-m-briefing" class="uc-panel center hidden">
+        <p class="uc-panel-note">Mémorise ton mot de code puis confirme ta prise de poste.</p>
+        <button id="btn-uc-ready" class="uc-btn-confirm" type="button">Je suis prêt</button>
+      </div>
+
+      <!-- Clue Input -->
+      <div id="uc-m-clue-box" class="uc-panel hidden">
+        <h3 class="uc-panel-heading">Donne ton indice verbal</h3>
+        <p class="uc-panel-note">Écris un seul mot ou une courte expression (max 28 caractères).</p>
+        <input id="uc-clue-input" type="text" maxlength="28" placeholder="Ton indice..." autocomplete="off" />
+        <p id="uc-clue-error" class="hidden" style="color:#ff7b82;font-size:12px;margin:6px 0 0;"></p>
+        <button id="btn-uc-send-clue" class="uc-btn-confirm" style="margin-top:10px;" type="button">Transmettre l'indice</button>
+      </div>
+
+      <!-- Vote Panel -->
+      <div id="uc-m-vote-box" class="uc-panel hidden">
+        <h3 class="uc-panel-heading">Vote d'élimination</h3>
+        <p class="uc-panel-note">Désigne l'agent suspect à éliminer :</p>
+        <div id="uc-vote-list" class="choice-list"></div>
+      </div>
+
+      <!-- Mr. White Guess -->
+      <div id="uc-m-mrwhite-box" class="uc-panel hidden">
+        <h3 class="uc-panel-heading" style="color:#ff8a90;">Interception — Dernière chance !</h3>
+        <p class="uc-panel-note">Devine le mot exact des Civils pour voler la victoire :</p>
+        <input id="uc-mw-input" type="text" maxlength="32" placeholder="Mot des Civils..." autocomplete="off" />
+        <button id="btn-uc-send-mw" class="uc-btn-confirm" style="margin-top:10px;" type="button">Valider ma réponse</button>
+      </div>
+
+      <!-- Status / Wait -->
+      <div id="uc-m-wait" class="uc-panel center hidden">
+        <p id="uc-m-wait-msg" class="uc-panel-note" style="margin:0;">En attente...</p>
+      </div>
+
+      <!-- Game Over -->
+      <div id="uc-m-gameover" class="uc-panel center hidden">
+        <div id="uc-m-go-badge" class="uc-go-camp-pill">RAPPORT FINAL</div>
+        <h2 id="uc-m-go-title" style="color:#f3d078;font-family:Georgia,serif;margin:8px 0 6px;">Fin de mission</h2>
+        <div id="uc-m-go-words" class="uc-go-words-grid"></div>
+        <div id="uc-m-go-roles" class="uc-go-roles-list"></div>
+        <div id="uc-m-go-host-actions" class="btn-row hidden">
+          <button id="btn-uc-next-mission" class="uc-btn-confirm" type="button">Nouvelle mission</button>
+          <button id="btn-uc-go-lobby" class="uc-btn-salon" type="button">Salon</button>
+        </div>
+      </div>
+
+      <!-- Live Clue Board -->
+      <div id="uc-m-clues-board" class="uc-panel">
+        <div class="uc-board-title">CARNET DES INDICES</div>
+        <div id="uc-m-clues-list" class="player-list"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: SOLO (Néon Club 2026) -->

@@ -1,0 +1,140 @@
+<section id="screen-picasso" class="screen pic-mobile-screen">
+  <!-- Ultra-thin Top Bar (Zero bulky logo) -->
+  <header class="pic-m-topbar">
+    <div id="pic-m-player-pill" class="pic-m-player-pill">
+      <span id="pic-m-round">MANCHE 1</span>
+      <span class="pic-m-dot">•</span>
+      <span id="pic-m-name" class="pic-m-name-hl">JOUEUR</span>
+      <span id="pic-m-pts">(0 PTS)</span>
+    </div>
+    <div class="pic-m-top-right">
+      <button class="rules-help-btn pic-rules-help-btn" type="button" data-rules-game="picasso" aria-label="Règles Picasso de Wish">?</button>
+      <div id="pic-m-timer-pill" class="pic-m-timer-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span id="pic-m-timer-val">60s</span>
+      </div>
+      <button id="btn-pic-top-send" class="pic-m-send-top hidden" type="button">
+        <span>ENVOYER</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <div id="pic-m-banner" class="pic-m-banner">
+    <span id="pic-m-banner-label">À DESSINER :</span>
+    <strong id="pic-m-banner-value">« ... »</strong>
+  </div>
+
+  <!-- SUBVIEW 1: WRITE INITIAL PROMPT (Mode Classique uniquement) -->
+  <div id="pic-view-write" class="pic-view-panel hidden">
+    <div class="pic-write-card">
+      <div class="pic-studio-emblem">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+      </div>
+      <div class="pic-write-title">Invente une phrase drôle !</div>
+      <p class="pic-write-sub">Un autre joueur devra dessiner ton idée au doigt.</p>
+      <textarea id="pic-write-input" class="pic-write-textarea" rows="3" maxlength="90" placeholder="Ex : Un vampire chez le dentiste..."></textarea>
+      <div class="pic-inspo-row">
+        <button type="button" class="pic-inspo-chip" data-idea="Un chat DJ en boîte de nuit">Chat DJ</button>
+        <button type="button" class="pic-inspo-chip" data-idea="Un dinosaure qui fait du roller">Dino en roller</button>
+        <button type="button" class="pic-inspo-chip" data-idea="Une pizza qui fait du surf">Pizza surfeuse</button>
+        <button type="button" class="pic-inspo-chip" data-idea="Un robot qui danse la salsa">Robot danseur</button>
+      </div>
+      <div id="pic-write-err" class="pic-err-msg hidden"></div>
+      <div class="pic-write-actions">
+        <button id="btn-pic-random" class="pic-btn-random" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
+          <span>Idée au hasard</span>
+        </button>
+      </div>
+    </div>
+    <button id="btn-pic-submit-prompt" class="pic-btn-green-full" type="button">
+      <span>VALIDER MON IDÉE</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </button>
+  </div>
+
+  <!-- SUBVIEW 2: DRAW ON CANVAS -->
+  <div id="pic-view-draw" class="pic-view-panel hidden">
+    <div id="pic-canvas-shell" class="pic-canvas-shell">
+      <canvas id="pic-draw-canvas"></canvas>
+    </div>
+
+    <!-- Single Compact Bottom Toolbar -->
+    <div class="pic-toolbar">
+      <div id="pic-color-dots" class="pic-color-dots">
+        <button type="button" class="pic-cdot active" data-col="#EF4444" style="background:#EF4444" aria-label="Rouge"></button>
+        <button type="button" class="pic-cdot" data-col="#FACC15" style="background:#FACC15" aria-label="Jaune"></button>
+        <button type="button" class="pic-cdot" data-col="#22C55E" style="background:#22C55E" aria-label="Vert"></button>
+        <button type="button" class="pic-cdot" data-col="#06B6D4" style="background:#06B6D4" aria-label="Cyan"></button>
+        <button type="button" class="pic-cdot" data-col="#A855F7" style="background:#A855F7" aria-label="Violet"></button>
+        <button type="button" class="pic-cdot pic-cdot-black" data-col="#111827" style="background:#111827" aria-label="Noir"></button>
+      </div>
+      <span class="pic-tb-sep"></span>
+      <div id="pic-size-dots" class="pic-size-dots">
+        <button type="button" class="pic-sdot" data-size="4" aria-label="Fin"><span style="width:5px;height:5px"></span></button>
+        <button type="button" class="pic-sdot active" data-size="10" aria-label="Moyen"><span style="width:9px;height:9px"></span></button>
+        <button type="button" class="pic-sdot" data-size="18" aria-label="Épais"><span style="width:14px;height:14px"></span></button>
+      </div>
+      <span class="pic-tb-sep"></span>
+      <div class="pic-tool-btns">
+        <button id="btn-pic-eraser" class="pic-tool-btn" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L11.4 20"/></svg>
+          <span>GOMME</span>
+        </button>
+        <button id="btn-pic-undo" class="pic-tool-btn" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          <span>ANNULER</span>
+        </button>
+        <button id="btn-pic-clear" class="pic-tool-btn" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          <span>EFFACER</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBVIEW 3: GUESS THE DRAWING -->
+  <div id="pic-view-guess" class="pic-view-panel hidden">
+    <div class="pic-guess-card">
+      <div id="pic-guess-author" class="pic-guess-author">DESSIN DE ...</div>
+      <img id="pic-guess-img" class="pic-guess-img" alt="Dessin à deviner" />
+    </div>
+    <div class="pic-guess-form">
+      <div class="pic-guess-input-wrap">
+        <svg class="pic-guess-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <input id="pic-guess-input" type="text" maxlength="90" placeholder="Écris ce que tu vois..." autocomplete="off" />
+      </div>
+      <button id="btn-pic-submit-guess" class="pic-btn-green-full" type="button">
+        <span>VALIDER MA RÉPONSE</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- SUBVIEW 4: WAIT / REVEAL VOTE / GAME OVER -->
+  <div id="pic-view-wait" class="pic-view-panel hidden">
+    <div class="pic-wait-card">
+      <div id="pic-wait-emblem" class="pic-studio-emblem">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div id="pic-wait-title" class="pic-wait-title">C'est envoyé !</div>
+      <p id="pic-wait-sub" class="pic-wait-sub">Regarde l'écran TV en attendant les autres joueurs...</p>
+      <div id="pic-reveal-vote-box" class="pic-reveal-vote-box hidden"></div>
+      <div id="pic-standings-box" class="pic-standings-box hidden"></div>
+      <div id="pic-host-reveal-bar" class="pic-host-reveal-bar hidden">
+        <div class="pic-host-label">CONTRÔLES HÔTE (TV)</div>
+        <button id="btn-pic-rev-next" class="pic-host-btn" type="button">Étape suivante</button>
+        <button id="btn-pic-rev-chain" class="pic-host-btn" type="button">Chaîne suivante</button>
+        <button id="btn-pic-rev-auto" class="pic-host-btn secondary" type="button" style="flex-basis:100%;">Défilement auto : Actif</button>
+      </div>
+      <div id="pic-gameover-bar" class="pic-host-reveal-bar hidden">
+        <button id="btn-pic-play-again" class="pic-btn-green-full" type="button">REJOUER UNE PARTIE</button>
+        <button id="btn-pic-return-lobby" class="pic-host-btn secondary" type="button" style="width:100%;margin-top:4px;">Retour au salon</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="pic-m-footer" class="pic-m-footer">Dessine librement avec ton doigt • Envoi auto à 0s</footer>
+</section>

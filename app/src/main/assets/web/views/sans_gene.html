@@ -1,0 +1,145 @@
+<section id="screen-sans-gene" class="screen sg-mobile-screen">
+  <!-- TOP PLAYER & ROUND HEADER -->
+  <header class="sg-m-topbar">
+    <div class="sg-m-player">
+      <div class="sg-m-av-wrap">
+        <img id="sg-m-avatar" class="sg-m-av" src="/tv/tex/avatar_1.jpg" alt="" />
+      </div>
+      <div class="sg-m-pmeta">
+        <div id="sg-m-name" class="sg-m-pname">JOUEUR</div>
+        <div class="sg-m-pbadges">
+          <div id="sg-m-score" class="sg-m-pscore">0 / 7 PTS</div>
+          <span id="sg-m-patron-tag" class="sg-m-patron-tag hidden">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="#f6dc86" aria-hidden="true"><path d="M3 18h18v2H3v-2zm0-2L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 9H3z"/></svg>
+            PATRON
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="sg-m-right">
+      <button class="rules-help-btn" type="button" data-rules-game="sans_gene" aria-label="Règles Sans Gêne">?</button>
+      <div id="sg-m-round-pill" class="sg-m-round-pill">MANCHE 1</div>
+      <div id="sg-m-timer-pill" class="sg-m-timer-pill hidden">45s</div>
+      <button id="btn-sg-return-lobby" class="sg-m-salon-btn hidden" type="button">Salon</button>
+    </div>
+  </header>
+
+  <!-- GOLD DIVIDER WITH SERIF SANS GÊNE EMBLEM -->
+  <div class="sg-m-divider">
+    <span class="sg-m-brand-pill">SANS GÊNE</span>
+  </div>
+
+  <!-- BLACK CARD REMINDER (hidden on GAME_OVER) -->
+  <div id="sg-m-black-card" class="sg-m-black-card">
+    <div class="sg-m-black-deco">
+      <p id="sg-m-black-text" class="sg-m-black-text">Chargement de la phrase...</p>
+    </div>
+  </div>
+
+  <!-- GUIDANCE RIBBON ABOVE CARDS -->
+  <div id="sg-m-guidance" class="sg-m-guidance hidden">
+    <div class="sg-m-guidance-left">
+      <svg id="sg-m-guidance-crown" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="#f6dc86" aria-hidden="true"><path d="M3 18h18v2H3v-2zm0-2L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 9H3z"/></svg>
+      <span id="sg-m-guidance-text">CHOISIS TA MEILLEURE CARTE</span>
+    </div>
+    <button id="btn-sg-free-toggle" class="sg-m-free-pill hidden" type="button">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f6dc86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Carte Libre</span>
+    </button>
+  </div>
+
+  <!-- MAIN SCROLLABLE INTERACTIVE STAGE -->
+  <div id="sg-m-stage" class="sg-m-stage">
+    <!-- PLAYER HAND LIST -->
+    <div id="sg-m-hand-wrap" class="sg-m-card-list hidden"></div>
+
+    <!-- CUSTOM FREE CARD IVORY PLAYING CARD EDITOR -->
+    <div id="sg-m-free-box" class="sg-m-free-editor-wrap hidden">
+      <div class="sg-m-free-top-actions">
+        <span class="sg-m-free-kicker-title">ÉCRIS TA RÉPONSE · 1× / PARTIE</span>
+        <button id="btn-sg-free-back" class="sg-m-free-back" type="button">Mes cartes</button>
+      </div>
+      <div class="sg-m-white-card free-card-editor selected">
+        <div class="sg-m-card-inner sg-m-free-card-inner">
+          <span class="sg-m-card-kicker">CARTE BLANCHE LIBRE</span>
+          <textarea id="sg-m-free-input" class="sg-m-free-textarea" maxlength="85" rows="3" placeholder="Écris ta pire punchline sans gêne…" autocomplete="off"></textarea>
+          <span id="sg-m-free-count" class="sg-m-free-count">0 / 85</span>
+        </div>
+      </div>
+      <div class="sg-m-free-hint-pill">Ta réponse apparaîtra anonyme sur la TV face aux autres joueurs.</div>
+      <div id="sg-m-free-err" class="sg-m-error hidden"></div>
+    </div>
+
+    <!-- PATRON / REVEAL WAITING CARD -->
+    <div id="sg-m-patron-wait" class="sg-m-status-card hidden">
+      <div class="sg-m-status-deco">
+        <div class="sg-m-crown-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#f6dc86" aria-hidden="true">
+            <path d="M3 18h18v2H3v-2zm0-2L2 7l5.5 4.5L12 4l4.5 7.5L22 7l-1 9H3z"/>
+          </svg>
+        </div>
+        <div class="sg-m-status-title">TU ES LE PATRON !</div>
+        <p id="sg-m-patron-wait-sub" class="sg-m-status-sub">Les autres joueurs choisissent leur meilleure carte…</p>
+        <div id="sg-m-patron-counter" class="sg-m-progress-pill">0 / 0 cartes reçues</div>
+        <div id="sg-m-patron-roster" class="sg-m-roster-chips"></div>
+      </div>
+    </div>
+
+    <!-- PLAYER SUBMITTED / WAITING CARD -->
+    <div id="sg-m-wait-card" class="sg-m-status-card hidden">
+      <div class="sg-m-status-deco">
+        <div class="sg-m-status-badge">CARTE ENVOYÉE</div>
+        <div id="sg-m-my-played" class="sg-m-played-preview"></div>
+        <p id="sg-m-wait-sub" class="sg-m-status-sub">En attente des autres joueurs…</p>
+        <div id="sg-m-wait-roster" class="sg-m-roster-chips"></div>
+      </div>
+    </div>
+
+    <!-- PATRON PICK LIST -->
+    <div id="sg-m-patron-pick-wrap" class="sg-m-card-list patron-deck hidden"></div>
+
+    <!-- ROUND RESULT PANEL -->
+    <div id="sg-m-result-card" class="sg-m-status-card hidden">
+      <div class="sg-m-status-deco">
+        <div class="sg-m-status-badge">VAINQUEUR DE LA MANCHE</div>
+        <div class="sg-m-winner-hero">
+          <img id="sg-m-result-avatar" class="sg-m-hero-av" src="/tv/tex/avatar_1.jpg" alt="" />
+          <div id="sg-m-result-winner" class="sg-m-status-title">ALEX (+1 PT)</div>
+        </div>
+        <div class="sg-m-white-card sg-m-result-ivory selected">
+          <div class="sg-m-card-inner">
+            <span id="sg-m-result-kicker" class="sg-m-card-kicker">CARTE GAGNANTE</span>
+            <span id="sg-m-result-text" class="sg-m-card-txt"></span>
+          </div>
+        </div>
+        <button id="btn-sg-next-round" class="sg-m-action-btn hidden" type="button">MANCHE SUIVANTE</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER PANEL -->
+    <div id="sg-m-gameover-card" class="sg-m-status-card sg-m-go-card hidden">
+      <div class="sg-m-status-deco">
+        <div class="sg-m-status-badge">VICTOIRE SANS GÊNE !</div>
+        <div class="sg-m-go-champ-wrap">
+          <div class="sg-m-go-av-ring">
+            <img id="sg-m-go-avatar" class="sg-m-go-av" src="/tv/tex/avatar_1.jpg" alt="" />
+          </div>
+          <div id="sg-m-go-title" class="sg-m-status-title">VICTOIRE !</div>
+        </div>
+        <div id="sg-m-go-standings" class="sg-m-standings"></div>
+        <div id="sg-m-go-host-actions" class="sg-m-go-actions hidden">
+          <button id="btn-sg-play-again" class="sg-m-action-btn" type="button">REJOUER</button>
+          <button id="btn-sg-go-lobby" class="sg-m-secondary-btn" type="button">RETOUR AU SALON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPACT LIVE SCOREBOARD CARD (shown cleanly under waiting / result panels) -->
+    <div id="sg-m-mini-scores" class="sg-m-mini-scores hidden"></div>
+  </div>
+
+  <!-- BOTTOM PRIMARY ACTION DOCK -->
+  <footer id="sg-m-footer" class="sg-m-footer">
+    <button id="btn-sg-primary" class="sg-m-action-btn" type="button" disabled>ENVOYER LA CARTE</button>
+  </footer>
+</section>

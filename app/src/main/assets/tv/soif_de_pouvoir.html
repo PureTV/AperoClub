@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soif de Pouvoir — TV</title>
+  <link rel="stylesheet" href="soif_de_pouvoir.css" />
+</head>
+<body>
+  <div id="tv-root">
+    <!-- GPU Camera Rig wrapping 4K Board + Property Ribbons + Pawns for smooth landing zoom -->
+    <div id="camera-rig" class="camera-rig">
+      <!-- HUGE Full-Screen 4K Isometric Board Layer -->
+      <div id="board-stage">
+        <div id="board-canvas">
+          <img id="board-img-prev" src="soif_de_pouvoir/board_000_bas.webp" alt="" />
+          <img id="board-img" src="soif_de_pouvoir/board_000_bas.webp" alt="Plateau Soif de Pouvoir" />
+        </div>
+      </div>
+
+      <!-- Property Owner & Star Markers Layer -->
+      <div id="props-layer" class="props-layer"></div>
+
+      <!-- Separate Top-Level Pawns Layer (synced cleanly inside camera-rig) -->
+      <div id="pawns-layer" class="pawns-layer"></div>
+
+      <!-- Animated FX Layer (Flying Banknotes, Zap Flash, Sparkles, Triple Target Ring) -->
+      <div id="fx-layer" class="fx-layer"></div>
+      <div id="triple-target-ring" class="triple-target-ring hidden">
+        <div class="triple-target-core"></div>
+      </div>
+    </div>
+
+    <!-- Slim Top-Left Floating HUD (204px wide, translucent) -->
+    <aside class="left-hud">
+      <div class="deco-panel header-card">
+        <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <svg class="svg-corner tr" viewBox="0 0 40 40"><path d="M38 38 L38 10 Q38 2 30 2 L2 2" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <svg class="svg-corner bl" viewBox="0 0 40 40"><path d="M2 2 L2 30 Q2 38 10 38 L38 38" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <div class="title-row">
+          <span class="gold-title">SOIF DE POUVOIR</span>
+          <svg class="trophy-svg" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.8">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M5 4h14v5a7 7 0 0 1-14 0V4Zm5 12h4v3h-4v-3Zm-3 3h10v2H7v-2Z"/>
+          </svg>
+        </div>
+        <div class="mode-row">
+          <span id="mode-badge" class="mode-badge">MODE TURBO</span>
+          <span id="manche-label" class="manche-label">• MANCHE 1</span>
+        </div>
+        <div class="bank-stock-row">
+          <span><img src="soif_de_pouvoir/etoile.png" class="mini-star" alt=""/> <strong id="bank-stars">32</strong>/32</span>
+          <span><img src="soif_de_pouvoir/couronne.png" class="mini-crown" alt=""/> <strong id="bank-crowns">12</strong>/12</span>
+        </div>
+      </div>
+
+      <div id="active-event-card" class="deco-panel event-highlight">
+        <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="1.6"/></svg>
+        <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="1.6"/></svg>
+        <div id="event-title" class="event-title">DÉBUT DE PARTIE</div>
+        <div id="event-desc" class="event-desc">Alex lance les dés !</div>
+      </div>
+
+      <div class="deco-panel feed-card">
+        <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="1.6"/></svg>
+        <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="1.6"/></svg>
+        <div class="feed-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="2">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><circle cx="12" cy="12" r="2.2" fill="#f3d27a"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/>
+          </svg>
+          <span>FIL D'ACTU</span>
+        </div>
+        <ul id="feed-list" class="feed-list">
+          <li>• Départ : 1 500 € par joueur</li>
+          <li>• En attente du premier lancer</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Slim Right Floating Property Deed Card (224px wide, compact & translucent) -->
+    <aside class="right-hud">
+      <div class="deco-panel ornate-deed">
+        <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <svg class="svg-corner tr" viewBox="0 0 40 40"><path d="M38 38 L38 10 Q38 2 30 2 L2 2" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <svg class="svg-corner bl" viewBox="0 0 40 40"><path d="M2 2 L2 30 Q2 38 10 38 L38 38" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+        <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+
+        <div id="deed-banner" class="deed-banner">
+          <div id="deed-name" class="deed-name">L'APÉRO COMMENCE</div>
+          <div id="deed-sub" class="deed-sub">CASE DÉPART</div>
+        </div>
+
+        <div id="deed-value" class="deed-value">RUE DE LA SOIF</div>
+
+        <div id="deed-property-body" class="deed-property-body hidden">
+          <div class="deed-rents">
+            <div class="rent-row"><span>Loyer base</span><span id="r-base">-</span></div>
+            <div class="rent-row"><span>1 <img src="soif_de_pouvoir/etoile.png" class="mini-star"/></span><span id="r-1">-</span></div>
+            <div class="rent-row"><span>2 <img src="soif_de_pouvoir/etoile.png" class="mini-star"/></span><span id="r-2">-</span></div>
+            <div class="rent-row"><span>3 <img src="soif_de_pouvoir/etoile.png" class="mini-star"/></span><span id="r-3">-</span></div>
+            <div class="rent-row"><span>4 <img src="soif_de_pouvoir/etoile.png" class="mini-star"/></span><span id="r-4">-</span></div>
+            <div class="rent-row vip"><span>VIP <img src="soif_de_pouvoir/couronne.png" class="mini-crown"/></span><span id="r-5">-</span></div>
+          </div>
+          <div class="ornate-line"></div>
+          <div class="deed-costs">
+            <div class="cost-row"><span>Étoile</span><span id="c-house">-</span></div>
+            <div class="cost-row"><span>Hypothèque</span><span id="c-mort">-</span></div>
+          </div>
+        </div>
+
+        <div id="deed-special-body" class="deed-special-body">
+          <div class="special-billets-row">
+            <img src="soif_de_pouvoir/billets/100 euros.png" class="billet-fan b1" alt="100 €" />
+            <img src="soif_de_pouvoir/billets/500 euros.png" class="billet-fan b2" alt="500 €" />
+            <img src="soif_de_pouvoir/billets/50 euros.png" class="billet-fan b3" alt="50 €" />
+          </div>
+          <div class="special-pot-box">
+            <span class="special-pot-label">CAGNOTTE</span>
+            <span id="special-pot-val" class="special-pot-val">0 €</span>
+          </div>
+          <p id="special-rule-desc" class="special-rule-desc">
+            Passage : <strong>+200&nbsp;€</strong> • Arrêt exact : <strong>+300&nbsp;€</strong>
+          </p>
+        </div>
+
+        <div id="deed-status" class="deed-status">À ALEX DE JOUER</div>
+      </div>
+    </aside>
+
+    <!-- 3D Uniform White & Red Speed Dice (Directly grounded on central plaza with soft contact shadows) -->
+    <div id="dice-tray" class="dice-tray">
+      <div class="die-slot"><div class="die-ground-shadow"></div><img id="die-1-img" src="soif_de_pouvoir/dice/white_6.webp" class="die-3d-img" alt="Dé 1" /></div>
+      <div class="die-slot"><div class="die-ground-shadow"></div><img id="die-2-img" src="soif_de_pouvoir/dice/white_4.webp" class="die-3d-img" alt="Dé 2" /></div>
+      <div class="die-slot" id="die-speed-slot"><div class="die-ground-shadow"></div><img id="die-speed-img" src="soif_de_pouvoir/dice/speed_eclair.webp" class="die-3d-img" alt="Dé de Rapidité" /></div>
+      <div id="dice-result-badge" class="dice-result-badge">10</div>
+    </div>
+
+    <!-- Bottom Row: Compact Player Cards -->
+    <footer id="players-bar" class="players-bar"></footer>
+
+    <!-- Auction Overlay -->
+    <div id="auction-overlay" class="modal-overlay hidden">
+      <div class="deco-panel modal-card auction-modal">
+        <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="2"/></svg>
+        <svg class="svg-corner tr" viewBox="0 0 40 40"><path d="M38 38 L38 10 Q38 2 30 2 L2 2" fill="none" stroke="#e5b84b" stroke-width="2"/></svg>
+        <svg class="svg-corner bl" viewBox="0 0 40 40"><path d="M2 2 L2 30 Q2 38 10 38 L38 38" fill="none" stroke="#e5b84b" stroke-width="2"/></svg>
+        <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="2"/></svg>
+        <div class="auction-header-row">
+          <span class="auction-gavel-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+          </span>
+          <div class="modal-tag">ENCHÈRES ÉCLAIR</div>
+        </div>
+        <div id="auction-tile-banner" class="auction-deed-banner">
+          <div id="auction-tile-name" class="modal-title">Le Rooftop</div>
+          <div id="auction-tile-meta" class="auction-tile-meta">RUE DE LA SOIF • TITRE DE PROPRIÉTÉ</div>
+        </div>
+        <div id="auction-bid" class="auction-bid">150 €</div>
+        <div id="auction-bidder" class="auction-bidder">En attente d'offre...</div>
+        <div id="auction-bidders-row" class="auction-bidders-row"></div>
+        <div id="auction-timer-pill" class="auction-timer-pill">⏱ <span id="auction-timer">20s</span></div>
+      </div>
+    </div>
+
+    <!-- Winner Overlay -->
+    <div id="winner-overlay" class="modal-overlay hidden">
+      <div class="deco-panel modal-card winner-modal">
+        <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="2.2"/></svg>
+        <svg class="svg-corner tr" viewBox="0 0 40 40"><path d="M38 38 L38 10 Q38 2 30 2 L2 2" fill="none" stroke="#e5b84b" stroke-width="2.2"/></svg>
+        <svg class="svg-corner bl" viewBox="0 0 40 40"><path d="M2 2 L2 30 Q2 38 10 38 L38 38" fill="none" stroke="#e5b84b" stroke-width="2.2"/></svg>
+        <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="2.2"/></svg>
+        <div class="modal-tag">CHAMPION DE LA SOIRÉE</div>
+        <img src="soif_de_pouvoir/couronne.png" class="winner-crown-img" alt="Couronne" />
+        <div id="winner-avatar-wrap" class="winner-avatar-wrap">
+          <img id="winner-avatar" src="tex/avatar_1.jpg" alt="Vainqueur" />
+        </div>
+        <div id="winner-name" class="modal-title winner-name-title">Joueur</div>
+        <div id="winner-desc" class="winner-desc">Patrimoine record !</div>
+        <div id="winner-standings" class="winner-standings"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="soif_de_pouvoir.js"></script>
+</body>
+</html>

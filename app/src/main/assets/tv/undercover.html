@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undercover — Agence Secrète</title>
+  <link rel="stylesheet" href="/tv/undercover.css" />
+</head>
+<body>
+  <div id="uc-tv-root">
+    <!-- Atmospheric spotlight & mist -->
+    <div class="uc-spotlight"></div>
+
+    <!-- Slim Noir-Gold HUD -->
+    <header class="uc-hud">
+      <div class="uc-hud-left">
+        <div class="uc-logo">UNDER<span>COVER</span></div>
+        <div class="uc-pill uc-pill-gold" id="uc-mission-round-pill">MISSION #1 • TOUR 1</div>
+      </div>
+      <div class="uc-hud-center">
+        <div id="uc-status-banner" class="uc-status-banner">Consultez votre dossier secret</div>
+        <div class="uc-timer-track">
+          <div id="uc-timer-fill" class="uc-timer-fill"></div>
+        </div>
+      </div>
+      <div class="uc-hud-right">
+        <div class="uc-stat-box">
+          <span class="uc-stat-label">AGENTS</span>
+          <strong id="uc-alive-count">0</strong>
+        </div>
+        <div class="uc-stat-box uc-stat-danger">
+          <span class="uc-stat-label">INTRUS</span>
+          <strong id="uc-intruders-count">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Investigation Board -->
+    <main id="uc-board" class="uc-board"></main>
+
+    <!-- Elimination Reveal Overlay -->
+    <div id="uc-elim-overlay" class="uc-overlay hidden">
+      <div class="uc-modal uc-elim-modal">
+        <div class="uc-modal-top-tag">DOSSIER DÉCLASSIFIÉ</div>
+        <img id="uc-elim-badge" class="uc-elim-badge" src="/tv/tex/uc_badge_civil.png" alt="Rôle" />
+        <div class="uc-elim-avatar-wrap">
+          <img id="uc-elim-avatar" src="/tv/tex/avatar_1.jpg" alt="Agent" />
+        </div>
+        <h2 id="uc-elim-name">Agent</h2>
+        <div id="uc-elim-stamp" class="uc-stamp">CIVIL</div>
+        <p id="uc-elim-sub" class="uc-modal-sub">A été éliminé(e) de l'enquête.</p>
+      </div>
+    </div>
+
+    <!-- Mr. White Interception Overlay -->
+    <div id="uc-mrwhite-overlay" class="uc-overlay hidden">
+      <div class="uc-modal uc-mrwhite-modal">
+        <div class="uc-modal-top-tag uc-tag-alert">ALERTE INTERCEPTION</div>
+        <img class="uc-elim-badge" src="/tv/tex/uc_badge_mrwhite.png" alt="Mr. White" />
+        <h2 id="uc-mw-name">Mr. White</h2>
+        <p class="uc-modal-sub">Dernière chance : il/elle tente de deviner le mot secret des Civils sur son téléphone !</p>
+        <div class="uc-mw-timer" id="uc-mw-timer">30s</div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="uc-gameover-overlay" class="uc-overlay hidden">
+      <div class="uc-modal uc-gameover-modal">
+        <div class="uc-modal-top-tag">RAPPORT FINAL DE MISSION</div>
+        <img id="uc-go-badge" class="uc-go-badge" src="/tv/tex/uc_badge_civil.png" alt="Victoire" />
+        <h1 id="uc-go-title">LES CIVILS REMPORTENT LA MISSION !</h1>
+        <p id="uc-go-sub" class="uc-modal-sub"></p>
+
+        <div class="uc-words-reveal">
+          <div class="uc-word-box uc-word-civil">
+            <span>MOT DES CIVILS</span>
+            <strong id="uc-go-civil-word">—</strong>
+          </div>
+          <div class="uc-word-box uc-word-uc">
+            <span>MOT DE L'UNDERCOVER</span>
+            <strong id="uc-go-uc-word">—</strong>
+          </div>
+        </div>
+
+        <div id="uc-go-agents" class="uc-go-agents"></div>
+      </div>
+    </div>
+  </div>
+  <script src="/tv/undercover.js"></script>
+</body>
+</html>

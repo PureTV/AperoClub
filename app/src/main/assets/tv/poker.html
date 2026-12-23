@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apéro Club — Poker</title>
+  <link rel="stylesheet" href="/tv/poker.css" />
+</head>
+<body>
+  <div id="tv-root">
+    <div id="poker-stage">
+      <svg id="poker-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#a8792d" />
+            <stop offset="50%" stop-color="#f2d279" />
+            <stop offset="100%" stop-color="#a8792d" />
+          </linearGradient>
+          <linearGradient id="medallionGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffe79e" />
+            <stop offset="50%" stop-color="#c48e37" />
+            <stop offset="100%" stop-color="#f5d580" />
+          </linearGradient>
+          <linearGradient id="mahoganyPlaque" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4e2918" />
+            <stop offset="50%" stop-color="#2c140b" />
+            <stop offset="100%" stop-color="#190a05" />
+          </linearGradient>
+          <radialGradient id="pbChipGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffe999" />
+            <stop offset="55%" stop-color="#d49b2a" />
+            <stop offset="100%" stop-color="#6e4a09" />
+          </radialGradient>
+          <radialGradient id="gbChipGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#e8584d" />
+            <stop offset="55%" stop-color="#a8201a" />
+            <stop offset="100%" stop-color="#4d0c09" />
+          </radialGradient>
+          <linearGradient id="betPillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4a2813" />
+            <stop offset="50%" stop-color="#261207" />
+            <stop offset="100%" stop-color="#140803" />
+          </linearGradient>
+          <linearGradient id="cardWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#f3efe6" />
+          </linearGradient>
+          <clipPath id="portraitClip">
+            <circle cx="0" cy="0" r="44" />
+          </clipPath>
+          <clipPath id="holeCardClip">
+            <rect x="-23" y="-33" width="46" height="66" rx="5" />
+          </clipPath>
+          <filter id="objShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.72" />
+          </filter>
+          <filter id="turnGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#f7cf73" flood-opacity="0.98" />
+          </filter>
+        </defs>
+
+        <!-- 4K Emerald-Green & Mahogany Casino Poker Table (auto-switched by player count) -->
+        <image id="table-bg-image" href="/tv/tex/poker_table_green_6p.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" />
+
+        <!-- Top-Left Brand & Hand HUD -->
+        <g id="hud-top-left" transform="translate(48, 52)">
+          <text x="0" y="0" font-family="Georgia, serif" font-size="34" font-weight="900" letter-spacing="1.5">
+            <tspan fill="#f7d788">POKER</tspan>
+          </text>
+          <rect x="148" y="-26" width="64" height="28" rx="6" fill="rgba(26,12,8,0.8)" stroke="#d4a853" stroke-width="1.5" />
+          <text x="180" y="-6" text-anchor="middle" font-size="16" font-weight="800" fill="#f7d788" letter-spacing="1">LIVE</text>
+          <text x="228" y="-4" font-size="22" fill="#d4a853" letter-spacing="4">♠ ♦ ♥ ♣</text>
+          <text id="blinds-label" x="0" y="30" font-size="18" font-weight="600" fill="#dfd2be">Main #1 • Blindes 25 / 50</text>
+        </g>
+
+        <!-- Top-Right Mode & Room Pill -->
+        <g id="svg-mode-plaque" transform="translate(1450, 26)" class="hidden" filter="url(#objShadow)">
+          <rect x="0" y="0" width="424" height="52" rx="26" fill="url(#mahoganyPlaque)" stroke="url(#medallionGold)" stroke-width="2" />
+          <text id="mode-label" x="212" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#f7d788" letter-spacing="1.2">MODE FLASH • 6 / 12 JOUEURS</text>
+        </g>
+
+        <!-- Center Board Frame & Pot Ribbon -->
+        <g id="svg-pot-plaque" class="hidden">
+          <rect x="780" y="394" width="360" height="44" rx="10" fill="url(#goldRibbon)" stroke="#fff0bd" stroke-width="1.5" filter="url(#objShadow)" />
+          <text id="pot-value" x="960" y="423" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="900" fill="#231206" letter-spacing="1">POT TOTAL : 0</text>
+        </g>
+
+        <g id="board-slots">
+          <rect x="706" y="446" width="508" height="142" rx="14" fill="rgba(6, 36, 22, 0.42)" stroke="rgba(212, 168, 83, 0.55)" stroke-width="1.5" />
+          <rect x="722" y="458" width="84" height="118" rx="7" fill="rgba(5, 28, 17, 0.45)" stroke="rgba(212, 168, 83, 0.35)" stroke-width="1" />
+          <rect x="820" y="458" width="84" height="118" rx="7" fill="rgba(5, 28, 17, 0.45)" stroke="rgba(212, 168, 83, 0.35)" stroke-width="1" />
+          <rect x="918" y="458" width="84" height="118" rx="7" fill="rgba(5, 28, 17, 0.45)" stroke="rgba(212, 168, 83, 0.35)" stroke-width="1" />
+          <rect x="1016" y="458" width="84" height="118" rx="7" fill="rgba(5, 28, 17, 0.45)" stroke="rgba(212, 168, 83, 0.35)" stroke-width="1" />
+          <rect x="1114" y="458" width="84" height="118" rx="7" fill="rgba(5, 28, 17, 0.45)" stroke="rgba(212, 168, 83, 0.35)" stroke-width="1" />
+          <text x="960" y="614" text-anchor="middle" font-size="16" font-weight="700" fill="rgba(235, 220, 185, 0.52)" letter-spacing="2.5">TEXAS HOLD'EM • POKER</text>
+        </g>
+
+        <!-- Dynamic Layers -->
+        <g id="community-cards-layer"></g>
+        <g id="pot-chips-layer"></g>
+        <g id="seats-layer"></g>
+
+        <!-- Bottom Slim Status Bar -->
+        <g id="bottom-status-bar" transform="translate(0, 1034)">
+          <rect x="0" y="0" width="1920" height="46" fill="rgba(12, 5, 4, 0.78)" />
+          <line x1="0" y1="0" x2="1920" y2="0" stroke="rgba(212, 168, 83, 0.28)" stroke-width="1" />
+          <text id="bottom-status-text" x="960" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#dfd2be" letter-spacing="0.8">Apéro Club • En attente de la main...</text>
+        </g>
+      </svg>
+
+      <!-- Winner Banner -->
+      <div id="winner-banner" class="hidden">
+        <div id="winner-title"></div>
+        <div id="winner-sub"></div>
+      </div>
+
+      <!-- Waiting Overlay -->
+      <div id="waiting-overlay" class="hidden">
+        <div class="waiting-card">
+          <h1>POKER</h1>
+          <p>En attente du lancement de la partie par l'hôte...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/tv/poker3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apéro Club</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css?v=5.12" />
+  <link rel="stylesheet" href="/css/blindtest.css?v=5.4" />
+  <link rel="stylesheet" href="/css/sans_gene.css?v=5.5" />
+  <link rel="stylesheet" href="/css/casse.css?v=5.6" />
+  <link rel="stylesheet" href="/css/picasso.css?v=1.9" />
+  <link rel="stylesheet" href="/css/dix_cord.css?v=1.0" />
+  <link rel="stylesheet" href="/css/bancal.css?v=1.0" />
+  <link rel="stylesheet" href="/css/rules.css?v=6.2" />
+  <style>.hidden { display: none !important; }</style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div id="topbar-brand" class="brand"><img src="/tv/tex/logo_apero_club.png?v=5.4" alt="Apéro Club" class="brand-logo-img" /></div>
+      <div class="topbar-right">
+        <button id="btn-host-settings" class="icon-btn hidden" type="button" aria-label="Réglages audio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f3d078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div id="conn-badge" class="badge"><span class="conn-dot"></span><span id="conn-text">Connexion...</span></div>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: JOIN / PROFILE -->
+    <section id="screen-join" class="screen active">
+      <div class="join-hero">
+        <p class="hero-sub">Entre ton pseudo pour rejoindre la partie sur la télé</p>
+      </div>
+      <div id="reclaim-card" class="card hidden" style="border-color:#d4af37;background:rgba(212,175,55,0.08);">
+        <h3 style="margin:0 0 6px;color:#f3d078;">Reprendre ta place</h3>
+        <p id="reclaim-sub" class="muted" style="margin:0 0 10px;font-size:13px;">Tu as été déconnecté ? Sélectionne ton profil pour reprendre la partie :</p>
+        <div id="reclaim-list" class="choice-list"></div>
+      </div>
+      <div class="card">
+        <label class="label">Ton pseudo</label>
+        <input id="input-name" type="text" maxlength="16" placeholder="Ex: Alex" autocomplete="off" />
+
+        <label class="label">Selfie ou Avatar</label>
+        <div class="avatar-row">
+          <div id="selfie-preview" class="selfie-preview"><img src="/tv/tex/avatar_1.jpg?v=5.8" alt="Avatar" /></div>
+          <label for="input-selfie" class="btn btn-secondary btn-small btn-selfie">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.5" y="6.5" width="19" height="14" rx="4" fill="url(#camBody)" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M8.2 6.5L9.7 4h4.6l1.5 2.5" fill="#132042" stroke="#f3d078" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="12" cy="13.5" r="3.6" fill="#070c1c" stroke="#f3d078" stroke-width="1.7"/>
+              <circle cx="12" cy="13.5" r="1.4" fill="#38bdf8"/>
+              <circle cx="17.5" cy="9.8" r="1" fill="#ff2e6e"/>
+              <defs>
+                <linearGradient id="camBody" x1="2.5" y1="6.5" x2="21.5" y2="20.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1a2c56"/>
+                  <stop offset="1" stop-color="#0b132b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>Prendre un selfie</span>
+            <input id="input-selfie" type="file" accept="image/*" capture="user" class="sr-file-input" />
+          </label>
+        </div>
+        <div id="avatar-picker" class="emoji-grid"></div>
+
+        <label class="label">Couleur de pion</label>
+        <div id="color-picker" class="color-grid"></div>
+
+        <button id="btn-join" class="btn btn-primary" style="margin-top:16px">Entrer dans le salon</button>
+        <button id="btn-cancel-edit" class="btn btn-outline hidden" type="button" style="margin-top:8px;">Annuler</button>
+      </div>
+      <div class="join-footer">Salon local Apéro Club • Zéro application requise • v3.0</div>
+    </section>
+
+    <main id="game-viewport" class="hidden"></main>
+
+    <!-- Selfie Crop Modal -->
+    <div id="selfie-modal" class="modal hidden" style="position:fixed;inset:0;background:rgba(5,8,20,0.92);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;">
+      <div class="card" style="width:100%;max-width:340px;text-align:center;">
+        <h3 style="margin:0 0 10px;color:#f3d078;">Recadrer ton selfie</h3>
+        <div id="crop-viewport" style="width:240px;height:240px;margin:0 auto;border-radius:50%;overflow:hidden;border:2.5px solid #38bdf8;box-shadow:0 0 22px rgba(0,180,255,0.28);touch-action:none;background:#070c1e;">
+          <canvas id="crop-canvas" width="240" height="240" style="width:240px;height:240px;display:block;"></canvas>
+        </div>
+        <div style="margin:12px 0;">
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.05" value="1" style="width:100%;" />
+        </div>
+        <div class="btn-row" style="gap:10px;">
+          <button id="btn-crop-cancel" class="btn btn-outline" type="button">Annuler</button>
+          <button id="btn-crop-save" class="btn btn-primary" type="button">Valider</button>
+        </div>
+      </div>
+    </div>
+    <!-- HOST AUDIO SETTINGS MODAL -->
+    <div id="audio-modal" class="modal hidden">
+      <div class="modal-card">
+        <h2>Réglages audio (TV)</h2>
+        <div class="slider-row">
+          <div class="slider-head"><span>Bruitages</span><strong id="val-sfx">45 %</strong></div>
+          <input id="slider-sfx" type="range" min="0" max="100" step="5" value="45" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Musique de fond</span><strong id="val-music">65 %</strong></div>
+          <input id="slider-music" type="range" min="0" max="100" step="5" value="65" />
+        </div>
+        <div class="btn-row" style="margin-top:16px">
+          <button id="btn-next-music" class="btn btn-secondary" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f3d078" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            Musique suivante
+          </button>
+          <button id="btn-audio-close" class="btn btn-primary" type="button">Fermer</button>
+        </div>
+        <div class="ota-box">
+          <div class="ota-head">
+            <span>Mise à jour Apéro Club</span>
+            <span id="ota-version-badge" class="ota-badge">v0.1.2</span>
+          </div>
+          <div id="ota-status-text" class="ota-status">Vérifiez les nouvelles versions de l'application TV.</div>
+          <div id="ota-progress-wrap" class="ota-progress-wrap hidden">
+            <div id="ota-progress-bar" class="ota-progress-bar" style="width:0%"></div>
+          </div>
+          <div class="btn-row" style="margin-top:10px;gap:8px;">
+            <button id="btn-check-update" class="btn btn-secondary" type="button">Vérifier les mises à jour</button>
+            <button id="btn-install-update" class="btn btn-primary hidden" type="button">Installer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rules-modal-root" class="rules-modal hidden" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="/app.js?v=5.13"></script>
+  <script src="/js/solo.js?v=5.3"></script>
+  <script src="/js/drunkopoly.js?v=5.2"></script>
+  <script src="/js/blindtest.js?v=5.2"></script>
+  <script src="/js/sans_gene.js?v=5.5"></script>
+  <script src="/js/casse.js?v=5.6"></script>
+  <script src="/js/picasso.js?v=2.0"></script>
+  <script src="/js/dix_cord.js?v=1.0"></script>
+  <script src="/js/matter.min.js"></script>
+  <script src="/js/bancal.js?v=1.0"></script>
+  <script src="/js/rules.js?v=6.1"></script>
+  <script src="/js/app.js?v=5.8"></script></body>
+</html>

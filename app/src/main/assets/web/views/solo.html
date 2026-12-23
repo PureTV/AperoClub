@@ -1,0 +1,124 @@
+﻿    <section id="screen-solo" class="screen solo-mobile-screen active">
+      <div class="solo-m-header">
+        <div class="solo-m-brand">
+          <div class="solo-m-title">SO<span>LO</span></div>
+          <div class="solo-m-pills">
+            <div id="solo-m-color-pill" class="solo-m-color-pill ruby">ROUGE</div>
+            <div id="solo-m-direction" class="solo-m-dir-pill">
+              <svg id="solo-m-dir-svg" class="solo-m-dir-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+                <path d="M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="solo-m-dir-text">HORAIRE</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="rules-help-btn rules-theme-solo" type="button" data-rules-game="solo" aria-label="Règles Solo">?</button>
+          <button id="btn-solo-return-lobby" class="pk-salon-btn hidden" type="button">Salon</button>
+        </div>
+      </div>
+
+      <!-- Live Table Strip: Top Card + Turn & Opponents + Interactive Draw Deck -->
+      <div id="solo-m-status-card" class="solo-m-arena-card">
+        <div class="solo-m-arena-grid">
+          <div class="solo-m-pile-col">
+            <span class="solo-m-mini-label">TABLE</span>
+            <div id="solo-m-top-wrap" class="solo-m-top-wrap">
+              <img id="solo-m-top-card" class="solo-m-top-img" src="/tv/tex/solo_card_back.jpg" alt="Carte en jeu" />
+            </div>
+          </div>
+
+          <div class="solo-m-center-col">
+            <div id="solo-m-status" class="solo-m-status">En attente...</div>
+            <div class="solo-m-timer-row">
+              <div class="solo-m-timer-track"><div id="solo-m-timer-fill" class="solo-m-timer-fill"></div></div>
+              <span id="solo-m-timer-sec" class="solo-m-timer-sec">30s</span>
+            </div>
+            <div id="solo-m-players-mini" class="solo-m-players-mini"></div>
+            <div class="solo-m-special-actions">
+              <button id="btn-solo-call" class="solo-m-btn-call hidden" type="button">CRIER SOLO !</button>
+              <button id="btn-solo-catch" class="solo-m-btn-catch hidden" type="button">CONTRE-SOLO !</button>
+              <button id="btn-solo-pass" class="solo-m-btn-call hidden" type="button" style="background:linear-gradient(135deg,#1e293b,#0f172a);color:#38bdf8;border:1.5px solid #38bdf8;">PASSER MON TOUR</button>
+            </div>
+          </div>
+
+          <div class="solo-m-pile-col">
+            <span class="solo-m-mini-label">PIOCHE</span>
+            <button id="btn-solo-draw" class="solo-m-deck-btn" type="button">
+              <img src="/tv/tex/solo_card_back.jpg" class="solo-m-deck-img" alt="Piocher" />
+            </button>
+            <span id="solo-m-draw-label" class="solo-m-deck-caption">PIOCHER</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Picker Modal (for Wild / +4) -->
+      <div id="solo-m-color-box" class="solo-m-card hidden">
+        <div class="solo-m-sub">Choisis la nouvelle couleur</div>
+        <div class="solo-m-color-grid">
+          <button type="button" class="solo-color-btn ruby" data-color="RUBY">ROUGE</button>
+          <button type="button" class="solo-color-btn sapphire" data-color="SAPPHIRE">BLEU</button>
+          <button type="button" class="solo-color-btn emerald" data-color="EMERALD">VERT</button>
+          <button type="button" class="solo-color-btn amber" data-color="AMBER">JAUNE</button>
+        </div>
+      </div>
+
+      <!-- Swap Target Modal (for 7) -->
+      <div id="solo-m-swap-box" class="solo-m-card hidden">
+        <div class="solo-m-sub">Échanger ta main avec :</div>
+        <div id="solo-m-swap-list" class="choice-list"></div>
+      </div>
+
+      <!-- Pause (Disconnected Player) -->
+      <div id="solo-m-pause-box" class="solo-m-card hidden" style="border-color:#ff9800;text-align:center;">
+        <div class="solo-m-sub" style="color:#ffb74d;">Partie en pause</div>
+        <div id="solo-m-pause-msg" class="solo-m-status" style="margin:6px 0 8px;">Joueur déconnecté...</div>
+        <button id="btn-solo-force-resume" class="btn btn-outline hidden" type="button">Reprendre sans attendre</button>
+      </div>
+
+      <!-- Game Over -->
+      <div id="solo-m-gameover" class="solo-m-card solo-m-go-card center hidden">
+        <div class="solo-m-go-trophy-wrap" aria-hidden="true">
+          <div class="solo-m-go-trophy">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="soloTrophyG" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF8D6"/>
+                  <stop offset="0.5" stop-color="#FFD600"/>
+                  <stop offset="1" stop-color="#D97706"/>
+                </linearGradient>
+              </defs>
+              <path d="M6.5 4h11v4.8a5.5 5.5 0 0 1-11 0V4Z" fill="url(#soloTrophyG)"/>
+              <path d="M7.5 5.2h9" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M6.5 5.2H4.2a2.2 2.2 0 0 0 0 4.4h2.3M17.5 5.2h2.3a2.2 2.2 0 0 1 0 4.4h-2.3" stroke="url(#soloTrophyG)" stroke-width="1.9" stroke-linecap="round"/>
+              <rect x="10.4" y="14" width="3.2" height="4.2" fill="url(#soloTrophyG)"/>
+              <rect x="7" y="18.2" width="10" height="2.8" rx="1.2" fill="url(#soloTrophyG)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="solo-m-sub" style="color:#ffd600;margin-bottom:4px;">Manche terminée</div>
+        <h2 id="solo-m-go-title" class="solo-m-go-heading">Manche terminée !</h2>
+        <div id="solo-m-ranking" class="solo-m-ranking"></div>
+        <p id="solo-m-go-wait" class="muted hidden" style="margin:8px 0 0;font-size:12px;">En attente de l'hôte...</p>
+        <div id="solo-m-go-host" class="btn-row hidden" style="margin-top:12px;">
+          <button id="btn-solo-next" class="btn btn-primary" type="button">Revanche</button>
+          <button id="btn-solo-go-lobby" class="btn btn-outline" type="button">Salon</button>
+        </div>
+      </div>
+
+      <!-- Player Hand -->
+      <div class="solo-m-hand-wrap">
+        <div class="solo-m-toolbar">
+          <div class="solo-m-sub">Tes cartes (<span id="solo-m-hand-count">0</span>)</div>
+          <div class="solo-m-sort-row">
+            <button id="btn-solo-sort-color" class="solo-sort-btn" type="button">Couleur</button>
+            <button id="btn-solo-sort-value" class="solo-sort-btn" type="button">Valeur</button>
+            <button id="btn-solo-sort-playable" class="solo-sort-btn" type="button">Jouables</button>
+            <button id="btn-solo-arrange" class="solo-sort-btn" type="button">Ranger</button>
+          </div>
+        </div>
+        <div id="solo-arrange-hint" class="solo-arrange-hint hidden">Touche une carte puis sa nouvelle place</div>
+        <div id="solo-m-hand" class="solo-m-hand"></div>
+      </div>
+    </section>

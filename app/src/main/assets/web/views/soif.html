@@ -1,0 +1,83 @@
+<section id="soif-screen" class="screen active">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div class="soif-game-brand" style="text-align:left;margin:0;">SOIF DE POUVOIR</div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="rules-help-btn" type="button" data-rules-game="soif_de_pouvoir" aria-label="Règles Soif de Pouvoir">?</button>
+      <button id="btn-soif-return-lobby" class="pk-salon-btn hidden" type="button">Salon</button>
+    </div>
+  </div>
+  <div id="soif-mode-chrono" class="soif-top-bar">MODE TURBO • MANCHE 1</div>
+  <div id="soif-dice-pill" class="soif-dice-strip hidden"></div>
+
+  <div class="soif-player-header">
+    <div class="soif-avatar-ring">
+      <img id="soif-avatar-img" src="/tv/tex/avatar_1.jpg" alt="Avatar" />
+    </div>
+    <div class="soif-p-info">
+      <div id="soif-p-name" class="soif-p-name">JOUEUR</div>
+    </div>
+    <div class="soif-p-money">
+      <div id="soif-cash" class="soif-cash">1 500 €</div>
+      <div id="soif-net" class="soif-net">Patr. : 1 500 €</div>
+    </div>
+  </div>
+
+  <div id="soif-deed-card" class="soif-deed-card">
+    <svg class="svg-corner tl" viewBox="0 0 40 40"><path d="M2 38 L2 10 Q2 2 10 2 L38 2" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+    <svg class="svg-corner tr" viewBox="0 0 40 40"><path d="M38 38 L38 10 Q38 2 30 2 L2 2" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+    <svg class="svg-corner bl" viewBox="0 0 40 40"><path d="M2 2 L2 30 Q2 38 10 38 L38 38" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+    <svg class="svg-corner br" viewBox="0 0 40 40"><path d="M38 2 L38 30 Q38 38 30 38 L2 38" fill="none" stroke="#e5b84b" stroke-width="1.8"/></svg>
+    <div id="soif-deed-banner" class="soif-deed-banner">
+      <div class="soif-deed-title" id="soif-deed-name">L'APÉRO COMMENCE</div>
+      <div class="soif-deed-sub" id="soif-deed-sub">RUE DE LA SOIF</div>
+    </div>
+    <div id="soif-deed-meta" class="soif-deed-meta">CASE DÉPART • +200 € / +300 € PILE</div>
+    <svg class="soif-calligraphic-div" viewBox="0 0 240 16"><path d="M10 8 L92 8 Q104 8 108 3 Q112 13 120 8 Q128 3 132 13 Q136 8 148 8 L230 8" fill="none" stroke="#d4af37" stroke-width="1.4"/><circle cx="120" cy="8" r="2.5" fill="#fde68a"/></svg>
+    <div id="soif-deed-rents" class="soif-deed-rents"></div>
+  </div>
+
+  <div id="soif-trades-inbox" class="soif-trades-inbox hidden"></div>
+  <div id="soif-actions" class="soif-actions"></div>
+  <div id="soif-turn-banner" class="soif-turn-banner">En attente...</div>
+  <div id="soif-auction-box" class="soif-auction-box hidden"></div>
+
+  <div class="soif-quick-grid">
+    <button class="soif-grid-tile" onclick="toggleSoifSubpanel('props')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.6"><rect x="3" y="4" width="12" height="16" rx="2"/><path d="M15 8h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"/><path d="M7 9h4M7 13h4M7 17h2"/></svg>
+      <span>MES BIENS</span>
+    </button>
+    <button class="soif-grid-tile" onclick="toggleSoifSubpanel('trade')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17a2 2 0 0 1-2 2H6l-3-3 5-5 3 3"/><path d="M13 7a2 2 0 0 1 2-2h3l3 3-5 5-3-3"/><path d="M8 14l4 4"/><path d="M12 6l4 4"/><path d="M7 4h10M17 4l-2-2M7 4l2 2"/></svg>
+      <span>ÉCHANGER</span>
+    </button>
+    <button class="soif-grid-tile" onclick="toggleSoifSubpanel('build')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-7l7-4 7 4v7"/><path d="M9 20v-4h6v4"/><path d="M12 4l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z"/></svg>
+      <span>CONSTRUIRE</span>
+    </button>
+    <button class="soif-grid-tile" onclick="toggleSoifSubpanel('mortgage')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14M5 9v9M9 9v9M13 9v9M2 18h14M10 3l8 6H2l8-6z"/><rect x="15" y="13" width="7" height="6" rx="1" fill="#0b1322"/><path d="M17 13v-1.5a1.5 1.5 0 0 1 3 0V13"/></svg>
+      <span>HYPOTHÉQUER</span>
+    </button>
+  </div>
+
+  <div class="soif-empire-footer">
+    <div class="soif-empire-label">MON EMPIRE</div>
+    <div id="soif-empire-grid" class="soif-empire-grid"></div>
+  </div>
+
+  <div id="soif-drawer" class="soif-drawer hidden">
+    <div class="soif-drawer-backdrop" onclick="closeSoifDrawer()"></div>
+    <div class="soif-drawer-sheet">
+      <div class="soif-drawer-head">
+        <div class="soif-drawer-tabs">
+          <button type="button" class="soif-dtab" data-tab="props" onclick="toggleSoifSubpanel('props', true)">Biens</button>
+          <button type="button" class="soif-dtab" data-tab="trade" onclick="toggleSoifSubpanel('trade', true)">Échanger</button>
+          <button type="button" class="soif-dtab" data-tab="build" onclick="toggleSoifSubpanel('build', true)">Construire</button>
+          <button type="button" class="soif-dtab" data-tab="mortgage" onclick="toggleSoifSubpanel('mortgage', true)">Hypoth.</button>
+        </div>
+        <button type="button" class="soif-drawer-close" onclick="closeSoifDrawer()" aria-label="Fermer">✕</button>
+      </div>
+      <div id="soif-props-list" class="soif-props-list"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "dc_01",
+    "theme": "Une excuse à sortir quand tu arrives avec 1 heure de retard",
+    "minLabel": "Zéro crédibilité (1)",
+    "maxLabel": "Génie diplomatique (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "J'avais juste la flemme de sortir du canapé",
+      "J'ai oublié de regarder l'heure sur mon téléphone",
+      "Mon chat s'est endormi sur mes clés d'entrée",
+      "Un épisode de série s'est terminé sur un suspense",
+      "Mon réveil n'a pas sonné à cause d'une mise à jour",
+      "Énorme accident qui bloquait toute la rocade",
+      "J'ai dû aider ma voisine coincée devant sa porte",
+      "Grosse fuite d'eau soudaine dans la salle de bains",
+      "Mon train est resté bloqué en pleine campagne",
+      "J'ai secouru un chien errant au bord du boulevard"
+    ]
+  },
+  {
+    "id": "dc_02",
+    "theme": "Un objet à emmener sur une île déserte",
+    "minLabel": "Complètement inutile (1)",
+    "maxLabel": "Indispensable (10)",
+    "category": "aventure",
+    "botAnswers": [
+      "Une pile électrique complètement vide et rouillée",
+      "Un ticket de métro déjà composté depuis l'an dernier",
+      "Un jeu de cartes auquel il manque tous les as",
+      "Une vieille paire de chaussettes un peu humides",
+      "Un grand parasol pliable contre le soleil de midi",
+      "Une lampe frontale neuve avec ses piles de rechange",
+      "Une grosse boîte d'allumettes rangées au sec",
+      "Un couteau suisse multifonction en acier solide",
+      "Une marmite et un grand filtre à eau potable",
+      "Un téléphone satellite chargé avec panneau solaire"
+    ]
+  },
+  {
+    "id": "dc_03",
+    "theme": "Une phrase à ne surtout pas dire lors d'un premier rendez-vous",
+    "minLabel": "Presque mignon (1)",
+    "maxLabel": "Fuite immédiate (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Mon téléphone n'a presque plus de batterie ce soir",
+      "Ton parfum me rappelle un peu celui de mon prof",
+      "J'adore quand on partage absolument toutes les notes",
+      "J'ai déjà prévu le prénom de nos trois enfants",
+      "Tu ressembles vraiment beaucoup à mon ex de profil",
+      "Attends, je réponds vite fait à un vocal de ma mère",
+      "Je vis encore chez mes parents avec mes six furets",
+      "Au fait, j'ai oublié mon portefeuille dans ma veste",
+      "Tu préfères payer avant ou après ma fuite discrète ?",
+      "Tu me passes ton code de carte bleue pour le parking ?"
+    ]
+  },
+  {
+    "id": "dc_04",
+    "theme": "Un super-pouvoir du quotidien",
+    "minLabel": "Franchement nul (1)",
+    "maxLabel": "Incroyable (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Cligner des paupières à peine plus vite que la normale",
+      "Deviner exactement le temps qu'il faisait la veille",
+      "Faire bouillir une tasse d'eau en la fixant dix minutes",
+      "Retrouver toujours la bonne chaussette du premier coup",
+      "Trouver une place libre devant chaque boutique",
+      "Parler couramment toutes les langues de la planète",
+      "Devenir complètement invisible sur simple clignement d'œil",
+      "Mettre tout le monde sur pause d'un claquement de doigts",
+      "Traverser les nuages en volant sans aucun vertige",
+      "Guérir instantanément n'importe quelle maladie ou blessure"
+    ]
+  },
+  {
+    "id": "dc_05",
+    "theme": "Un truc que tu fais quand personne ne regarde",
+    "minLabel": "Tout à fait normal (1)",
+    "maxLabel": "Très inquiétant (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Chantonner doucement le générique d'une pub connue",
+      "Parler à voix haute devant le frigo grand ouvert",
+      "Renifler un vêtement pour savoir s'il passe encore",
+      "Se recoiffer devant la vitre d'une voiture garée",
+      "Lécher consciencieusement l'opercule du yaourt nature",
+      "Mimer une remise de trophée devant le miroir",
+      "Tester une chorégraphie improbable au milieu du salon",
+      "Faire des grimaces au chat pour voir sa réaction",
+      "Chanter de l'opéra en serviette dans tout l'appartement",
+      "Organiser un concert privé nu avec le balai-brosse"
+    ]
+  },
+  {
+    "id": "dc_06",
+    "theme": "Un plat que tu commandes quand tu veux impressionner quelqu'un",
+    "minLabel": "Gros flop (1)",
+    "maxLabel": "Chef étoilé (10)",
+    "category": "food",
+    "botAnswers": [
+      "Une petite salade verte nature sans aucune sauce",
+      "Un bol de soupe tiède avec deux croûtons secs",
+      "Une assiette de pâtes au beurre un peu trop cuites",
+      "Un sandwich jambon-beurre réchauffé au micro-ondes",
+      "Un burger gourmet maison avec frites croustillantes",
+      "Un magret de canard rosé aux figues rôties",
+      "Un risotto crémeux aux cèpes et parmesan affiné",
+      "Un filet de bœuf Rossini sauce truffe noire",
+      "Un homard bleu grillé au beurre citronné",
+      "Le menu dégustation en sept services du grand chef"
+    ]
+  },
+  {
+    "id": "dc_07",
+    "theme": "Une chanson pour chanter à tue-tête sous la douche",
+    "minLabel": "Zéro ambiance (1)",
+    "maxLabel": "Concert au Stade de France (10)",
+    "category": "musique",
+    "botAnswers": [
+      "Une berceuse très lente murmurée à mi-voix",
+      "Un petit jingle de météo fredonné sans entrain",
+      "Une chanson calme de variété un dimanche matin",
+      "Un vieux générique de dessin animé de notre enfance",
+      "Un classique pop français qui reste dans la tête",
+      "Un grand tube disco des années quatre-vingts",
+      "Un refrain rock bien fort avec solo de air-guitare",
+      "Un hymne de stade repris à pleins poumons",
+      "Une montée lyrique de Céline Dion jusqu'au plafond",
+      "Bohemian Rhapsody avec toutes les voix en play-back"
+    ]
+  },
+  {
+    "id": "dc_08",
+    "theme": "Un cadeau d'anniversaire que tu fais à quelqu'un que tu n'aimes pas",
+    "minLabel": "Presque sympa (1)",
+    "maxLabel": "Vengeance glaciale (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Une boîte de chocolats classiques achetée le matin",
+      "Un mug blanc basique trouvé au fond d'un rayon",
+      "Un bon d'achat de cinq euros dans un pressing",
+      "Une paire de chaussettes rigolotes une taille en dessous",
+      "Un cadre photo avec une image de catalogue déjà dedans",
+      "Une savonnette parfumée à la lavande premier prix",
+      "Un coffret gel douche déjà ouvert sans le papier",
+      "Un livre de cuisine minceur pour son anniversaire",
+      "Un vieux calendrier publicitaire de l'année passée",
+      "Une inscription payée d'avance à un stage de tricot"
+    ]
+  },
+  {
+    "id": "dc_09",
+    "theme": "Une raison valable pour annuler une soirée au dernier moment",
+    "minLabel": "Pire excuse (1)",
+    "maxLabel": "100% compréhensible (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "J'ai la flemme de mettre mes chaussures ce soir",
+      "Il reste une demi-heure d'un film très moyen à finir",
+      "Un petit nuage gris menace peut-être de pleuvoir",
+      "Je dois ranger le tiroir des chaussettes avant minuit",
+      "J'ai un terrible coup de barre après le dîner",
+      "Mon voisin du dessus m'a inondé le plafond d'eau",
+      "Mon train vient d'être supprimé sans remplacement",
+      "Je suis coincé dehors sans clés devant mon paillasson",
+      "J'ai attrapé une gastro foudroyante il y a dix minutes",
+      "Urgence familiale à l'hôpital au beau milieu de la nuit"
+    ]
+  },
+  {
+    "id": "dc_10",
+    "theme": "Un animal qui ferait un très mauvais animal de compagnie en appartement",
+    "minLabel": "Gérable (1)",
+    "maxLabel": "Catastrophe totale (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Un petit poisson rouge silencieux dans son bocal",
+      "Un hamster calme qui dort toute la journée",
+      "Un chat indépendant qui ignore les meubles",
+      "Un furet curieux qui cache toutes les clés",
+      "Un perroquet bavard qui répète tes disputes nocturnes",
+      "Un husky hyperactif enfermé dans un petit studio",
+      "Une chèvre gourmande qui mange les câbles de TV",
+      "Un kangourou nerveux qui défonce la porte du salon",
+      "Un crocodile adulte installé dans la baignoire",
+      "Un éléphant d'Afrique dans un deux-pièces mansardé"
+    ]
+  },
+  {
+    "id": "dc_11",
+    "theme": "Une phrase prononcée juste avant une catastrophe",
+    "minLabel": "Sans danger (1)",
+    "maxLabel": "Urgences direct (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Tiens, ce nuage blanc a une forme amusante",
+      "Attention, cette assiette est encore un peu tiède",
+      "Je crois bien que j'ai glissé sur un lacet",
+      "Pas d'inquiétude, ce petit bruit va vite passer",
+      "Regarde comment je sais tenir en équilibre sans les mains",
+      "Ne t'inquiète pas, c'est juste un petit voyant rouge",
+      "Oups, j'ai confondu la bouteille d'huile et le liquide",
+      "Regarde, le fil bleu semble plus court que le rouge",
+      "Tiens ma bière deux secondes, je vais tenter un truc",
+      "Je coupe le disjoncteur sans couper les gants en métal !"
+    ]
+  },
+  {
+    "id": "dc_12",
+    "theme": "Un métier que tu serais incapable d'exercer même 10 minutes",
+    "minLabel": "Tranquille (1)",
+    "maxLabel": "Mission impossible (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Testeur de matelas confortables dans une boutique calme",
+      "Vendeur de glaces en bord de plage au printemps",
+      "Bibliothécaire dans un petit village très paisible",
+      "Agent d'accueil dans un musée peu fréquenté",
+      "Serveur en terrasse bondée un samedi soir d'été",
+      "Animateur seul face à trente enfants surexcités",
+      "Standardiste au service des réclamations toute la journée",
+      "Laveur de vitres suspendu en haut d'une tour",
+      "Plongeur nettoyeur dans les égouts sous pression",
+      "Démineur d'explosifs en sueur au bout d'un fil rouge"
+    ]
+  },
+  {
+    "id": "dc_13",
+    "theme": "Un ingrédient à mettre sur une pizza",
+    "minLabel": "Crime culinaire (1)",
+    "maxLabel": "Pure merveille (10)",
+    "category": "food",
+    "botAnswers": [
+      "Des fraises Tagada fondues avec de la sauce chocolat",
+      "Des huîtres tièdes recouvertes de crème chantilly",
+      "Des rondelles de banane flambées à la moutarde forte",
+      "Des morceaux d'ananas en boîte un peu humides",
+      "Des rondelles de courgette grillées un peu fades",
+      "Des champignons frais sautés à l'ail et au persil",
+      "Une bonne burrata fraîche avec pesto de basilic",
+      "Du chèvre affiné avec un filet de miel doré",
+      "Un trio gorgonzola, noix grillées et speck fumé",
+      "De la mozzarella di bufala avec copeaux de truffe noire"
+    ]
+  },
+  {
+    "id": "dc_14",
+    "theme": "Un prénom de bébé qui va lui attirer des ennuis à l'école",
+    "minLabel": "Classique et doux (1)",
+    "maxLabel": "Traumatisme garanti (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Camille, discret et passe-partout dès la maternelle",
+      "Alexandre, classique et facile à prononcer partout",
+      "Barnabé, un peu rétro mais plutôt sympathique",
+      "Kévin-Junior, légèrement daté mais encore courant",
+      "Godefroy, digne d'un vieux tableau du Moyen Âge",
+      "Cunégonde, difficile à porter en cours d'histoire",
+      "Choucroute, une promesse compliquée dans la cour",
+      "Pamplemousse-Jean, source garantie de surnoms bizarres",
+      "Bluetooth-Tartiflette, impossible à épeler au tableau",
+      "Zorglub-WiFi, traumatisme assuré dès l'appel du matin"
+    ]
+  },
+  {
+    "id": "dc_15",
+    "theme": "Une activité à faire un dimanche après-midi pluvieux",
+    "minLabel": "Ennui mortel (1)",
+    "maxLabel": "Dimanche parfait (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Fixer un mur gris en attendant que l'eau sèche",
+      "Trier ses anciens tickets de caisse par ordre de prix",
+      "Lire la notice complète d'un vieux grille-pain blanc",
+      "Faire une courte sieste sur le coin du canapé",
+      "Cuisiner des crêpes chaudes avec un bon chocolat",
+      "Lancer un tournoi de Mario Kart à quatre joueurs",
+      "Faire un jeu de société très serré entre potes",
+      "Enchaîner une trilogie culte sous un plaid douillet",
+      "Organiser un grand apéro raclette avec musique et rires",
+      "Aller au spa thermal puis soirée fondue entre amis"
+    ]
+  },
+  {
+    "id": "dc_16",
+    "theme": "Quelque chose que tu cries si tu gagnes au loto",
+    "minLabel": "Blasé total (1)",
+    "maxLabel": "Hystérie absolue (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Ah tiens, j'ai remboursé le prix de ma grille",
+      "Cool, je vais pouvoir prendre un café en terrasse",
+      "Pas mal du tout, ça fera un petit restaurant ce soir",
+      "Attends voir, recompte les zéros sur le ticket",
+      "Non mais arrête, c'est une blague cette somme ?",
+      "Incroyable, je pars poser ma démission dès demain !",
+      "Réveille-moi tout de suite, je crois que je rêve debout !",
+      "Tournez tous la tête, ce soir c'est moi qui invite !",
+      "On achète les billets pour faire le tour du monde !",
+      "Alerte générale, je suis multimillionnaire ce soir !"
+    ]
+  },
+  {
+    "id": "dc_17",
+    "theme": "Un déguisement de dernière minute fait avec ce qu'il y a chez toi",
+    "minLabel": "Complètement raté (1)",
+    "maxLabel": "Oscar du cosplay (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Juste mes lunettes de soleil portées à l'envers",
+      "Un torchon noué autour du cou façon faux bandit",
+      "Un vieux drap blanc percé de deux trous ronds",
+      "Une nappe fleurie accrochée en cape de roi improvisée",
+      "Un peignoir fermé avec une ceinture façon jedi",
+      "Une momie intégrale en rouleaux de papier toilette",
+      "Un chevalier complet en casseroles, louches et passoires",
+      "Une armure articulée sculptée dans des cartons scotchés",
+      "Un cosmonaute brillant entièrement emballé d'aluminium",
+      "Un robot lumineux motorisé avec guirlandes et casque"
+    ]
+  },
+  {
+    "id": "dc_18",
+    "theme": "Une règle à imposer si tu deviens président(e) demain",
+    "minLabel": "Dictature absurde (1)",
+    "maxLabel": "Élu(e) à vie (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Obligation de saluer tous les pigeons dans la rue",
+      "Interdiction officielle de prononcer le mot lundi matin",
+      "Gratuité totale des chaussettes à rayures le jeudi",
+      "Pause café obligatoire de vingt minutes après chaque mail",
+      "Fin des cours et du bureau chaque vendredi à midi",
+      "Week-end national étendu à trois jours toute l'année",
+      "Transports en commun gratuits dans tout le pays",
+      "Création d'un jour férié surprise tous les mois",
+      "Apéro convivial garanti sans réunion après dix-huit heures",
+      "Baisse massive des impôts et vacances d'été doublées"
+    ]
+  },
+  {
+    "id": "dc_19",
+    "theme": "Un bruit bizarre que fait ton voisin à 3 heures du matin",
+    "minLabel": "Tout va bien (1)",
+    "maxLabel": "Appelle la police (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Une petite goutte d'eau qui tombe dans l'évier",
+      "Un tiroir en bois qui grince une seule fois",
+      "Quelqu'un qui éternue doucement derrière le mur",
+      "Un aspirateur passé sans prévenir à trois heures du matin",
+      "Des meubles lourds traînés d'un bout à l'autre du salon",
+      "Un solo de trompette très faux dans la salle de bains",
+      "Une perceuse électrique enfoncée dans le mur porteur",
+      "Vingt invités qui hurlent un karaoké faux en chœur",
+      "Un rugissement de lion suivi d'un bruit de vitre cassée",
+      "Un décollage de fusée réacteur allumé depuis le balcon"
+    ]
+  },
+  {
+    "id": "dc_20",
+    "theme": "Un film ou une série que tout le monde adore mais que tu trouves surcoté(e)",
+    "minLabel": "Petit navet (1)",
+    "maxLabel": "Chef-d'œuvre absolu (10)",
+    "category": "pop",
+    "botAnswers": [
+      "Une comédie minuscule tournée en un week-end",
+      "Un téléfilm de l'après-midi oublié dès le générique",
+      "Une série légère sympa mais sans grande ambition",
+      "Un film populaire agréable à regarder en avion",
+      "Une saga d'action efficace mais un peu répétitive",
+      "Un grand classique que tout le monde cite chaque hiver",
+      "Une série phénomène suivie par la planète entière",
+      "Un immense succès au box-office acclamé par la presse",
+      "Une fresque culte récompensée par dix statuettes d'or",
+      "Le chef-d'œuvre intouchable que personne n'ose critiquer"
+    ]
+  },
+  {
+    "id": "dc_21",
+    "theme": "Une façon de réagir quand on marche sur un Lego pieds nus",
+    "minLabel": "Petit soupir zen (1)",
+    "maxLabel": "Hurlement cosmique (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Un tout petit froncement de sourcil discret",
+      "Un léger soupir calme en retirant le pied",
+      "Une grimace silencieuse les dents bien serrées",
+      "Un petit sautillement à cloche-pied vers le canapé",
+      "Un gros gros mot murmuré juste sous son souffle",
+      "Un cri strident qui réveille le chien dans le couloir",
+      "Une roulade par terre en tenant la cheville à deux mains",
+      "Une insulte fleurie adressée au créateur de la brique",
+      "Un hurlement si puissant que les vitres vibrent fort",
+      "Une plainte officielle déposée contre l'univers entier"
+    ]
+  },
+  {
+    "id": "dc_22",
+    "theme": "Un parfum de glace improbable",
+    "minLabel": "Immangeable (1)",
+    "maxLabel": "Addictif (10)",
+    "category": "food",
+    "botAnswers": [
+      "Sardine grillée à l'huile piquante et oignon cru",
+      "Jus de choucroute fermentée avec morceaux de lard",
+      "Ail confit au vinaigre balsamique bien chaud",
+      "Fromage bleu fort avec cornichon au vinaigre blanc",
+      "Concombre glacé avec une pointe de menthe fraîche",
+      "Avocat crémeux légèrement sucré au citron vert",
+      "Pop-corn caramélisé avec pointe de fleur de sel",
+      "Basilic frais citronné façon sorbet d'été",
+      "Tarte tatin tiède avec éclats de caramel beurre salé",
+      "Praliné noisette torréfiée cœur fondant chocolat noir"
+    ]
+  },
+  {
+    "id": "dc_23",
+    "theme": "Un SMS envoyé par erreur à ton patron au lieu de ton meilleur ami",
+    "minLabel": "Oups discret (1)",
+    "maxLabel": "Démission immédiate (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Bonne journée et à tout à l'heure au bureau !",
+      "Tu penses que la réunion de dix heures va durer ?",
+      "Oublie pas le dossier bleu posé sur ton bureau",
+      "J'ai la flemme monumentale aujourd'hui pas toi ?",
+      "Franchement le café de la machine est imbuvable",
+      "À peine arrivé j'ai déjà envie de rentrer dormir",
+      "La présentation du chef m'a endormi en cinq minutes",
+      "Je fais semblant de bosser en regardant des vidéos",
+      "Le patron n'y connaît rien mais il parle trois heures",
+      "Balance un message doux avec trois cœurs pour ce soir !"
+    ]
+  },
+  {
+    "id": "dc_24",
+    "theme": "Une invention inutile mais que tout le monde achèterait quand même",
+    "minLabel": "Flop total (1)",
+    "maxLabel": "Milliardaire en 24h (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Un parapluie percé de vingt trous pour aérer les cheveux",
+      "Un sèche-cheveux conçu spécialement pour les glaçons",
+      "Une tasse avec le fond ouvert qui fuit sur les genoux",
+      "Un porte-banane rigide de voyage sur mesure",
+      "Un petit ventilateur USB qui diffuse un parfum frais",
+      "Un oreiller chauffant à mémoire de forme qui masse le cou",
+      "Une tasse qui touille le chocolat toute seule sans cuillère",
+      "Un mini-frigo de bureau ultra silencieux pour deux canettes",
+      "Des lunettes qui retrouvent tes clés perdues en dix secondes",
+      "Une machine qui plie toute seule le linge chaud en deux minutes"
+    ]
+  },
+  {
+    "id": "dc_25",
+    "theme": "Un mot ou une expression que les parents utilisent pour faire jeune",
+    "minLabel": "Ça passe encore (1)",
+    "maxLabel": "Malaise intersidéral (10)",
+    "category": "famille",
+    "botAnswers": [
+      "C'est vraiment super chouette cette soirée !",
+      "Alors les jeunes, on est branchés ou bien ?",
+      "Tu me mets ce selfie dans ta story de visage-livre ?",
+      "C'est carrément stylé-swag ton nouveau jean",
+      "Ça gère la fougère grave ce morceau de musique",
+      "Mon fils est un vrai geek de l'Internet mondial",
+      "Attends, je te balance un petit dab ultra-frais !",
+      "Wesh mon reuf de la street, tu gères le bendo !",
+      "T'es trop cringe mais en mode giga-chad nonobstant !",
+      "Quoicoubeh apagnan les jeunes, c'est dinguerie-masterclass !"
+    ]
+  },
+  {
+    "id": "dc_26",
+    "theme": "Une astuce pour survivre à un repas de famille interminable",
+    "minLabel": "Mauvaise idée (1)",
+    "maxLabel": "Stratégie d'élite (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Lancer un débat brûlant sur la politique au fromage",
+      "S'endormir bruyamment juste en face du grand-père",
+      "Dire qu'on s'ennuie ferme devant tout le dessert",
+      "Observer discrètement les cadres accrochés au mur",
+      "Proposer de faire un petit tour dehors pour digérer",
+      "Aller aider en cuisine pour faire des allers-retours",
+      "Lancer un quiz musical intergénérationnel au salon",
+      "Sortir un jeu d'ambiance rapide qui fait rire tout le monde",
+      "Installer un hamac discret à l'ombre dans le jardin",
+      "Simuler un appel urgent du travail à la minute du café"
+    ]
+  },
+  {
+    "id": "dc_27",
+    "theme": "Un truc à ne surtout pas oublier dans sa valise avant de partir en vacances",
+    "minLabel": "Bof, on s'en passe (1)",
+    "maxLabel": "Vacances fichues (10)",
+    "category": "voyage",
+    "botAnswers": [
+      "Un roman policier déjà lu trois fois l'été dernier",
+      "Une deuxième casquette de rechange au cas où",
+      "Un petit paquet de chewing-gums à la menthe",
+      "Un tube de crème solaire presque vide au fond",
+      "Des écouteurs filaires ou un câble de secours",
+      "Sa paire de baskets confortables pour marcher longtemps",
+      "Son maillot de bain et de vraies lunettes de soleil",
+      "Le chargeur rapide du téléphone et l'adaptateur prise",
+      "Sa trousse de médicaments vitaux et sa carte bleue",
+      "Son passeport en cours de validité avant l'embarquement !"
+    ]
+  },
+  {
+    "id": "dc_28",
+    "theme": "Une chorégraphie à lancer sur la piste à 2 heures du matin",
+    "minLabel": "Statufié sur place (1)",
+    "maxLabel": "Roi du dancefloor (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Rester figé contre le mur avec son verre à la main",
+      "Taper timidement du talon en regardant ses chaussures",
+      "Faire la danse des pouces en souriant nerveusement",
+      "Balancer les épaules en rythme sur le refrain connu",
+      "Mimer la macarena en entraînant deux copains autour",
+      "Sortir un moonwalk propre traversant tout le salon",
+      "Lancer une chorégraphie synchronisée en cercle fermé",
+      "Faire la vague humaine géante avec tous les invités",
+      "Exécuter le porté culte de Dirty Dancing sans casse",
+      "Enflammer la piste avec un salto suivi d'un grand écart !"
+    ]
+  },
+  {
+    "id": "dc_29",
+    "theme": "Une qualité que tu cherches chez un colocataire",
+    "minLabel": "Détail insignifiant (1)",
+    "maxLabel": "Critère vital (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Qu'il aime exactement les mêmes céréales au petit déjeuner",
+      "Qu'il arrose parfois le cactus du balcon en été",
+      "Qu'il range toujours ses chaussures par couleur dans l'entrée",
+      "Qu'il aime bien cuisiner des gâteaux le dimanche soir",
+      "Qu'il soit toujours partant pour discuter dix minutes le soir",
+      "Qu'il respecte le calme après minuit en semaine",
+      "Qu'il fasse sa vaisselle avant que l'évier déborde",
+      "Qu'il nettoie régulièrement les parties communes sans relance",
+      "Qu'il paie toujours le loyer et les factures à la date prévue",
+      "Qu'il soit fiable, honnête et sans mauvaise surprise !"
+    ]
+  },
+  {
+    "id": "dc_30",
+    "theme": "Un endroit insolite où s'endormir",
+    "minLabel": "Très confortable (1)",
+    "maxLabel": "Réveil dangereux (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Dans un grand lit bien moelleux sous la couette fraîche",
+      "Sur un transat confortable à l'ombre d'un olivier",
+      "Dans un hamac doucement bercé entre deux pins",
+      "Affalé dans un fauteuil club pendant un documentaire",
+      "Sur la banquette arrière garée sur une aire calme",
+      "Sur un banc en bois au milieu d'une gare déserte",
+      "Assis tout habillé sur les marches froides d'un escalier",
+      "Sur le sol carrelé de la salle de bains à quatre heures",
+      "Debout appuyé contre une barre dans le dernier métro",
+      "Dans un chariot de supermarché garé sur un rond-point !"
+    ]
+  },
+  {
+    "id": "dc_31",
+    "theme": "Une façon de préparer des pâtes quand il n'y a plus rien dans le frigo",
+    "minLabel": "Survie triste (1)",
+    "maxLabel": "Festin royal (10)",
+    "category": "food",
+    "botAnswers": [
+      "Des pâtes trop cuites réchauffées à l'eau du robinet",
+      "Un bol de coquillettes froides avec deux gouttes de ketchup",
+      "Des spaghettis nature collés avec une noisette de margarine",
+      "Des pâtes simples arrosées d'huile d'olive et d'ail sec",
+      "Une poêlée rapide de pâtes au beurre et poivre noir",
+      "Des pennes dorées avec fromage râpé et herbes sèches",
+      "Une sauce improvisée ail, huile, piment et chapelure grillée",
+      "Des pâtes crémeuses au fromage fondu et moutarde à l'ancienne",
+      "Une vraie cacio e pepe brillante avec pecorino et eau de cuisson",
+      "Des tagliatelles crémeuses façon chef malgré le frigo vide !"
+    ]
+  },
+  {
+    "id": "dc_32",
+    "theme": "Un défaut qui te fait quitter la conversation sur une appli de rencontre",
+    "minLabel": "Pardonnable (1)",
+    "maxLabel": "Blocage instantané (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Fait une faute de frappe sur son propre prénom",
+      "Met trois jours pour répondre à un simple bonjour",
+      "N'envoie que des réponses d'un seul mot sec",
+      "A mis une photo floue avec son chien devant un miroir",
+      "Te demande ton signe astrologique dès la deuxième phrase",
+      "Ne parle que de son ex ou de son régime protéiné",
+      "Te propose un investissement crypto dès le troisième message",
+      "Insiste lourdement pour venir dormir chez toi le soir même",
+      "Envoie une insulte gratuite quand tu réponds dix minutes tard",
+      "Te demande un virement bancaire urgent pour débloquer son héritage"
+    ]
+  },
+  {
+    "id": "dc_33",
+    "theme": "Un nom pour un groupe de rock formé par des grands-parents",
+    "minLabel": "Pas inspiré (1)",
+    "maxLabel": "Légendaire (10)",
+    "category": "musique",
+    "botAnswers": [
+      "Les Chaises Confortables",
+      "Tisane et Pantoufles",
+      "Les Retraités du Mardi",
+      "Rocking-Chair sans Piles",
+      "Les Prothèses Électriques",
+      "Rhumatismes et Guitares",
+      "Les Papy-Métal du Jeudi",
+      "AC/DC en Déambulateur",
+      "Les Rolling Dentiers",
+      "Les Légendes d'Ehpad en Tournée !"
+    ]
+  },
+  {
+    "id": "dc_34",
+    "theme": "Une activité sportive inventée pour les paresseux",
+    "minLabel": "Trop fatigant (1)",
+    "maxLabel": "Médaille d'or canapé (10)",
+    "category": "sport",
+    "botAnswers": [
+      "Un marathon de quarante kilomètres en plein désert brûlant",
+      "Traverser la Manche à la nage sans palmes en janvier",
+      "Pousser une brouette de briques pendant trois heures",
+      "Monter six étages à pied avec deux packs d'eau",
+      "Lancer les miettes de chips depuis le canapé vers le bol",
+      "Zapper la télévision le plus vite possible avec deux pouces",
+      "Le tournoi officiel de retournement de coussin en double",
+      "Le relais synchronisé de télécommande entre deux accoudoirs",
+      "La sieste olympique chronométrée sous plaid chauffant",
+      "La compétition internationale de flemme immobile absolue !"
+    ]
+  },
+  {
+    "id": "dc_35",
+    "theme": "Quelque chose que tu peux dire à la fois au restaurant et chez le garagiste",
+    "minLabel": "Hors sujet (1)",
+    "maxLabel": "Double sens parfait (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Votre poisson pané a une drôle de couleur bleue",
+      "Mon téléphone ne capte absolument rien dans cette salle",
+      "Il manque un peu de sel dans ce joli saladier",
+      "Vous pensez que ce sera prêt dans dix minutes ?",
+      "Ça fait vraiment un drôle de bruit sous le capot",
+      "Ça va me coûter combien au total cette histoire ?",
+      "Attention, c'est encore brûlant juste en dessous !",
+      "Vous êtes sûr qu'on doit changer tout l'arrière ?",
+      "Allez-y doucement sur l'huile, s'il vous plaît !",
+      "Je crois bien que ça commence à fumer devant !"
+    ]
+  },
+  {
+    "id": "dc_36",
+    "theme": "Un truc à faire si tu es bloqué dans un ascenseur avec une célébrité",
+    "minLabel": "Gênant (1)",
+    "maxLabel": "Moment inoubliable (10)",
+    "category": "pop",
+    "botAnswers": [
+      "Fixer l'écran des étages en sueur sans bouger un cil",
+      "Faire semblant de consulter des messages imaginaires très sérieux",
+      "Siffloter faux un morceau gênant les yeux vers le plafond",
+      "Murmurer un timide bonjour puis regarder ses chaussures",
+      "Engager poliment la conversation sur la météo du jour",
+      "Lui demander gentiment un selfie mémorable avec le sourire",
+      "Partager un paquet de bonbons pour détendre toute l'ambiance",
+      "Échanger des blagues improbables en attendant le technicien",
+      "Faire un duo karaoké improvisé pour passer l'attente",
+      "Sympathiser si fort qu'elle t'invite à sa prochaine soirée !"
+    ]
+  },
+  {
+    "id": "dc_37",
+    "theme": "Une odeur du quotidien",
+    "minLabel": "À vomir (1)",
+    "maxLabel": "Paradis olfactif (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Une poissonnerie restée fermée trois jours sans clim en août",
+      "Le fond oublié d'une poubelle humide en plein soleil",
+      "Des baskets mouillées qui ont macéré deux semaines dans un sac",
+      "Un frigo débranché depuis quinze jours pendant les vacances",
+      "Le métro bondé un matin pluvieux de novembre",
+      "La pluie tiède qui tombe sur le bitume en fin d'été",
+      "Le linge tout propre qui vient de sécher au grand air",
+      "L'odeur du café fraîchement moulu au petit matin",
+      "Du bon pain chaud qui sort juste du four de la boulangerie",
+      "Des croissants dorés au beurre chaud avec vanille fraîche"
+    ]
+  },
+  {
+    "id": "dc_38",
+    "theme": "Un thème de soirée déguisée",
+    "minLabel": "Personne ne vient (1)",
+    "maxLabel": "Soirée de l'année (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Soirée impôts et factures classées par date",
+      "Tous habillés en beige uni sans aucun accessoire",
+      "Soirée pyjama triste du lundi matin pluvieux",
+      "Tenue années deux mille avec lunettes fluo",
+      "Grand bal masqué vénitien doré et mystérieux",
+      "Années vingt façon Gatsby le Magnifique et jazz",
+      "Cinéma culte et héros légendaires en costumes",
+      "Festival néon fluo avec DJ et peinture lumineuse",
+      "Soirée pirates des Caraïbes avec décors et chasse au trésor",
+      "Énorme soirée années quatre-vingts avec karaoké et boules disco !"
+    ]
+  },
+  {
+    "id": "dc_39",
+    "theme": "Une technique pour éviter de payer l'addition",
+    "minLabel": "Grillé direct (1)",
+    "maxLabel": "Arnaque de génie (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Courir vers la porte en hurlant dès que le serveur pose le ticket",
+      "Dire tout fort que tu as oublié ton portefeuille dans l'autre veste",
+      "Tenter un paiement sans contact avec une carte déjà bloquée",
+      "Disparaître aux toilettes vingt minutes juste au moment du café",
+      "Proposer un pierre-feuille-ciseaux en faisant le mort après",
+      "Diviser pile au centime pour ne payer que la moitié de ton verre",
+      "Lancer un jeu de groupe où le dernier qui bouge paie tout",
+      "Offrir un verre de bienvenue à l'équipe pour esquiver l'ardoise",
+      "Convaincre la table que c'était toi qui invitais la dernière fois",
+      "Persuader le gérant que c'est ton anniversaire avec preuve à l'appui !"
+    ]
+  },
+  {
+    "id": "dc_40",
+    "theme": "Un talent caché complètement inutile à montrer en soirée",
+    "minLabel": "Vraiment nul (1)",
+    "maxLabel": "Standing ovation (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Savoir plier sa langue en deux comme tout le monde",
+      "Faire claquer ses deux doigts sans aucun rythme",
+      "Connaître par cœur la couleur des feux rouges de sa rue",
+      "Bouger une seule oreille de deux millimètres à peine",
+      "Imiter parfaitement le bruit d'un micro-ondes qui sonne",
+      "Faire tenir une cuillère sur le bout de son nez dix secondes",
+      "Citer tous les départements français dans l'ordre en trente secondes",
+      "Jongler avec quatre verres pleins sans renverser une goutte",
+      "Deviner n'importe quelle chanson dès la première demi-seconde",
+      "Ouvrir une bouteille avec le talon puis faire un tour de magie fou !"
+    ]
+  },
+  {
+    "id": "dc_41",
+    "theme": "Une chose à faire juste avant une apocalypse zombie",
+    "minLabel": "Mort en 2 minutes (1)",
+    "maxLabel": "Survivant ultime (10)",
+    "category": "pop",
+    "botAnswers": [
+      "Aller visiter seul un sous-sol sombre sans lampe ni téléphone",
+      "Partager la localisation exacte de sa maison sur les réseaux",
+      "Sortir en claquettes crier devant la foule infectée",
+      "Essayer de négocier gentiment la paix avec un zombie affamé",
+      "Faire le plein de paquets de chips au supermarché vide",
+      "Se barricader en hauteur avec réserves d'eau et volets fermés",
+      "Trouver un véhicule tout-terrain plein d'essence et outils solides",
+      "Rejoindre un groupe soudé dans une ferme isolée avec puits",
+      "S'équiper d'armure solide, vivres longue durée et radio",
+      "Prendre un yacht ravitaillé en mer direction une île déserte sûre !"
+    ]
+  },
+  {
+    "id": "dc_42",
+    "theme": "Un plat à emporter dans un Tupperware au bureau",
+    "minLabel": "Halte au micro-ondes (1)",
+    "maxLabel": "Jalousie de l'open space (10)",
+    "category": "food",
+    "botAnswers": [
+      "Du poisson bouilli réchauffé trois minutes au micro-ondes commun",
+      "Des choux de Bruxelles tièdes à l'œuf dur sans assaisonnement",
+      "Des épinards liquides oubliés dans un vieux bocal terni",
+      "Une salade de riz froide avec une boîte de thon nature",
+      "Un reste de pâtes bolognaise réchauffé sans parmesan",
+      "Un bon gratin dauphinois fondant au fromage doré",
+      "Un curry thaï parfumé au lait de coco et riz jasmin",
+      "Des lasagnes maison mijotées quatre heures avec béchamel",
+      "Un bowl saumon frais mariné, avocat, mangue et sésame grillé",
+      "Un pavé de bœuf sauce poivre avec purée maison truffée !"
+    ]
+  },
+  {
+    "id": "dc_43",
+    "theme": "Un signe qui prouve que tu deviens officiellement vieux",
+    "minLabel": "Encore jeune (1)",
+    "maxLabel": "Carte Vermeil validée (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Commander un dessert au lieu de deux tournées au bar",
+      "Dormir huit heures complètes le samedi matin sans fête",
+      "Préférer une bouteille d'eau pétillante à minuit",
+      "Trouver la musique d'une boîte beaucoup trop forte pour parler",
+      "Prendre dix minutes à râler sur l'emballage des nouveaux yaourts",
+      "Avoir un tiroir dédié exclusivement aux jolis sacs en papier",
+      "Avoir mal au bas du dos juste en ayant dormi dans son lit",
+      "Être sincèrement excité par l'achat d'une nouvelle éponge",
+      "Dire « de mon temps » devant des morceaux sortis il y a dix ans",
+      "Se coucher volontairement à vingt-et-une heures un samedi soir !"
+    ]
+  },
+  {
+    "id": "dc_44",
+    "theme": "Une excuse bidon pour rater le cours de sport au lycée",
+    "minLabel": "Le prof rigole (1)",
+    "maxLabel": "Dispense à l'année (10)",
+    "category": "sport",
+    "botAnswers": [
+      "J'ai oublié mon short dans le bus ce matin",
+      "J'ai trop mangé de frites à la cantine ce midi",
+      "J'ai mal au petit doigt gauche depuis la récré",
+      "Mes lacets se défont tout seuls quand je cours vite",
+      "J'ai pris un coup de soleil sur la nuque hier",
+      "Je me suis tordu la cheville en descendant du bus scolaire",
+      "Mon médecin a interdit toute course jusqu'aux vacances",
+      "J'ai oublié ma ventoline à la maison pour l'endurance",
+      "J'ai une déchirure au mollet avec certificat papier",
+      "J'ai un plâtre géant autour de la jambe jusqu'en juin !"
+    ]
+  },
+  {
+    "id": "dc_45",
+    "theme": "Un souvenir gênant qui revient à 2 heures du matin quand tu essaies de dormir",
+    "minLabel": "Petit sourire (1)",
+    "maxLabel": "Envie de disparaître (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Avoir répondu « bon appétit à vous aussi » au serveur",
+      "Avoir dit « salut » dans la rue à quelqu'un qui saluait derrière",
+      "Avoir poussé une porte marquée « tirer » devant trois personnes",
+      "Avoir appelé sa maîtresse « maman » devant toute la classe",
+      "Avoir trébiché en montant sur l'estrade devant tout le lycée",
+      "Avoir envoyé une capture d'écran de la conversation à la personne même",
+      "Avoir lâché un énorme rire nerveux pendant une minute de silence",
+      "Avoir déchiré son pantalon en se baissant lors d'une fête",
+      "Avoir oublié le prénom de sa moitié devant ses beaux-parents",
+      "Avoir vomi dans le pot de plantes d'un client en plein dîner !"
+    ]
+  },
+  {
+    "id": "dc_46",
+    "theme": "Une boisson à commander au bar pour avoir l'air mystérieux",
+    "minLabel": "Sirop à l'eau (1)",
+    "maxLabel": "Agent 007 (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Un grand verre de lait tiède avec une petite paille fluo",
+      "Un sirop de grenadine très sucré avec parasol rose",
+      "Une bière blonde ordinaire servie dans un gobelet mou",
+      "Un diabolo menthe bien frais bu tout doucement",
+      "Un simple coca avec trois tranches de citron jaune",
+      "Un Spritz amer observé derrière ses lunettes noires",
+      "Un gin tonic bien sec avec une tranche de concombre",
+      "Un Old Fashioned au whisky fumé et zeste d'orange",
+      "Un Negroni corsé bu en silence au fond du comptoir",
+      "Un Vodka Martini sec au shaker, jamais à la cuillère !"
+    ]
+  },
+  {
+    "id": "dc_47",
+    "theme": "Un lieu où il ne faut surtout pas éclater de rire",
+    "minLabel": "Pas grave (1)",
+    "maxLabel": "Excommunication directe (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Dans la queue du supermarché un samedi après-midi",
+      "Dans un ascenseur rempli d'inconnus silencieux",
+      "Pendant une photo de groupe qui prend vingt secondes",
+      "Pendant que quelqu'un raconte sa chute en trottinette",
+      "Au milieu d'un spectacle d'opéra très solennel",
+      "Pendant un examen écrit silence absolu dans l'amphi",
+      "Au moment où le patron annonce des coupes budgétaires",
+      "Juste quand un témoin prononce ses vœux de mariage",
+      "Pendant que le juge rend un verdict très grave",
+      "En plein recueillement silencieux d'un enterrement !"
+    ]
+  },
+  {
+    "id": "dc_48",
+    "theme": "Un objet du siècle dernier à expliquer à un enfant de 8 ans",
+    "minLabel": "Trop facile (1)",
+    "maxLabel": "Science-fiction totale (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Une brosse à dents manuelle en plastique souple",
+      "Un vieux crayon à papier gris avec gomme au bout",
+      "Une carte postale écrite à la main avec un timbre",
+      "Un téléphone fixe accroché au mur avec un fil en spirale",
+      "Un walkman à piles avec une cassette magnétique rembobinée au stylo",
+      "Un minitel beige qui facture à la minute chaque page",
+      "Un appareil photo jetable avec pellicule de vingt-quatre poses",
+      "Une disquette souple contenant à peine une demi-photo floue",
+      "Un bottin téléphonique papier épais de deux mille pages",
+      "Un fax thermique qui imprime lentement sur du papier qui s'efface !"
+    ]
+  },
+  {
+    "id": "dc_49",
+    "theme": "Une résolution du Nouvel An",
+    "minLabel": "Abandonnée le 2 janvier (1)",
+    "maxLabel": "Tenue toute la vie (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Tout arrêter net sans jamais céder une seule journée",
+      "Se lever tous les dimanches à cinq heures pour méditer dehors",
+      "Supprimer totalement le sucre et le café dès le réveil",
+      "Courir dix kilomètres chaque matin même sous la grêle",
+      "Aller à la salle de sport cinq fois par semaine",
+      "Lire au moins deux grands romans chaque mois avant minuit",
+      "Boire un grand verre d'eau dès le matin avant le café",
+      "Appeler ses grands-parents chaque week-end sans faute",
+      "Faire une soirée sans écrans chaque semaine en famille",
+      "Se brosser les dents le matin avant de partir travailler !"
+    ]
+  },
+  {
+    "id": "dc_50",
+    "theme": "Un nom pour un cocktail maison très douteux",
+    "minLabel": "Jus de fruit sage (1)",
+    "maxLabel": "Trou noir garanti (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Le Limonade-Citron Doux",
+      "Le Jus de Pomme Timide",
+      "La Menthe à l'Eau Fraîche",
+      "Le Panaché du Dimanche",
+      "Le Planteur Pimenté du Tonton",
+      "Le Mélange Mystère du Fond de Bar",
+      "La Potion Verte Qui Pique Fort",
+      "Le Béton Armé au Rhum Blanc",
+      "Le Trou Noir Foudroyant Sans Retour",
+      "Le Décapant Nucléaire aux Cinq Alcools !"
+    ]
+  },
+  {
+    "id": "dc_51",
+    "theme": "Un moyen de transport pour traverser la France",
+    "minLabel": "Galère absolue (1)",
+    "maxLabel": "Grand luxe (10)",
+    "category": "voyage",
+    "botAnswers": [
+      "En trottinette sans selle sur les nationales pluvieuses",
+      "En stop avec une pancarte écrite au crayon gris pâle",
+      "Sur un vieux vélo sans vitesses contre le vent",
+      "Dans un bus de nuit lent qui s'arrête toutes les heures",
+      "En covoiturage avec quatre inconnus dans une citadine",
+      "En voiture confortable avec playlist et pauses café",
+      "En TGV première classe direct de centre-ville à centre-ville",
+      "En grand camping-car aménagé avec cuisine et douche",
+      "En voiture de sport décapotable sur les routes côtières",
+      "En jet privé champagne servi entre Paris et Nice !"
+    ]
+  },
+  {
+    "id": "dc_52",
+    "theme": "Une phrase que seul un gamer ou un geek peut comprendre",
+    "minLabel": "Grand public (1)",
+    "maxLabel": "Langage extraterrestre (10)",
+    "category": "pop",
+    "botAnswers": [
+      "Je fais une petite pause pour manger quelque chose",
+      "Attends deux secondes, j'arrive tout de suite",
+      "C'est un nouveau niveau un peu plus difficile que l'autre",
+      "Il y a encore un gros bug graphique sur cette map",
+      "Couvre-moi vite pendant que je recharge mon ulti !",
+      "Je me suis fait stream-snipe en plein speedrun any%",
+      "Farm l'aggro du boss avant le cooldown du healer !",
+      "Fais un alt-F4 pour débloquer ton DPS en raid mythique",
+      "Nerf le hitbox de ce boss, il one-shot à travers le wall !",
+      "Roll 20 nat sur ton jet de charisme pour kite le gank en lane !"
+    ]
+  },
+  {
+    "id": "dc_53",
+    "theme": "Un truc que tu achètes en brocante à 2 euros",
+    "minLabel": "Déchet pur (1)",
+    "maxLabel": "Trésor caché (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Une boîte en fer rouillée totalement vide et cabossée",
+      "Un vieux bouchon de bouteille en liège tout effrité",
+      "Une chaussette dépareillée abandonnée sur une bâche",
+      "Un mug publicitaire fissuré d'une banque disparue",
+      "Un vieux polar de poche légèrement jauni mais entier",
+      "Un beau plateau en bois sculpté juste un peu rayé",
+      "Une lampe vintage des années soixante-dix qui fonctionne",
+      "Un vinyle original de rock en état presque neuf",
+      "Une console rétro complète dans sa boîte d'origine",
+      "Un tableau signé oublié valant cinq mille euros !"
+    ]
+  },
+  {
+    "id": "dc_54",
+    "theme": "Une punchline à sortir en gagnant à Mario Kart",
+    "minLabel": "Fair-play ennuyeux (1)",
+    "maxLabel": "Perte d'amis immédiate (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Bien joué à tous, belle course très disputée !",
+      "Tu as vraiment bien roulé sur le dernier virage",
+      "Dommage pour toi, c'est passé à un cheveu près",
+      "Alors, on a oublié d'appuyer sur le bouton d'accélérateur ?",
+      "Merci pour le cadeau juste devant la ligne d'arrivée !",
+      "Tu vois mon pot d'échappement ? Regarde-le encore un tour !",
+      "La carapace bleue s'appelle le karma, mon petit pote !",
+      "Désolé mais ton pilotage ressemble à un caddie crevé",
+      "Rentre chez toi jouer à la marchande, la piste est à moi !",
+      "Efface ta sauvegarde tout de suite, c'est une humiliation totale !"
+    ]
+  },
+  {
+    "id": "dc_55",
+    "theme": "Un ingrédient secret dans un gâteau d'anniversaire",
+    "minLabel": "Empoisonnement (1)",
+    "maxLabel": "Délice divin (10)",
+    "category": "food",
+    "botAnswers": [
+      "Des piments forts mélangés à de l'huile d'olive piquante",
+      "Trois gousses d'ail cru écrasées au fond de la pâte",
+      "Du gros sel gemme remplacé à la place du sucre",
+      "Des morceaux de courgette crue sans chocolat",
+      "Un soupçon de poivre noir trop marqué dans la crème",
+      "Un filet de jus d'orange fraîchement pressé",
+      "De la bonne pâte à tartiner noisette au cœur",
+      "Des éclats de pralines roses croquantes au milieu",
+      "Une ganache fondante chocolat noir fleur de sel",
+      "Un cœur coulant caramel beurre salé et vanille de Madagascar !"
+    ]
+  },
+  {
+    "id": "dc_56",
+    "theme": "Une épreuve à ajouter aux prochains Jeux Olympiques",
+    "minLabel": "Zéro audience (1)",
+    "maxLabel": "Record du monde TV (10)",
+    "category": "sport",
+    "botAnswers": [
+      "Compter lentement les moutons sans bouger dans un couloir",
+      "Regarder une horloge murale pendant quatre heures de suite",
+      "Plier proprement vingt serviettes carrées en silence",
+      "Marcher avec une cuillère en bois et un œuf frais",
+      "Le cache-cache géant chronométré dans un stade vide",
+      "Le relais de chaises musicales en costume complet",
+      "La course d'obstacles en bouée gonflable sur piscine",
+      "Le saut à la perche synchronisé au-dessus d'un torrent",
+      "Le dodgeball géant nocturne à trente mètres de hauteur",
+      "La finale mondiale de ventriglisse géant sur cent mètres en pente !"
+    ]
+  },
+  {
+    "id": "dc_57",
+    "theme": "Une raison de se lever à 5 heures du matin avec le sourire",
+    "minLabel": "Cauchemar total (1)",
+    "maxLabel": "Meilleur jour de l'année (10)",
+    "category": "voyage",
+    "botAnswers": [
+      "Déboucher un évier glacé qui fuit depuis minuit",
+      "Devoir passer deux heures dans les bouchons sous la pluie",
+      "Partir faire des analyses médicales à jeun sous le brouillard",
+      "Attraper le premier train pour une réunion sans café",
+      "Sortir promener le chien sous un petit vent d'automne",
+      "Voir un beau lever de soleil rouge depuis un sommet",
+      "Partir entre amis pour un grand road-trip en voiture",
+      "Prendre la route des vacances au bord de l'océan",
+      "Embarquer enfin pour l'avion d'un voyage de rêve !",
+      "Accueillir un grand bonheur inoubliable ou le matin de Noël !"
+    ]
+  },
+  {
+    "id": "dc_58",
+    "theme": "Un petit plaisir coupable du week-end",
+    "minLabel": "Trop banal (1)",
+    "maxLabel": "Bonheur absolu (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Manger le dernier bout de pain dur debout près du lavabo",
+      "Boire un verre d'eau tiède en lisant des factures",
+      "Regarder une rediffusion de jeu télé à deux heures",
+      "Grignoter deux biscuits au chocolat en cachette dans la cuisine",
+      "Prendre une longue douche brûlante sans regarder l'heure",
+      "Faire une grande grasse matinée jusqu'à midi sans réveil",
+      "Regarder sa série préférée sous un plaid avec du chocolat chaud",
+      "Déjeuner au lit avec des croissants frais encore tièdes",
+      "Couper son téléphone deux jours dans un spa au vert",
+      "Week-end complet détente, apéro soleil et zéro corvée !"
+    ]
+  },
+  {
+    "id": "dc_59",
+    "theme": "Un truc qu'on retrouve toujours au fond d'un tiroir de cuisine",
+    "minLabel": "Direct poubelle (1)",
+    "maxLabel": "Relique sacrée (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Une miette collée à une vieille capsule de bière rouillée",
+      "Un bouchon de stylo sec mâchouillé sans son crayon",
+      "Trois trombones tordus mêlés à de la poussière grise",
+      "Une pile plate ancienne et deux élastiques secs",
+      "Un vieux paquet de bougies d'anniversaire déjà entamé",
+      "Une paire de ciseaux qui coupe à peine le papier",
+      "Un jeu de cartes presque complet et un ouvre-bouteille",
+      "Un couteau à fromage solide encore tout neuf",
+      "Un rouleau de scotch neuf qui sauve toujours la mise",
+      "La clé mystérieuse en laiton qui ouvre un vieux trésor !"
+    ]
+  },
+  {
+    "id": "dc_60",
+    "theme": "Une réplique de film d'action à prononcer en sortant des toilettes",
+    "minLabel": "Aucun effet (1)",
+    "maxLabel": "Classe légendaire (10)",
+    "category": "pop",
+    "botAnswers": [
+      "Bon, je retourne m'asseoir avec vous tranquillement",
+      "Quelqu'un sait s'il reste un peu d'eau fraîche ?",
+      "N'oubliez surtout pas d'éteindre la lumière derrière vous",
+      "Ça va aller, je crois qu'il fait meilleur ici dehors",
+      "Personne n'entre là-dedans avant au moins cinq minutes !",
+      "Mission accomplie, le secteur est désormais totalement sécurisé !",
+      "Je reviendrai quand les renforts auront réparé la serrure !",
+      "Sortez tous du bâtiment, l'explosion est imminente !",
+      "Hasta la vista, j'ai survécu à l'impossible aujourd'hui !",
+      "Les vrais héros ne regardent jamais la cuvette qui explose !"
+    ]
+  },
+  {
+    "id": "dc_61",
+    "theme": "Une compétence à mettre sur son CV pour se démarquer",
+    "minLabel": "Recalé à l'entrée (1)",
+    "maxLabel": "Nommé PDG (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Sait ouvrir un document texte avec deux clics",
+      "Possède une adresse e-mail avec prénom et nom propres",
+      "Arrive parfois à l'heure quand il ne pleut pas",
+      "Maîtrise les tableaux simples et les raccourcis clavier",
+      "Gère les urgences client avec calme et diplomatie",
+      "Parle couramment quatre langues sans accent marqué",
+      "A géré un budget de dix millions sans un centime d'écart",
+      "Double le chiffre d'affaires d'une équipe en six mois",
+      "A sauvé son entreprise entière d'une panne critique en direct",
+      "Ancien astronaute polyglotte lauréat d'un prix d'innovation !"
+    ]
+  },
+  {
+    "id": "dc_62",
+    "theme": "Un truc que tu fais à l'hôtel mais jamais chez toi",
+    "minLabel": "Très sage (1)",
+    "maxLabel": "Interdit de séjour (10)",
+    "category": "voyage",
+    "botAnswers": [
+      "Poser sa valise ouverte proprement près du mur",
+      "Fermer les rideaux avant d'allumer la petite lampe",
+      "Tester vite fait la pression de la douche à l'arrivée",
+      "Allumer la télévision dès qu'on pose la veste sur le lit",
+      "Sauter tout habillé directement au milieu du lit géant",
+      "Utiliser trois serviettes neuves pour une seule douche chaude",
+      "Régler la climatisation au maximum sous une grosse couette",
+      "Dévaliser tous les petits flacons de savon pour les valises",
+      "Laisser le peignoir ouvert et commander frites au lit à minuit",
+      "Remplacer la moquette par un grand slip-glissade mousse dans la baignoire !"
+    ]
+  },
+  {
+    "id": "dc_63",
+    "theme": "Un goût de chips qui devrait exister",
+    "minLabel": "Écœurant (1)",
+    "maxLabel": "Rupture de stock mondiale (10)",
+    "category": "food",
+    "botAnswers": [
+      "Poisson pourri mariné au vinaigre de cidre chaud",
+      "Lait fermenté à la réglisse salée et menthe forte",
+      "Chou bouilli nature sans aucune trace de sel",
+      "Eau minérale légère avec une pointe de concombre",
+      "Pesto basilic doux légèrement parfumé à l'ail",
+      "Tomate cerise grillée et romarin croustillant",
+      "Cheddar affiné fondu avec oignons caramélisés",
+      "Poulet rôti du dimanche au jus de thym doré",
+      "Fromage à raclette fondant avec lardons fumés",
+      "Camembert rôti au four et éclats de truffe noire !"
+    ]
+  },
+  {
+    "id": "dc_64",
+    "theme": "Une chanson capable de réveiller n'importe qui en 3 secondes",
+    "minLabel": "Berceuse soporifique (1)",
+    "maxLabel": "Réveil nucléaire (10)",
+    "category": "musique",
+    "botAnswers": [
+      "Un murmure doux de pluie fine sur une vitre",
+      "Une petite harpe lente jouée dans une pièce lointaine",
+      "Une guitare acoustique calme sur trois accords doux",
+      "Une petite mélodie pop rythmée à volume moyen",
+      "Un claquement de mains sec suivi d'un coup de cymbale",
+      "Le générique cuivré d'un film d'action à plein tube",
+      "Un gros riff de guitare électrique dès la première seconde",
+      "Un solo de cornemuse écossaise juste au pied du lit",
+      "Une fanfare militaire complète avec trompettes et tambours",
+      "Une sirène d'alerte nucléaire doublée d'un hard-rock à fond !"
+    ]
+  },
+  {
+    "id": "dc_65",
+    "theme": "Une situation où il vaut mieux faire semblant de ne pas connaître son ami",
+    "minLabel": "Petite honte (1)",
+    "maxLabel": "Inconnu au bataillon (10)",
+    "category": "soiree",
+    "botAnswers": [
+      "Il fait tomber une pièce de monnaie par terre",
+      "Il marche maladroitement sur son propre lacet défait",
+      "Il salue avec enthousiasme quelqu'un qui ne l'a pas vu",
+      "Il renverse son verre d'eau entier sur son jean clair",
+      "Il demande bruyamment pourquoi il y a deux fourchettes",
+      "Il se met à chanter très faux au milieu du restaurant",
+      "Il négocie cinquante centimes sur une baguette à la caisse",
+      "Il s'endort en ronflant fort au premier rang du spectacle",
+      "Il se dispute avec la statue d'un magasin en l'insultant",
+      "Il plonge tout nu dans la fontaine municipale devant la presse !"
+    ]
+  },
+  {
+    "id": "dc_66",
+    "theme": "Un cadeau de Noël reçu de ta grand-mère",
+    "minLabel": "Tricot qui gratte (1)",
+    "maxLabel": "Meilleure mamie du monde (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Un vieux calendrier publicitaire de sa pharmacie de quartier",
+      "Une boîte de mouchoirs en papier à moitié vide",
+      "Un pull beige qui gratte trois tailles trop grand",
+      "Une paire de grosses chaussettes chaudes faites à la main",
+      "Un gros bocal de confiture maison aux abricots du jardin",
+      "Une belle boîte métallique remplie de biscuits sablés",
+      "Un billet de cent euros glissé dans une jolie carte",
+      "Le repas royal du dimanche avec son gratin secret",
+      "Un magnifique week-end au soleil offert en secret",
+      "Les clés de la maison de campagne avec le grand jardin !"
+    ]
+  },
+  {
+    "id": "dc_67",
+    "theme": "Un mot de passe Wi-Fi à donner à tes invités",
+    "minLabel": "Trop simple (1)",
+    "maxLabel": "Casse-tête diabolique (10)",
+    "category": "fun",
+    "botAnswers": [
+      "azer1234",
+      "wifi2026",
+      "saloncafe",
+      "motdepasse12",
+      "TuLeTrouvesPas!",
+      "DemandeGentiment_7",
+      "PasDeStream4KCeSoir#9",
+      "FaisLaVaisselleAvant_2026",
+      "7J4k!qP9#vX2mZ@8wL",
+      "OubliePasMajuscule_9Z!x7&L4#kQpR2*"
+    ]
+  },
+  {
+    "id": "dc_68",
+    "theme": "Une façon originale de dire “Bonne nuit”",
+    "minLabel": "Glauque (1)",
+    "maxLabel": "Poétique et mémorable (10)",
+    "category": "famille",
+    "botAnswers": [
+      "Bon bah dors bien tant que tu respires encore",
+      "À demain matin si le plafond ne s'effondre pas",
+      "Bonne nuit, fais pas trop attention aux bruits d'armoire",
+      "Bonne nuit simple, dors comme une souche",
+      "File sous la couette recharger les batteries à fond",
+      "Fais de beaux rêves dorés jusqu'au lever du soleil",
+      "Que les étoiles veillent doucement sur ton oreiller",
+      "Embarque vite dans le train soyeux des doux songes",
+      "Que la nuit t'offre ton plus grand voyage étoilé",
+      "Que ton sommeil soit aussi doux qu'un nuage d'été éternel !"
+    ]
+  },
+  {
+    "id": "dc_69",
+    "theme": "Un bruitage à faire avec la bouche pour remplacer le klaxon d'une voiture",
+    "minLabel": "Inaudible (1)",
+    "maxLabel": "Tout le quartier se retourne (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Un tout petit soupir muet lèvres closes",
+      "Un discret « bip » prononcé très doucement",
+      "Un petit toussotement timide à travers la vitre",
+      "Un « pouêt » bref façon jouet en caoutchouc mou",
+      "Un « tut-tut » clair qui fait sourire les piétons",
+      "Un grand « BIIIIP » bien grave imitant un gros camion",
+      "Un bruit de corne de brume tenant dix bonnes secondes",
+      "Une trompette de paquebot poussée à pleins poumons",
+      "Un cri strident de tyrex mélangé à une sirène de train",
+      "Un rugissement surhumain faisant trembler tous les rétroviseurs !"
+    ]
+  },
+  {
+    "id": "dc_70",
+    "theme": "Un métier du futur en l'an 2100",
+    "minLabel": "Totalement inutile (1)",
+    "maxLabel": "Sauveur de l'humanité (10)",
+    "category": "pop",
+    "botAnswers": [
+      "Compteur manuel de nuages gris sur écran tactile",
+      "Classeur de vieux câbles USB oubliés du siècle passé",
+      "Styliste de chaussettes numériques pour avatars timides",
+      "Guide touristique à vélo dans les parcs flottants",
+      "Traducteur simultané de miaulements de chats connectés",
+      "Architecte de fermes solaires sur les toits des villes",
+      "Réparateur de robots domestiques en panne d'énergie",
+      "Pilote de navette rapide entre Paris et la Lune",
+      "Médecin génétique capable de rajeunir chaque cellule",
+      "Sauveur de la planète maître du climat et de l'eau pure !"
+    ]
+  },
+  {
+    "id": "dc_71",
+    "theme": "Un plat à ne surtout pas commander avant un long trajet en voiture",
+    "minLabel": "Digestif et léger (1)",
+    "maxLabel": "Arrêt d'urgence obligatoire (10)",
+    "category": "food",
+    "botAnswers": [
+      "Une pomme croquante avec deux petits biscuits secs",
+      "Une tranche de jambon blanc avec du riz nature",
+      "Un sandwich léger pain frais, tomate et blanc de poulet",
+      "Une petite assiette de pâtes au beurre plutôt sage",
+      "Un gros burger double fromage avec frites bien salées",
+      "Une raclette bien coulante avec charcuterie et vin blanc",
+      "Une grande choucroute garnie avec saucisses et chou tiède",
+      "Un cassoulet brûlant au confit, haricots blancs et ail",
+      "Un immense plateau de fruits de mer tièdes à la mayonnaise",
+      "Un triple chili con carne ultra épicé avec milk-shake entier !"
+    ]
+  },
+  {
+    "id": "dc_72",
+    "theme": "Une chose que tu prends en photo alors que personne ne la regardera jamais",
+    "minLabel": "Chef-d'œuvre (1)",
+    "maxLabel": "Stockage gaspillé (10)",
+    "category": "fun",
+    "botAnswers": [
+      "Le magnifique panorama du coucher de soleil entre amis",
+      "La photo souvenir drôle de toute la bande en soirée",
+      "Ton chien endormi dans une position complètement absurde",
+      "Une affiche de concert sympa croisée vite fait dans le métro",
+      "Un beau plat bien présenté posé sur une table de brasserie",
+      "La plaque d'immatriculation d'une voiture garée à côté",
+      "La notice papier chiffonnée du compteur électrique au sous-sol",
+      "L'étiquette du tarif horaire dans un parking souterrain vide",
+      "Un écran noir tout flou pris par erreur dans ta poche",
+      "Le coin gris du sol de ta salle de bains à deux heures !"
+    ]
+  }
+]

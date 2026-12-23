@@ -1,0 +1,205 @@
+﻿<section id="screen-game" class="drunk-be-root">
+  <link rel="stylesheet" href="/css/drunkopoly.css?v=4.5" />
+
+  <!-- Zone A : Header supérieur + séparateur doré -->
+  <header class="drunk-be-header-wrap">
+    <div class="drunk-be-header">
+      <div class="drunk-be-brand">
+        <div class="drunk-be-title">DRUNKOPOLY</div>
+        <div class="drunk-be-subtitle">BLACK EDITION</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="rules-help-btn" type="button" data-rules-game="drunkopoly" aria-label="Règles Drunkopoly">?</button>
+        <div id="be-conn-badge" class="drunk-be-conn-pill">
+          <span class="drunk-be-conn-dot"></span>
+          <span id="be-conn-text">Connecté</span>
+        </div>
+      </div>
+    </div>
+    <div class="drunk-be-divider"></div>
+  </header>
+
+  <!-- Zone B : Carte Joueur compacte -->
+  <div class="drunk-be-player-card">
+    <div id="be-player-av-wrap" class="drunk-be-avatar-ring">
+      <img id="be-pawn-selfie" class="drunk-be-avatar-img" src="/tv/tex/avatar_1.jpg" alt="Avatar" />
+      <img id="be-pawn-sprite" class="hidden" src="/pawns/pawn_red_cam_0.webp" alt="" />
+    </div>
+    <div class="drunk-be-player-info">
+      <div class="drunk-be-name-row">
+        <span id="be-player-name" class="drunk-be-player-name">JOUEUR</span>
+        <span id="be-player-dot" class="drunk-be-color-dot"></span>
+      </div>
+      <div class="drunk-be-sub-row">
+        <span id="be-player-sub" class="drunk-be-player-sub">Case 0 • 0 gorgée</span>
+        <svg class="drunk-be-sip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E6C26E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h14l-7 8-7-8z"/><path d="M12 12v8"/><path d="M8 20h8"/><line x1="7" y1="6.5" x2="17" y2="6.5" stroke-opacity="0.55"/>
+        </svg>
+      </div>
+    </div>
+    <div class="drunk-be-right-pills">
+      <div id="be-turn-pill" class="drunk-be-turn-pill">EN ATTENTE</div>
+      <span id="be-alcootest-pill" class="drunk-be-bac-pill hidden">0.00 g/L</span>
+    </div>
+  </div>
+
+  <!-- Zone C : Scène centrale dynamique -->
+  <main class="drunk-be-stage">
+    <!-- État 1 : ROLL -->
+    <div id="be-state-roll" class="drunk-be-panel-center">
+      <div class="drunk-be-roll-stage">
+        <span class="drunk-be-star drunk-be-star-1" aria-hidden="true">✦</span>
+        <span class="drunk-be-star drunk-be-star-2" aria-hidden="true">✦</span>
+        <span class="drunk-be-star drunk-be-star-3" aria-hidden="true">✦</span>
+        <div class="drunk-be-orbit" aria-hidden="true"></div>
+        <div id="be-dice-medallion" class="drunk-be-medallion" title="Lancer le dé">
+          <img id="be-dice-img" class="drunk-be-dice-img" src="/tv/tex/die_3d_1.png" alt="Dé 3D" />
+        </div>
+      </div>
+      <div class="drunk-be-hint">Appuie pour lancer</div>
+    </div>
+
+    <!-- État 2 : CASE ACTION -->
+    <div id="be-state-action" class="drunk-be-panel-center hidden">
+      <div id="be-action-card" class="drunk-be-glass-card">
+        <div id="be-case-badge" class="drunk-be-case-badge">CASE 0</div>
+        <div id="be-case-icon" class="drunk-be-case-icon" aria-hidden="true">
+          <img id="be-case-art-img" class="drunk-be-case-art" src="/tv/tex/v2_drink_whisky.jpg" alt="" />
+        </div>
+        <div id="be-case-title" class="drunk-be-case-title">ACTION</div>
+        <div id="be-case-action" class="drunk-be-case-action">Action en cours...</div>
+        <div id="be-case-colors" class="drunk-be-colors-row"></div>
+      </div>
+    </div>
+
+    <!-- État 3 : CARD_DRAWN (3 temps) -->
+    <div id="be-state-card" class="drunk-be-panel-center hidden">
+      <div id="be-card-case-badge" class="drunk-be-case-badge">CARTES • CASE 3</div>
+      <div id="be-flip-scene" class="drunk-be-flip-scene">
+        <div id="be-flip-card" class="drunk-be-flip-card">
+          <div class="drunk-be-flip-face drunk-be-card-back">
+            <img src="/cards_kit/sprites/dos_de_carte.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Dos de carte" />
+          </div>
+          <div class="drunk-be-flip-face drunk-be-card-front">
+            <img class="drunk-be-card-base" src="/cards_kit/sprites/carte_base_vierge.png" alt="Carte" />
+            <div id="be-card-art-layer" style="position:absolute;inset:0;">
+              <div class="drunk-be-corner-tl">
+                <img id="be-card-rank" class="drunk-be-corner-rank" src="/cards_kit/sprites/rank_A.png" alt="" />
+                <img id="be-card-corner-suit" class="drunk-be-corner-suit" src="/cards_kit/sprites/suit_pique.png" alt="" />
+              </div>
+              <div class="drunk-be-corner-br">
+                <img id="be-card-rank-br" class="drunk-be-corner-rank" src="/cards_kit/sprites/rank_A.png" alt="" />
+                <img id="be-card-corner-suit-br" class="drunk-be-corner-suit" src="/cards_kit/sprites/suit_pique.png" alt="" />
+              </div>
+              <div class="drunk-be-pips-zone">
+                <img id="be-card-char" class="drunk-be-card-char hidden" src="" alt="" />
+                <div id="be-card-pips" style="position:relative;width:100%;height:100%;"></div>
+              </div>
+            </div>
+            <div id="be-card-rule-face" class="drunk-be-rule-face hidden">
+              <div class="drunk-be-rule-chip">
+                <img id="be-rule-rank" style="width:18px;height:18px;object-fit:contain;" src="/cards_kit/sprites/rank_A.png" alt="" />
+                <img id="be-rule-suit" style="width:18px;height:18px;object-fit:contain;" src="/cards_kit/sprites/suit_pique.png" alt="" />
+              </div>
+              <div class="drunk-be-rule-divider"></div>
+              <div id="be-card-rule-inline" class="drunk-be-rule-text"></div>
+              <div class="drunk-be-rule-divider"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="be-card-prompt" class="drunk-be-hint">Appuie pour retourner</div>
+    </div>
+
+    <!-- État 4 : CHOICE (centré dans carte Art Déco) -->
+    <div id="be-state-choice" class="drunk-be-panel-center hidden">
+      <div class="drunk-be-glass-card drunk-be-choice-card">
+        <div class="drunk-be-case-badge">CHOIX</div>
+        <div id="be-choice-title" class="drunk-be-choice-heading">CHOIX</div>
+        <div id="be-choice-list" class="drunk-be-choice-list"></div>
+      </div>
+    </div>
+
+    <!-- État 5 : WAIT -->
+    <div id="be-state-wait" class="drunk-be-panel-center hidden">
+      <div class="drunk-be-glass-card drunk-be-wait-card">
+        <div class="drunk-be-wait-ring">
+          <img id="be-wait-dice-img" class="drunk-be-wait-dice" src="/tv/tex/die_3d_1.png" alt="Dé" />
+        </div>
+        <div id="be-wait-badge" class="drunk-be-case-badge">TOUR EN COURS</div>
+        <div id="be-wait-msg" class="drunk-be-case-action">En attente des autres joueurs...</div>
+      </div>
+    </div>
+
+    <!-- État 6 : ROUND_END -->
+    <div id="be-state-round-end" class="drunk-be-panel-center hidden">
+      <div class="drunk-be-glass-card">
+        <div class="drunk-be-case-badge">MANCHE TERMINÉE</div>
+        <div class="drunk-be-case-icon" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="beTrophyG" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF5D1"/>
+                <stop offset="0.5" stop-color="#E6C26E"/>
+                <stop offset="1" stop-color="#A3781F"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 4h12v5a6 6 0 0 1-12 0V4Z" fill="url(#beTrophyG)" stroke="#FFF3C7" stroke-width="0.9"/>
+            <path d="M6 5.5H4a2 2 0 0 0 0 4h2M18 5.5h2a2 2 0 0 1 0 4h-2" stroke="url(#beTrophyG)" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="10.5" y="14.5" width="3" height="4" fill="url(#beTrophyG)"/>
+            <path d="M7.5 18.5h9l1 3h-11l1-3Z" fill="url(#beTrophyG)" stroke="#FFF3C7" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <div class="drunk-be-case-title">CLASSEMENT</div>
+        <div id="be-round-ranking" class="drunk-be-ranking-list"></div>
+      </div>
+    </div>
+
+    <!-- État 7 : PAUSE (Joueur déconnecté) -->
+    <div id="be-state-pause" class="drunk-be-panel-center hidden">
+      <div class="drunk-be-glass-card drunk-be-pause-card">
+        <div class="drunk-be-case-badge">PARTIE EN PAUSE</div>
+        <div class="drunk-be-case-icon" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/>
+          </svg>
+        </div>
+        <div id="be-pause-title" class="drunk-be-case-title">JOUEUR DÉCONNECTÉ</div>
+        <div id="be-pause-msg" class="drunk-be-case-action">En attente de reconnexion...</div>
+        <div id="be-pause-actions" class="drunk-be-choice-list" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Zone D : Bouton CTA principal (zone du pouce) + Micro-footer -->
+  <footer class="drunk-be-bottom">
+    <div id="be-slave-panel" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(22,22,26,0.85);border:1px solid rgba(212,175,55,0.4);">
+      <span id="be-slave-label" style="font-size:12px;color:#E6C26E;font-weight:700;">Ton esclave</span>
+      <button id="be-btn-slave-punish" class="drunk-be-quit" style="border-color:#EF4444;color:#FCA5A5;" type="button">+4 GORGÉES</button>
+    </div>
+    <div class="drunk-be-thumb-zone">
+      <button id="be-btn-roll" class="drunk-be-btn-gold" type="button">LANCER LE DÉ</button>
+      <button id="be-btn-validate" class="drunk-be-btn-gold hidden" type="button">VALIDER L'ACTION</button>
+      <button id="be-btn-flip" class="drunk-be-btn-gold hidden" type="button">RÉVÉLER LA CARTE</button>
+      <button id="be-btn-rule" class="drunk-be-btn-gold hidden" type="button">LIRE LA RÈGLE</button>
+      <button id="be-btn-card-ok" class="drunk-be-btn-gold hidden" type="button">VALIDER / CONTINUER</button>
+      <button id="be-btn-next-round" class="drunk-be-btn-gold hidden" type="button">MANCHE SUIVANTE</button>
+      <button id="be-btn-new-game" class="drunk-be-btn-secondary hidden" type="button">NOUVELLE PARTIE</button>
+      <button id="be-btn-round-end-lobby" class="drunk-be-btn-secondary hidden" type="button">RETOUR AU SALON</button>
+    </div>
+
+    <div class="drunk-be-divider"></div>
+    <div class="drunk-be-micro-footer">
+      <span id="be-footer-pos" class="drunk-be-footer-pos">Case 0 • DÉPART</span>
+      <div class="drunk-be-footer-actions">
+        <button id="be-btn-skip-turn" class="drunk-be-quit hidden" type="button">Passer tour</button>
+        <button id="be-btn-mute" class="drunk-be-icon-btn hidden" type="button" aria-label="Couper ou activer le son" title="Son">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="be-btn-quit" class="drunk-be-icon-btn" type="button" aria-label="Quitter la partie" title="Quitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+</section>

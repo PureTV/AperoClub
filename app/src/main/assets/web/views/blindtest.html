@@ -1,0 +1,198 @@
+<section id="screen-blindtest" class="screen bt-mobile-screen">
+  <div class="bt-m-topbar">
+    <div class="bt-m-player">
+      <img id="bt-m-avatar" class="bt-m-av" src="/tv/tex/avatar_1.jpg" alt="" />
+      <div class="bt-m-pmeta">
+        <div id="bt-m-name" class="bt-m-pname">JOUEUR</div>
+        <div id="bt-m-score" class="bt-m-pscore">0 PTS</div>
+      </div>
+    </div>
+    <div class="bt-m-right">
+      <button class="rules-help-btn rules-theme-blindtest" type="button" data-rules-game="blindtest" aria-label="Règles Blind Test">?</button>
+      <div id="bt-m-round" class="bt-m-round-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span id="bt-m-round-text">1 / 15</span>
+      </div>
+      <button id="btn-bt-return-lobby" class="bt-m-salon-btn hidden" type="button">QUITTER</button>
+    </div>
+  </div>
+
+  <div id="bt-m-hud-live">
+    <div class="bt-m-theme-row">
+      <span id="bt-m-theme-pill" class="bt-m-theme-pill">BLIND TEST • ANNÉES 90</span>
+      <span id="bt-m-timer-sec" class="bt-m-timer-sec">15s</span>
+    </div>
+    <div class="bt-m-timer-wrap"><div id="bt-m-timer-fill" class="bt-m-timer-fill"></div></div>
+  </div>
+
+  <div id="bt-m-stage" class="bt-m-stage">
+    <!-- SETUP HOST -->
+    <div id="bt-m-setup-host" class="bt-setup-box hidden">
+      <div class="bt-setup-title">CONFIGURER LA PLAYLIST</div>
+      <div id="bt-setup-themes" class="bt-setup-themes">
+        <button type="button" class="bt-chip" data-bttheme="annees_80"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff2e93" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>Années 80</span></button>
+        <button type="button" class="bt-chip selected" data-bttheme="annees_90"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg><span>Années 90</span></button>
+        <button type="button" class="bt-chip" data-bttheme="annees_2000"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffd54f" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Années 2000</span></button>
+        <button type="button" class="bt-chip" data-bttheme="annees_2010"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Années 2010</span></button>
+        <button type="button" class="bt-chip" data-bttheme="rap_fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg><span>Rap FR</span></button>
+        <button type="button" class="bt-chip" data-bttheme="pop_rock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>Pop / Rock</span></button>
+        <button type="button" class="bt-chip" data-bttheme="variete_fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Variété FR</span></button>
+        <button type="button" class="bt-chip" data-bttheme="electro_club"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.2"><path d="M2 12h3l2-7 4 14 4-10 2 5 2-2h3"/></svg><span>Électro / Club</span></button>
+      </div>
+      <div class="bt-search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="bt-setup-query" class="bt-search-input" type="text" maxlength="40" placeholder="Artiste, genre, époque…" />
+      </div>
+
+      <div class="bt-setup-label">FORMAT DE PARTIE</div>
+      <div class="bt-setup-row">
+        <button id="btn-bt-mode-show_tv" class="bt-seg-btn active" type="button">Mixte</button>
+        <button id="btn-bt-mode-qcm" class="bt-seg-btn" type="button">QCM</button>
+        <button id="btn-bt-mode-typing" class="bt-seg-btn" type="button">Clavier</button>
+        <button id="btn-bt-mode-buzzer" class="bt-seg-btn" type="button">Buzzer</button>
+      </div>
+
+      <div class="bt-setup-label">NOMBRE DE MANCHES</div>
+      <div class="bt-setup-row">
+        <button id="btn-bt-rounds-10" class="bt-seg-btn" type="button">10</button>
+        <button id="btn-bt-rounds-15" class="bt-seg-btn active" type="button">15</button>
+        <button id="btn-bt-rounds-20" class="bt-seg-btn" type="button">20</button>
+        <button id="btn-bt-rounds-30" class="bt-seg-btn" type="button">30</button>
+      </div>
+      <div class="bt-setup-label">DURÉE D'EXTRAIT</div>
+      <div class="bt-setup-row">
+        <button id="btn-bt-clip-5" class="bt-seg-btn" type="button">5s</button>
+        <button id="btn-bt-clip-10" class="bt-seg-btn" type="button">10s</button>
+        <button id="btn-bt-clip-15" class="bt-seg-btn active" type="button">15s</button>
+        <button id="btn-bt-clip-30" class="bt-seg-btn" type="button">30s</button>
+      </div>
+
+      <div class="bt-setup-label">DIFFICULTÉ</div>
+      <div class="bt-setup-row">
+        <button id="btn-bt-diff-easy" class="bt-seg-btn" type="button">Hits</button>
+        <button id="btn-bt-diff-balanced" class="bt-seg-btn active" type="button">Équilibré</button>
+        <button id="btn-bt-diff-expert" class="bt-seg-btn" type="button">Expert</button>
+      </div>
+
+      <label class="bt-setup-switch">
+        <span>Mode Apéro (Gages en fin de partie)</span>
+        <input id="bt-toggle-apero" type="checkbox" />
+      </label>
+
+      <button id="btn-bt-launch" class="bt-launch-btn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        LANCER LA PARTIE !
+      </button>
+    </div>
+
+    <!-- SETUP GUEST -->
+    <div id="bt-m-setup-guest" class="bt-m-center-box hidden">
+      <div class="bt-m-vinyl-hero">
+        <div class="bt-m-eq"><span></span><span></span><span></span><span></span></div>
+        <div class="bt-m-vinyl-disc">
+          <img src="/tv/tex/blindtest_vinyl.jpg" alt="" />
+          <span class="bt-m-vinyl-sec">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+        </div>
+        <div class="bt-m-eq"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="bt-m-prompt">SALON BLIND TEST</div>
+      <div id="bt-guest-wait-msg" class="bt-m-sub">L'hôte choisit la playlist…</div>
+      <div id="bt-guest-summary" class="bt-guest-card"></div>
+      <div id="bt-guest-players" class="bt-guest-players"></div>
+    </div>
+    <!-- LOADING / INTRO / WAIT -->
+    <div id="bt-m-wait" class="bt-m-center-box">
+      <div id="bt-m-wait-title" class="bt-m-prompt">PRÉPAREZ-VOUS…</div>
+      <div id="bt-m-wait-sub" class="bt-m-sub">Écoutez bien l'extrait sur la télé</div>
+    </div>
+
+    <!-- BUZZER MODE -->
+    <div id="bt-m-buzzer-box" class="bt-m-center-box hidden">
+      <button id="btn-bt-buzz" class="bt-buzz-btn" type="button">
+        <span class="bt-buzz-ring bt-buzz-ring-outer"></span>
+        <span class="bt-buzz-ring bt-buzz-ring-inner"></span>
+        <span id="bt-buzz-core-label" class="bt-buzz-core">BUZZ !</span>
+      </button>
+      <div id="bt-m-arb-panel" class="bt-arb-card hidden">
+        <div class="bt-arb-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <div class="bt-arb-pill">ARBITRE DE LA MANCHE</div>
+        <div id="bt-m-arb-status" class="bt-arb-status">Écoute bien et surveille les buzzers !</div>
+        <div id="bt-m-host-answer" class="bt-m-host-answer hidden"></div>
+        <div id="bt-m-host-buzz-btns" class="bt-m-host-btns hidden">
+          <button id="btn-bt-host-yes" class="bt-host-btn bt-host-yes" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8.5 12.5 11 15 15.5 9.5"/></svg>
+            BONNE RÉPONSE
+          </button>
+          <button id="btn-bt-host-no" class="bt-host-btn bt-host-no" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            RATÉ
+          </button>
+        </div>
+      </div>
+      <div id="bt-m-buzz-hint" class="bt-m-buzz-hint">Appuie dès que tu sais !</div>
+    </div>
+
+    <!-- QCM MODE -->
+    <div id="bt-m-qcm-box" class="bt-m-center-box hidden">
+      <div class="bt-m-vinyl-hero">
+        <div class="bt-m-eq"><span></span><span></span><span></span><span></span></div>
+        <div class="bt-m-vinyl-disc">
+          <img src="/tv/tex/blindtest_vinyl.jpg" alt="" />
+          <span id="bt-m-vinyl-sec" class="bt-m-vinyl-sec">15s</span>
+        </div>
+        <div class="bt-m-eq"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div id="bt-m-qcm-prompt" class="bt-m-prompt">QUI CHANTE ?</div>
+      <div id="bt-m-qcm-grid" class="bt-qcm-grid"></div>
+    </div>
+
+    <!-- TYPING MODE -->
+    <div id="bt-m-type-box" class="bt-m-center-box bt-m-type-top hidden">
+      <div class="bt-m-vinyl-hero bt-m-vinyl-compact">
+        <div class="bt-m-eq"><span></span><span></span><span></span><span></span></div>
+        <div class="bt-m-vinyl-disc">
+          <img src="/tv/tex/blindtest_vinyl.jpg" alt="" />
+          <span class="bt-m-vinyl-sec">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          </span>
+        </div>
+        <div class="bt-m-eq"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div id="bt-m-type-prompt" class="bt-m-prompt">QUEL EST LE TITRE ?</div>
+      <form id="bt-m-type-form" class="bt-type-form" autocomplete="off">
+        <input id="bt-m-type-input" class="bt-type-input" type="text" placeholder="Tape ta réponse ici…" maxlength="64" />
+        <button id="btn-bt-type-send" class="bt-type-send" type="submit">VALIDER</button>
+      </form>
+      <div id="bt-m-type-feedback" class="bt-type-feedback hidden"></div>
+    </div>
+
+    <!-- REVEAL -->
+    <div id="bt-m-reveal-box" class="bt-m-center-box hidden">
+      <div id="bt-m-reveal-badge" class="bt-reveal-badge">RÉVÉLATION DU MORCEAU</div>
+      <img id="bt-m-reveal-cover" class="bt-reveal-cover" src="/tv/tex/cover_blindtest.jpg" alt="" />
+      <div id="bt-m-reveal-title" class="bt-reveal-title">Titre</div>
+      <div id="bt-m-reveal-artist" class="bt-reveal-artist">Artiste</div>
+      <div id="bt-m-reveal-delta" class="bt-reveal-delta hidden"></div>
+      <div id="bt-m-reveal-standings" class="bt-reveal-standings"></div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="bt-m-gameover-box" class="bt-m-center-box hidden">
+      <div class="bt-go-trophy">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffd54f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      </div>
+      <div class="bt-m-prompt" style="color:#00e5ff;font-size:14px;letter-spacing:2.4px;margin-bottom:4px;">FIN DU BLIND TEST</div>
+      <div id="bt-m-winner" class="bt-reveal-title bt-go-winner-title"></div>
+      <div id="bt-m-go-podium" class="bt-go-podium"></div>
+      <div id="bt-m-gage" class="bt-gage-card hidden"></div>
+      <div id="bt-m-go-host" class="bt-go-actions hidden">
+        <button id="btn-bt-back-setup" class="bt-host-btn bt-cta-primary" type="button">Changer de playlist</button>
+        <button id="btn-bt-go-lobby" class="bt-m-salon-btn bt-salon-3d" type="button">Salon</button>
+      </div>
+    </div>
+  </div>
+</section>

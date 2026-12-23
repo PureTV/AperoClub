@@ -1,0 +1,153 @@
+﻿    <section id="screen-poker" class="screen">
+      <!-- Top Ornate Mahogany & Gold Header -->
+      <div class="pk-top-header">
+        <div class="pk-header-left">
+          <div class="pk-title">POKER ROYALE</div>
+          <div class="pk-sub"><span id="pk-live-pill" class="pk-live-pill">EN DIRECT</span><span id="pk-sub-info">POKER ROYALE</span></div>
+        </div>
+        <button id="btn-pk-return-lobby" class="pk-salon-btn hidden" type="button">Salon</button>
+      </div>
+
+      <!-- Compact Dual-Stat Bar (POT + TON TAPIS) -->
+      <div class="pk-dual-stats">
+        <div class="pk-stat-card">
+          <div class="pk-stat-top">
+            <svg width="18" height="18" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="21" rx="9" ry="3.5" fill="#b88428" stroke="#4d3206" stroke-width="1.2"/><ellipse cx="14" cy="16" rx="9" ry="3.5" fill="#d4a853" stroke="#4d3206" stroke-width="1.2"/><ellipse cx="14" cy="11" rx="9" ry="3.5" fill="#ffe08a" stroke="#5c4108" stroke-width="1.2"/></svg>
+            <span>POT TOTAL</span>
+          </div>
+          <strong id="pk-pot">0</strong>
+          <small>Blindes <span id="pk-blinds">—</span></small>
+        </div>
+        <div class="pk-stat-card gold">
+          <div class="pk-stat-top">
+            <svg width="18" height="18" viewBox="0 0 28 28" fill="none"><ellipse cx="14" cy="21" rx="9" ry="3.5" fill="#b88428" stroke="#4d3206" stroke-width="1.2"/><ellipse cx="14" cy="16" rx="9" ry="3.5" fill="#d4a853" stroke="#4d3206" stroke-width="1.2"/><ellipse cx="14" cy="11" rx="9" ry="3.5" fill="#ffe08a" stroke="#5c4108" stroke-width="1.2"/></svg>
+            <span>TON TAPIS</span>
+          </div>
+          <strong id="pk-stack">0</strong>
+          <small id="pk-role-sub">En jeu</small>
+        </div>
+      </div>
+
+      <!-- Persistent Table Opponents Strip (always visible up to 12 players) -->
+      <div id="pk-opponents-strip" class="pk-opponents-strip"></div>
+
+      <!-- LIVE BOARD TRAY (Flop / Turn / River) -->
+      <div id="pk-board-tray" class="pk-board-tray">
+        <div class="pk-board-head">
+          <span id="pk-phase-badge" class="pk-phase-badge">PRÉ-FLOP</span>
+          <span id="pk-table-feed" class="pk-table-feed">En attente...</span>
+        </div>
+        <div id="pk-board-cards" class="pk-board-cards"></div>
+      </div>
+
+      <!-- Turn / Timer & To-Call Bar -->
+      <div id="pk-turn-bar" class="pk-turn-bar">
+        <div class="pk-timer-track">
+          <div id="pk-timer-fill" class="pk-timer-fill" style="width:100%"></div>
+          <span id="pk-turn-label" class="pk-timer-pill">EN ATTENTE</span>
+          <div id="pk-clock-badge" class="pk-clock-badge hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff2c2" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg>
+          </div>
+        </div>
+        <div id="pk-to-call-label" class="pk-tocall-pill">EN ATTENTE</div>
+      </div>
+
+      <!-- YOUR TURN CONTROLS -->
+      <div id="pk-turn-controls" class="pk-controls-area hidden">
+        <div class="pk-raise-stepper">
+          <button id="btn-pk-minus" class="pk-step-btn" type="button">−</button>
+          <div class="pk-raise-val"><strong id="pk-raise-label">100</strong></div>
+          <button id="btn-pk-plus" class="pk-step-btn" type="button">+</button>
+        </div>
+
+        <div class="pk-slider-box">
+          <input id="pk-raise-slider" class="pk-slider" type="range" min="20" max="1000" step="10" value="100" />
+          <div class="pk-presets-row">
+            <button id="btn-pk-min" class="pk-preset-btn" type="button">MIN</button>
+            <button id="btn-pk-2x" class="pk-preset-btn" type="button">2x</button>
+            <button id="btn-pk-3x" class="pk-preset-btn" type="button">3x</button>
+            <button id="btn-pk-pot" class="pk-preset-btn" type="button">POT</button>
+            <button id="btn-pk-allin" class="pk-preset-btn" type="button">TAPIS</button>
+          </div>
+        </div>
+
+        <div class="pk-actions-row">
+          <button id="btn-pk-fold" class="pk-act-btn pk-act-fold" type="button">COUCHER</button>
+          <button id="btn-pk-call" class="pk-act-btn pk-act-call" type="button"><span>SUIVRE</span><small id="pk-call-amt">50</small></button>
+          <button id="btn-pk-raise" class="pk-act-btn pk-act-raise" type="button"><span>RELANCER</span><small id="pk-raise-amt">100</small></button>
+        </div>
+      </div>
+
+      <!-- NOT YOUR TURN: PRE-ACTIONS ("pré-shot") -->
+      <div id="pk-pre-controls" class="pk-controls-area hidden">
+        <div class="pk-pre-title">Pré-action (annulée si quelqu'un relance)</div>
+        <div class="pk-actions-row">
+          <button id="btn-pre-checkfold" class="pk-act-btn pk-act-call" type="button">Parole / Coucher</button>
+          <button id="btn-pre-call" class="pk-act-btn pk-act-raise" type="button">Suivre auto</button>
+        </div>
+      </div>
+
+      <!-- SHOWDOWN SHOW / MUCK (10s window when adversaries folded) -->
+      <div id="pk-showdown-box" class="pk-controls-area center hidden">
+        <div id="pk-showdown-sub" class="pk-pre-title" style="margin-bottom:8px;">Tu remportes le pot — Montrer tes cartes ?</div>
+        <div class="pk-actions-row" style="grid-template-columns:1fr 1fr;">
+          <button id="btn-pk-show" class="pk-act-btn pk-act-raise" type="button">MONTRER</button>
+          <button id="btn-pk-muck" class="pk-act-btn pk-act-call" type="button">CACHER</button>
+        </div>
+      </div>
+
+      <!-- TABLE PAUSE -->
+      <div id="pk-pause-box" class="pk-controls-area center hidden" style="padding:10px;border-radius:12px;background:rgba(40,18,8,0.92);border:1.5px solid #f7cf73;">
+        <div class="pk-pre-title" style="color:#f7cf73;font-weight:800;">TABLE EN PAUSE</div>
+        <div id="pk-pause-msg" style="color:#fff8ee;font-size:12px;">Joueur déconnecté...</div>
+      </div>
+
+      <!-- CASH GAME REBUY -->
+      <div id="pk-rebuy-box" class="pk-controls-area center hidden">
+        <p style="margin-bottom:8px;color:#fff2c2;font-size:13px">Tu n'as plus de jetons !</p>
+        <button id="btn-pk-rebuy" class="pk-act-btn pk-act-raise" type="button" style="width:100%">Recave (+1 000 jetons)</button>
+      </div>
+
+      <!-- GAME OVER -->
+      <div id="pk-gameover-box" class="pk-controls-area center hidden" style="margin:auto 0;padding:18px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(62,28,12,0.94),rgba(22,10,5,0.98)),url('/tv/tex/poker_plaque.png') center/cover;border:2.2px solid #f7cf73;outline:1.2px solid rgba(212,168,83,0.6);outline-offset:-6px;box-shadow:0 18px 40px rgba(0,0,0,0.85);">
+        <div style="margin:0 auto 2px;display:flex;justify-content:center;">
+          <svg width="32" height="20" viewBox="0 0 34 20"><defs><linearGradient id="pkCrownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4c4"/><stop offset="55%" stop-color="#f7cf73"/><stop offset="100%" stop-color="#9e6d1c"/></linearGradient></defs><path d="M2 18 L1 4 L10 11 L17 1 L24 11 L33 4 L32 18 Z" fill="url(#pkCrownG)" stroke="#5c3a09" stroke-width="1.2"/><circle cx="17" cy="12.5" r="2.2" fill="#e53935"/><circle cx="17" cy="1.2" r="1.4" fill="#fff4c4"/><circle cx="1.2" cy="4.2" r="1.1" fill="#fff4c4"/><circle cx="32.8" cy="4.2" r="1.1" fill="#fff4c4"/></svg>
+        </div>
+        <div id="pk-go-champ-wrap" style="width:68px;height:68px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(247,207,115,0.32),rgba(26,10,4,0.95));border:2.5px solid #f7cf73;overflow:hidden;box-shadow:0 0 18px rgba(247,207,115,0.45);">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M6.5 4h11v4.8a5.5 5.5 0 0 1-11 0V4Z" fill="#f7cf73"/><path d="M6.5 5.2H4.2a2.2 2.2 0 0 0 0 4.4h2.3M17.5 5.2h2.3a2.2 2.2 0 0 1 0 4.4h-2.3" stroke="#f7cf73" stroke-width="1.9" stroke-linecap="round"/><rect x="10.4" y="14" width="3.2" height="4.2" fill="#f7cf73"/><rect x="7" y="18.2" width="10" height="2.8" rx="1.2" fill="#f7cf73"/></svg>
+        </div>
+        <div style="font-size:11px;font-weight:900;letter-spacing:2px;color:#d4a853;margin-bottom:4px;">PARTIE TERMINÉE</div>
+        <h2 id="pk-go-title" style="color:#f7cf73;margin:0 0 6px;font-size:20px;font-weight:900;">Partie terminée !</h2>
+        <div id="pk-go-sub" style="color:#fff2c2;font-size:13px;margin-bottom:12px;"></div>
+        <div id="pk-go-ranking" class="pk-go-ranking"></div>
+        <p id="pk-go-wait" class="muted hidden" style="margin:8px 0 0;font-size:12px;">En attente de l'hôte...</p>
+        <div id="pk-go-host" class="pk-actions-row hidden" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+          <button id="btn-pk-replay" class="pk-act-btn pk-act-raise" type="button">REJOUER</button>
+          <button id="btn-pk-go-lobby" class="pk-act-btn pk-act-call" type="button">SALON</button>
+        </div>
+      </div>
+
+      <!-- SPECTATOR CARDS GALLERY (when eliminated) -->
+      <div id="pk-spectator-box" class="pk-spectator-box hidden">
+        <div class="pk-spec-head">
+          <span>MODE SPECTATEUR • JEUX EN COURS</span>
+          <button id="btn-pk-spec-reveal" class="pk-salon-btn" type="button">Cacher</button>
+        </div>
+        <div id="pk-spectator-grid" class="pk-spectator-grid"></div>
+      </div>
+
+      <!-- BOTTOM FANNED CARDS + HELPER -->
+      <div id="pk-cards-dock" class="pk-cards-dock">
+        <div id="pk-helper-badge" class="pk-helper-badge hidden"></div>
+        <div id="pk-cards-row" class="pk-cards-row"></div>
+        <div class="pk-cards-ribbon">
+          <button id="btn-pk-hide" class="pk-ribbon-icon" type="button" aria-label="Cacher les cartes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2b1708" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <span id="pk-cards-ribbon-text">TES CARTES</span>
+          <button id="btn-pk-helper" class="pk-ribbon-icon" type="button" aria-label="Aide débutant">?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: UNDERCOVER (Agence Secrète / Dossier Confidentiel) -->
