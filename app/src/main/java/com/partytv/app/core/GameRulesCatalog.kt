@@ -1021,13 +1021,18 @@ object GameRulesCatalog {
 
     private fun buildBancal(cfg: RulesConfigSnapshot): RulesBundlePayload {
         val modeFr = if (cfg.bancalMode == "survival") "Survie (dernier debout)" else "Course aux 30 mètres"
-        val diffFr = if (cfg.bancalDifficulty == "unstable") "Instable" else "Normal"
-        val atkFr = if (cfg.bancalAttacks) "Activées (Vent, Glissade, Poids Lourd)" else "Désactivées"
+        val diffFr = if (cfg.bancalDifficulty == "unstable") "Instable" else "Normale"
+        val roundsFr = "${cfg.bancalRounds} ${if (cfg.bancalRounds > 1) "manches" else "manche"}"
+        val atkSummary = if (cfg.bancalAttacks) {
+            "Attaques activées : sélectionne une attaque et touche directement le leader ou un rival dans la fenêtre d'attaques rapides\u00A0!"
+        } else {
+            "Attaques désactivées pour cette partie : focus 100 % construction ! (Tu peux les activer au salon pour débloquer Vent, Glissade et Poids Lourd.)"
+        }
         val page1 = RulesPagePayload(
             pageTitle = "CONSTRUIRE & GRIMPER",
             kicker = "RÈGLES • PAGE 1/2",
             headline = "BÂTIS TA TOUR EN BRIC & BROC SANS TOUT FAIRE TOMBER\u00A0!",
-            summary = "Affrontement en temps réel de 2 à 8 joueurs sur ${cfg.bancalRounds} manches ($modeFr • Difficulté $diffFr). Chacun empile ses blocs sur son téléphone pendant que la TV affiche toutes les tours en direct.",
+            summary = "Affrontement en temps réel de 2 à 8 joueurs sur $roundsFr ($modeFr • Difficulté $diffFr). Chacun empile ses blocs sur son téléphone pendant que la TV affiche toutes les tours en direct.",
             steps = listOf(
                 RulesStepItem(
                     badge = "1. GLISSER",
@@ -1037,19 +1042,19 @@ object GameRulesCatalog {
                 ),
                 RulesStepItem(
                     badge = "2. PIVOTER",
-                    title = "Touche pour tourner, lâche pour poser",
-                    body = "Tapote l'écran ou le bouton PIVOTER pour orienter les 7 formes classiques, puis appuie sur CHUTE RAPIDE pour foncer.",
+                    title = "Touche pour tourner, chute rapide pour poser",
+                    body = "Tapote l'écran ou PIVOTER pour orienter les 7 formes classiques, puis appuie sur CHUTE RAPIDE pour foncer.",
                     accentHex = "#FACC15"
                 ),
                 RulesStepItem(
-                    badge = "3. 3 CŒURS",
+                    badge = "3. SURVIE",
                     title = "Évite de perdre des blocs dans le vide",
-                    body = "Chaque pièce qui dégringole hors du socle en pierre te coûte 1 cœur. À 0 cœur, ta manche est terminée !",
+                    body = "Tu disposes de 3 cœurs : chaque pièce qui tombe hors du socle en pierre t'en coûte 1. À 0 cœur, ta tour s'effondre pour cette manche !",
                     accentHex = "#EF4444"
                 )
             ),
             assets = listOf(
-                RulesVisualAsset("tv/tex/cover_bancal.jpg", "CHANTIER BANCAL !", modeFr, "#F59E0B", "wide_art")
+                RulesVisualAsset("tv/tex/rules_bancal_build.jpg", "EMPILER & ÉQUILIBRER", modeFr, "#F59E0B", "wide_art")
             ),
             footerTip = "Astuce : élargis la base de ta tour sur la plateforme en pierre avant de monter vers les 30m !"
         )
@@ -1057,8 +1062,8 @@ object GameRulesCatalog {
         val page2 = RulesPagePayload(
             pageTitle = "ATTAQUES RAPIDES",
             kicker = "RÈGLES • PAGE 2/2",
-            headline = "SABOTE TES ADVERSAIRES EN UN SEUL TAP\u00A0!",
-            summary = "Attaques $atkFr : dès que ta jauge est prête, sélectionne une attaque et touche directement le leader ou un rival dans la barre flottante sans quitter ta tour des yeux !",
+            headline = "SABOTE TES ADVERSAIRES EN UN GESTE\u00A0!",
+            summary = atkSummary,
             steps = listOf(
                 RulesStepItem(
                     badge = "VENT",
@@ -1074,13 +1079,13 @@ object GameRulesCatalog {
                 ),
                 RulesStepItem(
                     badge = "POIDS LOURD",
-                    title = "Bloc en fonte masse ×3",
-                    body = "Envoie un bloc d'acier trois fois plus lourd qui écrase et fait trembler la tour ennemie à l'impact !",
+                    title = "Bloc de fonte masse ×3",
+                    body = "Envoie un bloc de fonte trois fois plus lourd qui écrase et fait trembler la tour ennemie à l'impact !",
                     accentHex = "#94A3B8"
                 )
             ),
             assets = listOf(
-                RulesVisualAsset("tv/tex/logo_bancal_cutout.png", "3 MANCHES • PODIUM FINAL", "100 pts au vainqueur de chaque manche", "#FACC15", "wide_art")
+                RulesVisualAsset("tv/tex/rules_bancal_attacks.jpg", "VENT • GLISSADE • POIDS LOURD", "$roundsFr • 100 pts au 1er", "#FACC15", "wide_art")
             ),
             footerTip = "Dès qu'un joueur atteint 22m ou qu'il reste moins de 20s, la musique passe en mode Panique !"
         )

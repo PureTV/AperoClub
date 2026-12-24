@@ -83,6 +83,9 @@
     if (gid === "dix_cord") {
       return `<img src="/tv/tex/logo_dix_cord_cutout.png" alt="Dix-Cord" style="height:26px;width:auto;display:block;filter:drop-shadow(0 0 8px rgba(56,189,248,0.4));" />`;
     }
+    if (gid === "bancal") {
+      return `<img src="/tv/tex/logo_bancal_cutout.png" alt="Bancal !" style="height:28px;width:auto;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.45));" />`;
+    }
     return `<span class="rules-game-pill">${esc(bundle.gameTitle)}</span>`;
   }
 
@@ -294,7 +297,7 @@
             <span class="rules-kicker">${esc(page.kicker)}</span>
           </div>
           ${tvSynced && !isLocalOpen
-            ? `<span class="rules-tv-sync-pill">${host ? "SYNCHRO TV" : "SUR LA TV"}</span>`
+            ? `<span class="rules-tv-sync-pill">AFFICHÉ SUR LA TV</span>`
             : `<button id="btn-rules-x" class="rules-close-x" type="button" aria-label="Fermer">✕</button>`}
         </div>
         <div class="rules-body-wrap" id="rules-body-wrap">

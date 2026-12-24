@@ -148,15 +148,122 @@
 }
 .rules-sheet[data-theme="bancal"] {
   --rules-accent: #f59e0b;
-  --rules-accent2: #38bdf8;
-  background: linear-gradient(168deg, #3b2615 0%, #1c1109 100%);
-  border-color: rgba(245, 158, 11, 0.72);
+  --rules-accent2: #d97706;
+  max-height: 97.5vh;
+  background: linear-gradient(172deg, #f8eed9 0%, #e5cfa6 100%);
+  border: 3px solid #4d311a;
+  color: #2b190d;
+  box-shadow: 0 22px 55px rgba(20, 10, 4, 0.72);
+}
+.rules-sheet[data-theme="bancal"] .rules-sheet-head,
+.rules-sheet[data-theme="bancal"] .rules-sheet-foot {
+  background: linear-gradient(180deg, #7c4d25 0%, #502f16 100%);
+  border-color: #2c1c12;
+}
+.rules-sheet[data-theme="bancal"] .rules-kicker {
+  color: #fef3c7;
+}
+.rules-sheet[data-theme="bancal"] .rules-game-pill {
+  background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
+  color: #2b190d;
+  border: 1.5px solid #3a2515;
+}
+.rules-sheet[data-theme="bancal"] .rules-tv-sync-pill {
+  color: #fef08a;
+  background: rgba(44, 28, 18, 0.55);
+  border-color: #d97706;
+}
+.rules-sheet[data-theme="bancal"] .rules-close-x {
+  background: #f6ebd4;
+  border: 1.8px solid #2c1c12;
+  color: #2b190d;
+}
+.rules-sheet[data-theme="bancal"] .rules-headline {
+  color: #2b190d;
+  font-size: 14px;
+}
+.rules-sheet[data-theme="bancal"] .rules-summary {
+  color: #4b341e;
+  font-size: 11px;
+  line-height: 1.24;
+}
+.rules-sheet[data-theme="bancal"] .rules-scroll-fade {
+  background: linear-gradient(to bottom, transparent, rgba(229, 207, 166, 0.96));
+}
+.rules-sheet[data-theme="bancal"] .rules-sheet-body {
+  padding: 6px 12px 9px;
+  gap: 4px;
+}
+.rules-sheet[data-theme="bancal"] .rules-asset-card {
+  background: linear-gradient(180deg, #fffaf0 0%, #eed9b2 100%);
+  border: 2px solid #4d311a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 10px rgba(20, 10, 4, 0.25);
+  padding: 5px 8px;
+}
+.rules-sheet[data-theme="bancal"] .rules-asset-card.kind-wide_art .rules-asset-img-wrap,
+.rules-sheet[data-theme="bancal"] .rules-asset-card.kind-hero_banner .rules-asset-img-wrap {
+  width: 214px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: none;
+  border: 1.5px solid #4d311a;
+  margin: 0 auto 3px;
+  background: #e9d6b3;
+}
+.rules-sheet[data-theme="bancal"] .rules-asset-img-wrap img {
+  object-fit: contain;
+  object-position: center;
+}
+.rules-sheet[data-theme="bancal"] .rules-asset-label {
+  color: #9a3412 !important;
+}
+.rules-sheet[data-theme="bancal"] .rules-asset-sub {
+  color: #5c3a1e;
+}
+.rules-sheet[data-theme="bancal"] .rules-step-item {
+  background: linear-gradient(180deg, #fffaf0 0%, #f1dfc0 100%);
+  border: 2px solid #4d311a !important;
+  padding: 4px 8px;
+}
+.rules-sheet[data-theme="bancal"] .rules-step-badge {
+  background: linear-gradient(180deg, #6b4222 0%, #4a2c14 100%) !important;
+  color: #fef08a !important;
+  border: 1.2px solid #2b190d !important;
+}
+.rules-sheet[data-theme="bancal"] .rules-step-title {
+  color: #2b190d;
+  font-size: 12px;
+}
+.rules-sheet[data-theme="bancal"] .rules-step-body {
+  color: #4b341e;
+  font-size: 11px;
+  line-height: 1.24;
+}
+.rules-sheet[data-theme="bancal"] .rules-tip-box {
+  background: linear-gradient(180deg, #fffaf0 0%, #eed9b2 100%);
+  border: 1.8px solid #4d311a;
+  color: #2b190d;
+  font-weight: 700;
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.rules-sheet[data-theme="bancal"] .rules-dot {
+  background: rgba(246, 235, 212, 0.35);
+}
+.rules-sheet[data-theme="bancal"] .rules-dot.active {
+  background: #fde047;
+}
+.rules-sheet[data-theme="bancal"] .rules-btn-sec {
+  background: linear-gradient(180deg, #f6ebd4 0%, #dec496 100%);
+  border: 2px solid #2c1c12;
+  color: #2b190d;
 }
 .rules-sheet[data-theme="bancal"] .rules-btn-pri {
   background: linear-gradient(180deg, #fde047 0%, #d97706 100%);
-  border: 1.8px solid #3a2515;
+  border: 2px solid #2c1c12;
   color: #2b190d;
-  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 /* Serif headlines for atmospheric games matching TV 100% */
@@ -455,7 +562,7 @@
 .rules-sheet-body {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 13px 10px;
+  padding: 8px 13px 22px;
   display: flex;
   flex-direction: column;
   gap: 6px;

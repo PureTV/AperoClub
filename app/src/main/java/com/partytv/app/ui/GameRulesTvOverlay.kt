@@ -144,12 +144,12 @@ private fun paletteForTheme(style: String, accentHex: String): RulesThemePalette
             accentSecondary = Color(0xFFFF2E6E)
         )
         "bancal" -> RulesThemePalette(
-            bgTop = Color(0xFF283D4A),
-            bgBottom = Color(0xFF19110A),
-            panelTop = Color(0xFF3A2414),
-            panelBottom = Color(0xFF1E130B),
-            accent = Color(0xFFFACC15),
-            accentSecondary = Color(0xFF38BDF8)
+            bgTop = Color(0xFF4B768F),
+            bgBottom = Color(0xFF6B421E),
+            panelTop = Color(0xFFF6EBD4),
+            panelBottom = Color(0xFFE5CFA6),
+            accent = Color(0xFFD97706),
+            accentSecondary = Color(0xFF0284C7)
         )
         "blindtest" -> RulesThemePalette(
             bgTop = Color(0xFF130928),
@@ -185,6 +185,7 @@ fun GameRulesTvOverlay(
     val page = pages[safeIdx]
     val isLastPage = safeIdx >= pages.lastIndex
     val palette = paletteForTheme(bundle.themeStyle, bundle.accentHex)
+    val isParchment = bundle.themeStyle == "bancal"
     val primaryFocus = remember { FocusRequester() }
 
     LaunchedEffect(rulesState.gameId, safeIdx) {
@@ -253,7 +254,7 @@ fun GameRulesTvOverlay(
                     RulesGameBrandLogo(gameId = bundle.gameId, gameTitle = bundle.gameTitle, palette = palette)
                     Text(
                         text = page.kicker,
-                        color = Color(0xFFCBD5E1),
+                        color = if (isParchment) Color(0xFFFEF3C7) else Color(0xFFCBD5E1),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.1.sp
@@ -268,19 +269,27 @@ fun GameRulesTvOverlay(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(999.dp))
                                     .background(
-                                        if (active) palette.accent.copy(alpha = 0.22f)
-                                        else Color.White.copy(alpha = 0.06f)
+                                        if (isParchment) {
+                                            if (active) Color(0xFFFDE047) else Color(0xFF4A2E17)
+                                        } else {
+                                            if (active) palette.accent.copy(alpha = 0.22f)
+                                            else Color.White.copy(alpha = 0.06f)
+                                        }
                                     )
                                     .border(
-                                        width = if (active) 1.5.dp else 1.dp,
-                                        color = if (active) palette.accent else Color.White.copy(alpha = 0.14f),
+                                        width = if (active || isParchment) 1.6.dp else 1.dp,
+                                        color = if (isParchment) Color(0xFF2B190D) else if (active) palette.accent else Color.White.copy(alpha = 0.14f),
                                         shape = RoundedCornerShape(999.dp)
                                     )
                                     .padding(horizontal = 12.dp, vertical = 5.dp)
                             ) {
                                 Text(
                                     text = "${idx + 1}. ${p.pageTitle}",
-                                    color = if (active) palette.accent else Color(0xFF94A3B8),
+                                    color = if (isParchment) {
+                                        if (active) Color(0xFF2B190D) else Color(0xFFF8EED9)
+                                    } else {
+                                        if (active) palette.accent else Color(0xFF94A3B8)
+                                    },
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     letterSpacing = 0.5.sp
@@ -320,14 +329,18 @@ fun GameRulesTvOverlay(
                         )
                     }
                     .border(
-                        width = 1.6.dp,
-                        brush = Brush.linearGradient(listOf(palette.accent, palette.accentSecondary.copy(alpha = 0.65f))),
+                        width = if (isParchment) 3.dp else 1.6.dp,
+                        brush = if (isParchment) {
+                            Brush.linearGradient(listOf(Color(0xFF4D311A), Color(0xFF2B190D)))
+                        } else {
+                            Brush.linearGradient(listOf(palette.accent, palette.accentSecondary.copy(alpha = 0.65f)))
+                        },
                         shape = RoundedCornerShape(24.dp)
                     )
                     .padding(horizontal = 24.dp, vertical = 16.dp)
             ) {
                 key(bundle.gameId, safeIdx) {
-                    RulesPageBody(page = page, palette = palette)
+                    RulesPageBody(page = page, palette = palette, isParchment = isParchment)
                 }
             }
 
@@ -344,8 +357,8 @@ fun GameRulesTvOverlay(
                         .weight(1f)
                         .padding(end = 16.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Brush.horizontalGradient(listOf(palette.panelTop.copy(alpha = 0.9f), palette.panelBottom.copy(alpha = 0.9f))))
-                        .border(1.1.dp, palette.accent.copy(alpha = 0.32f), RoundedCornerShape(12.dp))
+                        .background(Brush.horizontalGradient(listOf(palette.panelTop.copy(alpha = 0.96f), palette.panelBottom.copy(alpha = 0.96f))))
+                        .border(if (isParchment) 2.dp else 1.1.dp, if (isParchment) Color(0xFF3A2515) else palette.accent.copy(alpha = 0.32f), RoundedCornerShape(12.dp))
                         .padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -358,10 +371,10 @@ fun GameRulesTvOverlay(
                     )
                     Text(
                         text = page.footerTip.ifBlank { "Contrôlez les pages depuis le téléphone de l'hôte ou avec la télécommande." },
-                        color = Color(0xFFE2E8F0),
+                        color = if (isParchment) Color(0xFF2B190D) else Color(0xFFE2E8F0),
                         fontSize = 12.sp,
                         lineHeight = 15.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = if (isParchment) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 2
                     )
                 }
@@ -373,13 +386,16 @@ fun GameRulesTvOverlay(
                     if (rulesState.blockingStart) {
                         OutlinedButton(
                             onClick = onSkipOrClose,
-                            border = BorderStroke(1.3.dp, Color(0x66CBD5E1)),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (isParchment) Color(0xFFF6EBD4) else Color.Transparent
+                            ),
+                            border = BorderStroke(if (isParchment) 2.dp else 1.3.dp, if (isParchment) Color(0xFF3A2515) else Color(0x66CBD5E1)),
                             shape = RoundedCornerShape(11.dp),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                         ) {
                             Text(
                                 text = "Passer les règles",
-                                color = Color(0xFFCBD5E1),
+                                color = if (isParchment) Color(0xFF2B190D) else Color(0xFFCBD5E1),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -389,13 +405,16 @@ fun GameRulesTvOverlay(
                     if (safeIdx > 0) {
                         OutlinedButton(
                             onClick = onPrev,
-                            border = BorderStroke(1.5.dp, palette.accent.copy(alpha = 0.7f)),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (isParchment) Color(0xFFF6EBD4) else Color.Transparent
+                            ),
+                            border = BorderStroke(if (isParchment) 2.dp else 1.5.dp, if (isParchment) Color(0xFF3A2515) else palette.accent.copy(alpha = 0.7f)),
                             shape = RoundedCornerShape(11.dp),
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                         ) {
                             Text(
                                 text = "Précédent",
-                                color = palette.accent,
+                                color = if (isParchment) Color(0xFF2B190D) else palette.accent,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
@@ -403,6 +422,7 @@ fun GameRulesTvOverlay(
                     }
 
                     val isDixCord = bundle.gameId == "dix_cord"
+                    val isBancalGold = isParchment
                     val primaryBtnModifier = Modifier
                         .focusRequester(primaryFocus)
                         .focusable()
@@ -417,6 +437,15 @@ fun GameRulesTvOverlay(
                                         )
                                     )
                                     .border(1.8.dp, Color(0xFFFACC15), RoundedCornerShape(11.dp))
+                            } else if (isBancalGold) {
+                                Modifier
+                                    .clip(RoundedCornerShape(11.dp))
+                                    .background(
+                                        Brush.verticalGradient(
+                                            listOf(Color(0xFFFDE047), Color(0xFFD97706))
+                                        )
+                                    )
+                                    .border(2.dp, Color(0xFF3A2515), RoundedCornerShape(11.dp))
                             } else {
                                 Modifier
                             }
@@ -425,8 +454,8 @@ fun GameRulesTvOverlay(
                         onClick = if (isLastPage) onSkipOrClose else onNext,
                         modifier = primaryBtnModifier,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isDixCord) Color.Transparent else palette.accent,
-                            contentColor = if (isDixCord) Color.White else Color(0xFF0A0D16)
+                            containerColor = if (isDixCord || isBancalGold) Color.Transparent else palette.accent,
+                            contentColor = if (isDixCord) Color.White else if (isBancalGold) Color(0xFF2B190D) else Color(0xFF0A0D16)
                         ),
                         shape = RoundedCornerShape(11.dp),
                         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 9.dp)
@@ -551,6 +580,14 @@ private fun RulesGameBrandLogo(
                 modifier = Modifier.height(34.dp)
             )
         }
+        "bancal" -> {
+            Image(
+                painter = painterResource(id = R.drawable.logo_bancal_cutout),
+                contentDescription = "Bancal !",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.height(42.dp)
+            )
+        }
         else -> {
             Box(
                 modifier = Modifier
@@ -578,7 +615,8 @@ private fun RulesGameBrandLogo(
 @Composable
 private fun RulesPageBody(
     page: RulesPagePayload,
-    palette: RulesThemePalette
+    palette: RulesThemePalette,
+    isParchment: Boolean = false
 ) {
     Row(
         modifier = Modifier.fillMaxSize(),
@@ -594,7 +632,7 @@ private fun RulesPageBody(
         ) {
             Text(
                 text = page.headline,
-                color = Color.White,
+                color = if (isParchment) Color(0xFF2B190D) else Color.White,
                 fontSize = 22.sp,
                 lineHeight = 27.sp,
                 fontWeight = FontWeight.Black,
@@ -604,7 +642,7 @@ private fun RulesPageBody(
             Spacer(Modifier.height(6.dp))
             Text(
                 text = page.summary,
-                color = Color(0xFFCBD5E1),
+                color = if (isParchment) Color(0xFF4B341E) else Color(0xFFCBD5E1),
                 fontSize = 13.5.sp,
                 lineHeight = 18.sp
             )
@@ -619,10 +657,20 @@ private fun RulesPageBody(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(13.dp))
-                            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.08f), Color.White.copy(alpha = 0.03f))))
+                            .background(
+                                if (isParchment) {
+                                    Brush.verticalGradient(listOf(Color(0xFFFFFAF0), Color(0xFFEED9B2)))
+                                } else {
+                                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.08f), Color.White.copy(alpha = 0.03f)))
+                                }
+                            )
                             .border(
-                                width = 1.2.dp,
-                                brush = Brush.verticalGradient(listOf(stepAccent.copy(alpha = 0.72f), stepAccent.copy(alpha = 0.28f))),
+                                width = if (isParchment) 2.dp else 1.2.dp,
+                                brush = if (isParchment) {
+                                    Brush.verticalGradient(listOf(Color(0xFF5C391C), Color(0xFF3A2515)))
+                                } else {
+                                    Brush.verticalGradient(listOf(stepAccent.copy(alpha = 0.72f), stepAccent.copy(alpha = 0.28f)))
+                                },
                                 shape = RoundedCornerShape(13.dp)
                             )
                             .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -632,13 +680,19 @@ private fun RulesPageBody(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(7.dp))
-                                .background(Brush.verticalGradient(listOf(stepAccent.copy(alpha = 0.28f), stepAccent.copy(alpha = 0.14f))))
-                                .border(1.dp, stepAccent.copy(alpha = 0.75f), RoundedCornerShape(7.dp))
+                                .background(
+                                    if (isParchment) {
+                                        Brush.verticalGradient(listOf(Color(0xFF6B4222), Color(0xFF4A2C14)))
+                                    } else {
+                                        Brush.verticalGradient(listOf(stepAccent.copy(alpha = 0.28f), stepAccent.copy(alpha = 0.14f)))
+                                    }
+                                )
+                                .border(1.4.dp, if (isParchment) Color(0xFF2B190D) else stepAccent.copy(alpha = 0.75f), RoundedCornerShape(7.dp))
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
                                 text = step.badge,
-                                color = stepAccent,
+                                color = if (isParchment) Color(0xFFFEF08A) else stepAccent,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = 0.5.sp
@@ -647,14 +701,14 @@ private fun RulesPageBody(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = step.title,
-                                color = Color.White,
+                                color = if (isParchment) Color(0xFF2B190D) else Color.White,
                                 fontSize = 14.sp,
                                 lineHeight = 17.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
                             Text(
                                 text = step.body,
-                                color = Color(0xFFCBD5E1),
+                                color = if (isParchment) Color(0xFF5C3A1E) else Color(0xFFCBD5E1),
                                 fontSize = 12.sp,
                                 lineHeight = 15.5.sp
                             )
@@ -684,7 +738,8 @@ private fun RulesPageBody(
                                 asset = asset,
                                 tileSurface = palette.panelBottom,
                                 tiltDeg = if (assets.size == 2) (if (i == 0) -1.8f else 1.8f) else 0f,
-                                compact = false
+                                compact = false,
+                                isParchment = isParchment
                             )
                         }
                     }
@@ -736,7 +791,8 @@ private fun RulesAssetTile(
     asset: RulesVisualAsset,
     tileSurface: Color,
     tiltDeg: Float,
-    compact: Boolean
+    compact: Boolean,
+    isParchment: Boolean = false
 ) {
     val badgeColor = runCatching {
         Color(android.graphics.Color.parseColor(asset.badgeColor))
@@ -784,10 +840,14 @@ private fun RulesAssetTile(
             .graphicsLayer { rotationZ = tiltDeg }
             .shadow(14.dp, RoundedCornerShape(16.dp), ambientColor = badgeColor.copy(alpha = 0.42f))
             .clip(RoundedCornerShape(16.dp))
-            .background(Brush.verticalGradient(listOf(tileSurface.copy(alpha = 0.96f), Color(0xFF070910))))
+            .background(
+                if (isParchment) Brush.verticalGradient(listOf(Color(0xFFFFFAF0), Color(0xFFE5CFA6)))
+                else Brush.verticalGradient(listOf(tileSurface.copy(alpha = 0.96f), Color(0xFF070910)))
+            )
             .border(
-                width = 1.6.dp,
-                brush = Brush.verticalGradient(listOf(badgeColor.copy(alpha = 0.85f), badgeColor.copy(alpha = 0.35f))),
+                width = if (isParchment) 2.5.dp else 1.6.dp,
+                brush = if (isParchment) Brush.verticalGradient(listOf(Color(0xFF4D311A), Color(0xFF2B190D)))
+                else Brush.verticalGradient(listOf(badgeColor.copy(alpha = 0.85f), badgeColor.copy(alpha = 0.35f))),
                 shape = RoundedCornerShape(16.dp)
             )
             .padding(horizontal = 10.dp, vertical = if (compact) 8.dp else 12.dp),
@@ -869,7 +929,7 @@ private fun RulesAssetTile(
         Spacer(Modifier.height(if (compact) 6.dp else 9.dp))
         Text(
             text = asset.label,
-            color = badgeColor,
+            color = if (isParchment) Color(0xFF9A3412) else badgeColor,
             fontSize = if (compact) 11.sp else 12.5.sp,
             fontWeight = FontWeight.Black,
             letterSpacing = 0.5.sp,
@@ -881,7 +941,7 @@ private fun RulesAssetTile(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = asset.sublabel,
-                color = Color(0xFFCBD5E1),
+                color = if (isParchment) Color(0xFF4B341E) else Color(0xFFCBD5E1),
                 fontSize = if (compact) 10.sp else 11.sp,
                 lineHeight = if (compact) 13.sp else 14.sp,
                 textAlign = TextAlign.Center,

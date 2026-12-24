@@ -12,26 +12,25 @@
     </div>
 
     <div class="bc-m-center-brand">
-      <img src="/tv/tex/logo_bancal_cutout.png" alt="Bancal !" class="bc-m-logo-plank" />
       <span id="bc-m-round-chip" class="bc-m-round-chip">MANCHE 1/3</span>
     </div>
 
     <div class="bc-m-topright">
       <div class="bc-m-stat-row">
-        <div class="bc-m-height-pill">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
-          <span id="bc-m-height-val">0m / 30m</span>
+        <div id="bc-m-height-pill" class="bc-m-height-pill">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+          <span id="bc-m-height-val">0m/30m</span>
         </div>
         <button class="rules-help-btn bc-rules-btn" type="button" data-rules-game="bancal" aria-label="Règles Bancal">?</button>
         <button id="btn-bc-salon" class="bc-salon-btn hidden" type="button">Salon</button>
       </div>
-      <div class="bc-m-next-row">
+      <div id="bc-m-next-row" class="bc-m-next-row">
         <div class="bc-m-next-pill">
           <span>SUIV.</span>
-          <canvas id="bc-next-canvas" width="38" height="22" style="display:block;"></canvas>
+          <canvas id="bc-next-canvas" width="44" height="26" style="display:block;"></canvas>
         </div>
         <div id="bc-m-timer-pill" class="bc-m-timer-pill">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff9eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><path d="M9 2h6"/></svg>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff9eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><path d="M9 2h6"/></svg>
           <span id="bc-m-timer-val">02:00</span>
         </div>
       </div>
@@ -49,7 +48,9 @@
   <div id="bc-attack-popup" class="bc-attack-popup hidden">
     <div class="bc-popup-head">
       <div id="bc-popup-title" class="bc-popup-title">ENVOYER VENT À :</div>
-      <button id="btn-bc-popup-close" class="bc-popup-close" type="button" aria-label="Fermer">×</button>
+      <button id="btn-bc-popup-close" class="bc-popup-close" type="button" aria-label="Fermer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3a2515" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div id="bc-popup-targets" class="bc-popup-targets"></div>
   </div>
@@ -58,17 +59,17 @@
   <div id="bc-play-deck" class="bc-m-deck hidden">
     <div id="bc-attack-row" class="bc-attack-row">
       <button id="btn-bc-atk-wind" class="bc-atk-btn wind" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
         <span>VENT</span>
         <span id="bc-cd-wind" class="bc-atk-cd hidden"></span>
       </button>
       <button id="btn-bc-atk-ice" class="bc-atk-btn ice" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
         <span>GLISSADE</span>
         <span id="bc-cd-ice" class="bc-atk-cd hidden"></span>
       </button>
       <button id="btn-bc-atk-heavy" class="bc-atk-btn heavy" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2b190d" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h6l1 3h4v2c0 2-1.8 3-4 3l-1.5 1.5L17 20H7l2.5-4.5L8 14c-2.2 0-4-1-4-3V9h4l1-3z" fill="#475569"/></svg>
         <span>POIDS LOURD</span>
         <span id="bc-cd-heavy" class="bc-atk-cd hidden"></span>
       </button>
@@ -79,7 +80,7 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff9eb"><polygon points="16 4 6 12 16 20 16 4"/></svg>
       </button>
       <button id="btn-bc-rotate" class="bc-ctrl-rotate" type="button" aria-label="Pivoter">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2c1c12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2c1c12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         <span>PIVOTER</span>
       </button>
       <button id="btn-bc-right" class="bc-ctrl-arrow" type="button" aria-label="Droite">
@@ -87,46 +88,67 @@
       </button>
     </div>
 
-    <button id="btn-bc-drop" class="bc-ctrl-drop" type="button">▼ CHUTE RAPIDE ▼</button>
+    <button id="btn-bc-drop" class="bc-ctrl-drop" type="button">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff9eb"><polygon points="4 6 12 18 20 6"/></svg>
+      <span>CHUTE RAPIDE</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff9eb"><polygon points="4 6 12 18 20 6"/></svg>
+    </button>
   </div>
 
   <!-- VIEW 2: PRE-GAME LOBBY -->
   <div id="bc-view-lobby" class="bc-overlay-panel hidden">
+    <div class="bc-hero-sign">
+      <img src="/tv/tex/logo_bancal_cutout.png" alt="Bancal !" class="bc-hero-sign-img" />
+      <div class="bc-hero-ribbon">Bâtis ta tour en bric &amp; broc... sans tout faire tomber !</div>
+    </div>
+
     <div class="bc-wood-card">
-      <h2>CHANTIER BANCAL !</h2>
-      <p style="margin:0;font-size:12.5px;text-align:center;color:#5c3a1e;">Bâtis ta tour en bric &amp; broc... sans tout faire tomber !</p>
+      <div class="bc-card-rivet tl"></div><div class="bc-card-rivet tr"></div><div class="bc-card-rivet bl"></div><div class="bc-card-rivet br"></div>
+      <h2>BÂTISSEURS PRÊTS</h2>
       <div id="bc-lobby-players" class="bc-lobby-players"></div>
     </div>
 
     <div id="bc-lobby-host-box" class="bc-wood-card hidden">
-      <div style="font-size:12px;font-weight:900;margin-bottom:4px;">MODE DE JEU</div>
+      <div class="bc-card-rivet tl"></div><div class="bc-card-rivet tr"></div><div class="bc-card-rivet bl"></div><div class="bc-card-rivet br"></div>
+      <div class="bc-cfg-label">MODE DE JEU</div>
       <div class="bc-cfg-row">
         <button id="btn-bc-m-race" class="bc-cfg-btn selected" type="button">Course aux 30m</button>
         <button id="btn-bc-m-surv" class="bc-cfg-btn" type="button">Mode Survie</button>
       </div>
-      <div style="font-size:12px;font-weight:900;margin-bottom:4px;">DIFFICULTÉ &amp; ATTAQUES</div>
+      <div class="bc-cfg-label">DIFFICULTÉ &amp; ATTAQUES</div>
       <div class="bc-cfg-row">
         <button id="btn-bc-d-norm" class="bc-cfg-btn selected" type="button">Normal</button>
         <button id="btn-bc-d-inst" class="bc-cfg-btn" type="button">Instable</button>
-        <button id="btn-bc-atk-tog" class="bc-cfg-btn selected" type="button">Attaques : ON</button>
+        <button id="btn-bc-atk-tog" class="bc-cfg-btn selected" type="button">Attaques : OUI</button>
       </div>
-      <button id="btn-bc-start-round" class="bc-cta-gold" type="button">▶ LANCER LA PARTIE !</button>
+      <button id="btn-bc-start-round" class="bc-cta-gold" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#2b190d"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>LANCER LA PARTIE !</span>
+      </button>
     </div>
 
     <div id="bc-lobby-guest-wait" class="bc-wood-card">
-      <p style="margin:0;text-align:center;font-weight:800;font-size:13px;">Regarde la TV ! L'hôte va lancer la partie...</p>
+      <div class="bc-card-rivet tl"></div><div class="bc-card-rivet tr"></div><div class="bc-card-rivet bl"></div><div class="bc-card-rivet br"></div>
+      <p style="margin:0;text-align:center;font-weight:900;font-size:13px;">Regarde la TV ! L'hôte va lancer la partie...</p>
     </div>
   </div>
 
   <!-- VIEW 3: ROUND END / GAME OVER -->
   <div id="bc-view-end" class="bc-overlay-panel hidden">
+    <div class="bc-hero-sign compact">
+      <img src="/tv/tex/logo_bancal_cutout.png" alt="Bancal !" class="bc-hero-sign-img" />
+    </div>
+
     <div class="bc-wood-card">
+      <div class="bc-card-rivet tl"></div><div class="bc-card-rivet tr"></div><div class="bc-card-rivet bl"></div><div class="bc-card-rivet br"></div>
       <h2 id="bc-end-title">MANCHE TERMINÉE !</h2>
-      <p id="bc-end-sub" style="margin:0 0 10px;text-align:center;font-size:12.5px;font-weight:800;color:#9a3412;"></p>
+      <p id="bc-end-sub" class="bc-end-sub"></p>
       <div id="bc-end-standings"></div>
     </div>
+
     <div id="bc-end-host-actions" class="bc-wood-card hidden" style="display:flex;flex-direction:column;gap:8px;">
-      <button id="btn-bc-next-round" class="bc-cta-gold" type="button">MANCHE SUIVANTE ▶</button>
+      <div class="bc-card-rivet tl"></div><div class="bc-card-rivet tr"></div><div class="bc-card-rivet bl"></div><div class="bc-card-rivet br"></div>
+      <button id="btn-bc-next-round" class="bc-cta-gold" type="button">MANCHE SUIVANTE</button>
       <button id="btn-bc-back-salon" class="bc-cfg-btn" type="button">Retour au salon principal</button>
     </div>
   </div>

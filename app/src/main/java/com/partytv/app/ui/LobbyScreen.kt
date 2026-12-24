@@ -519,11 +519,24 @@ fun LobbyScreen(
                         Text(
                             text = activeGame.tagline,
                             fontSize = 15.sp,
-                            color = Color(0xFFD6CCBE),
+                            color = Color(0xFFF3ECE0),
                             lineHeight = 22.sp,
+                            style = TextStyle(
+                                shadow = Shadow(
+                                    color = Color(0xEB050814),
+                                    offset = Offset(0f, 2f),
+                                    blurRadius = 10f
+                                )
+                            ),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.widthIn(max = if (activeGame.id == "sans_gene") 370.dp else 520.dp)
+                            modifier = Modifier.widthIn(
+                                max = when (activeGame.id) {
+                                    "sans_gene" -> 370.dp
+                                    "bancal" -> 455.dp
+                                    else -> 520.dp
+                                }
+                            )
                         )
                     }
 

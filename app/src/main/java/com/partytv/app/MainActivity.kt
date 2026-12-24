@@ -101,8 +101,7 @@ class MainActivity : ComponentActivity() {
                 "soif_de_pouvoir" -> soifState?.phase == "GAME_OVER"
                 "sans_gene" -> sansGeneState?.phase == SansGenePhase.GAME_OVER
                 "picasso" -> picassoState?.phase == PicassoPhase.GAME_OVER
-                "bancal" -> bancalState?.phase == BancalPhase.GAME_OVER
-                // DixCordTvScreen & DrunkopolyTvScreen gèrent déjà leurs effets festifs derrière le podium
+                // Bancal, DixCordTvScreen & DrunkopolyTvScreen gèrent déjà leurs effets festifs derrière le podium
                 else -> false
             }
 

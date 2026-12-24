@@ -213,3 +213,21 @@ Ces points ont été **laissés intacts** conformément à la consigne de ne pas
   - Détection des comédies musicales (*Notre-Dame de Paris*, *Roméo et Juliette*, *Les Dix Commandements*, *Le Roi Soleil*, *Starmania*, etc.) et récupération des `contributors` Deezer.
   - QCM affiche le nom de la comédie musicale (avec d'autres comédies musicales en distracteurs) et prompt `QUELLE COMÉDIE MUSICALE ?`, tout en acceptant le nom du spectacle comme chacun des chanteurs en Clavier / Buzzer et en les affichant ensemble à la révélation.
 - **Finitions visuelles & règles (`GameRulesCatalog.kt`, `blindtest.js`, `blindtest.css`, `BlindTestTvScreen.kt`) :** règles alignées sur le choix `10–30` manches et le barème avec bonus, masquage du chrono figé pendant la révélation mobile, et coins plus doux sans rognage des pochettes d'album.
+
+
+---
+
+## J. Audit complet de **Bancal !** (`v0.1.8`, `PRET` 6/6)
+
+> **Statut final (`v0.1.8`, `versionCode = 18`) :** Premier audit complet de **Bancal !** de A à Z mené sur Fire TV Stick réelle (`192.168.1.10:5555`, `AFTSS`) avec partie E2E à 6 joueurs (hôte mobile `390×844` + 3 pairs WebSocket + 2 bots), couvrant Hub → Règles P1/P2 → Salon pré-partie → Jeu actif Matter.js + attaques (`VENT`, `GLISSADE`, `POIDS LOURD`) → Reconnexion WebSocket → Règles en cours de partie (`?`) → Fin de manches 1–3 → Podium final → Retour au Salon (`0` erreur console/HTTP/WebView, `scrollW = 390` sur les 19 captures). **62/62 tests unitaires passés (`0` échec, `0` ignoré)** et validé **6/6 `PRET`** par l'auditeur QA visuel (`Model: "pro"`).
+
+### Correctifs appliqués
+- **Moteur & règles (`BancalEngine.kt`, `BancalEngineTest.kt`, `GameRulesCatalog.kt`, `rules.css`, `rules.js`) :**
+  - Calcul des égalités exactes (`EX-ÆQUO`) par manche avec partage des points et reclassement général par score total en fin de partie ; priorité hauteur en `Course aux 30m` ; interdiction de marquer le vainqueur avec `Tour la plus bancale !` lorsqu'un rival est éligible.
+  - Correction de l'élision française et de l'intitulé glace (`verglace la tour d'Alex !`), précision des règles (`manche`/`manches`, texte page 2 adapté au mode & nombre de manches, message clair à `0` cœur et espace insécable avant `!`), affichage des illustrations 16:9 des règles mobiles en entier (`object-fit: contain`) sans rognage ni découpe de l'encadré `Astuce :`, et libellé `AFFICHÉ SUR LA TV`.
+- **TV (`bancal_tv.html`) :**
+  - Dégagement du moulin `TEMPÊTE DE VENT !` hors du mât de grue, remplacement des bulles par de vrais cristaux/flocons géométriques pour `GLISSADE !`, câble de grue renforcé avec poulie agrippée au sommet du bloc actif et positionnement anti-collision des tags d'attaque vis-à-vis d'`ARRIVÉE 30m`.
+  - Plinthes en pierre ancrées sur les marches du podium, chiffres de podium agrandis, gestion complète des badges `EX-ÆQUO` sans chevauchement de rivets, ordre strict des co-leaders, feux d'artifice étoffés avec étoiles, ancrage serré des avatars au-dessus des tours et formatage métrique français (`6,9m`).
+- **Mobile (`bancal.js`, `bancal.css`, `bancal.html`) :**
+  - Refonte illustrée de l'arène mobile assortie à la TV (ciel pastel avec nuages et fanions, plancher bois cloué, socle en pierre ancré par croix de bois, grue en bois à chariot-poulie, règle de charpentier rivetée) avec zoom adaptatif gardant le socle et la base intacts jusqu'à `30m`.
+  - Curseur de hauteur décalé à droite des graduations (`10`, `20`, `30` lisibles en permanence), toasts d'attaque en parchemin riveté accordés à la TV, grille 2 colonnes sans rognage dans la popup de ciblage (`RIVAL N°1` sur une ligne), icône enclume pour `POIDS LOURD`, préservation de `SUIV.` et du bloc actif à la reconnexion, et cohérence `M3 : Xm` sur le bilan final.

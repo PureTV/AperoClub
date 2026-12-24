@@ -217,6 +217,7 @@ class BancalEngine(
                         startRoundInternal(round + 1)
                     } else {
                         phase = BancalPhase.GAME_OVER
+                        assignFinalRanks()
                         onAudioStage(2)
                         onSound("bonus_jingle", 1.0f)
                         onStateChanged(true)
@@ -271,6 +272,7 @@ class BancalEngine(
 
         if (safeLives < prevLives) {
             onSound("bad_tile", 1.0f)
+            events.removeAll { it.kind == "fall" && it.text.startsWith("${p.player.name} ") }
             if (safeLives == 0) {
                 addEvent("${p.player.name} a tout fait dégringoler !", "fall")
             } else {
@@ -314,7 +316,7 @@ class BancalEngine(
 
         val msg = when (atkType) {
             "WIND" -> "${attacker.player.name} souffle un vent de folie sur ${target.player.name} !"
-            "ICE" -> "${attacker.player.name} savonne la tour de ${target.player.name} !"
+            "ICE" -> "${attacker.player.name} verglace la tour ${deName(target.player.name)} !"
             else -> "${attacker.player.name} lâche un poids lourd sur ${target.player.name} !"
         }
         addEvent(msg, "attack")
@@ -382,8 +384,8 @@ class BancalEngine(
             ip.activeAttackUntilMs = 0L
             ip.blocks = emptyList()
             ip.nextType = TETROMINO_TYPES[(idx + Random.nextInt(TETROMINO_TYPES.size)) % TETROMINO_TYPES.size]
-            ip.botNextDropAtMs = now + 1100L + idx * 350L
-            ip.botNextAttackAtMs = now + 9000L + Random.nextLong(5000L)
+            ip.botNextDropAtMs = now + 750L + idx * 680L
+            ip.botNextAttackAtMs = now + 8500L + Random.nextLong(5500L)
             ip.botStackCols = IntArray(4) { 0 }
             ip.botPendingStatuses.clear()
             ip.botFallingType = ip.nextType
@@ -471,63 +473,116 @@ class BancalEngine(
         }
     }
 
+    private fun tetrominoCells(type: String): List<Pair<Float, Float>> = when (type) {
+        "I" -> listOf(-1.5f to 0f, -0.5f to 0f, 0.5f to 0f, 1.5f to 0f)
+        "O" -> listOf(-0.5f to -0.5f, 0.5f to -0.5f, -0.5f to 0.5f, 0.5f to 0.5f)
+        "T" -> listOf(-1f to -0.25f, 0f to -0.25f, 1f to -0.25f, 0f to 0.75f)
+        "L" -> listOf(-0.25f to -1.25f, -0.25f to -0.25f, -0.25f to 0.75f, 0.75f to 0.75f)
+        "J" -> listOf(0.25f to -1.25f, 0.25f to -0.25f, 0.25f to 0.75f, -0.75f to 0.75f)
+        "S" -> listOf(0f to -0.5f, 1f to -0.5f, -1f to 0.5f, 0f to 0.5f)
+        else -> listOf(-1f to -0.5f, 0f to -0.5f, 0f to 0.5f, 1f to 0.5f) // Z
+    }
+
+    private fun tetrominoMetrics(type: String): Triple<Float, Float, Float> {
+        // Returns (halfWidth, topExtentFromCenter, bottomExtentFromCenter)
+        return when (type) {
+            "I" -> Triple(48f, 12f, 12f)
+            "O" -> Triple(24f, 24f, 24f)
+            "T" -> Triple(36f, 18f, 30f)
+            "L", "J" -> Triple(24f, 42f, 30f)
+            else -> Triple(36f, 24f, 24f) // S, Z
+        }
+    }
+
+    private fun computeBotDropY(stack: List<BancalBlockDto>, laneX: Float, fallingType: String, angleRad: Float): Float {
+        val cells = tetrominoCells(fallingType)
+        val cF = kotlin.math.cos(angleRad.toDouble()).toFloat()
+        val sF = kotlin.math.sin(angleRad.toDouble()).toFloat()
+        val fWorldRel = cells.map { (cx, cy) ->
+            ((cx * cF - cy * sF) * CELL) to ((cx * sF + cy * cF) * CELL)
+        }
+        // Baseline: lowest cell bottom must rest on platform surface y = 0
+        var targetCenterY = -(fWorldRel.maxOf { it.second } + CELL * 0.5f)
+
+        for (b in stack) {
+            val cB = kotlin.math.cos(b.angle.toDouble()).toFloat()
+            val sB = kotlin.math.sin(b.angle.toDouble()).toFloat()
+            val bCells = tetrominoCells(b.type)
+            for ((bxRel, byRel) in bCells) {
+                val wxB = b.x + (bxRel * cB - byRel * sB) * CELL
+                val wyBTop = b.y + (bxRel * sB + byRel * cB) * CELL - CELL * 0.5f
+                for ((fxRel, fyRel) in fWorldRel) {
+                    val wxF = laneX + fxRel
+                    if (kotlin.math.abs(wxF - wxB) < CELL * 0.92f) {
+                        val candidateCenterY = wyBTop - (fyRel + CELL * 0.5f)
+                        if (candidateCenterY < targetCenterY) {
+                            targetCenterY = candidateCenterY
+                        }
+                    }
+                }
+            }
+        }
+        return targetCenterY
+    }
+
     private fun stepBot(bot: InternalBancalPlayer, now: Long): Boolean {
         var changed = false
         val underWind = bot.activeAttack == "WIND"
-        val swayOffset = if (underWind) (sin(now / 190.0) * 0.085f).toFloat() else 0f
+        val swayOffset = if (underWind) (sin(now / 190.0) * 0.04f).toFloat() else 0f
 
-        // Update falling piece animation position
         if (bot.botNextDropAtMs > now) {
             val totalWait = 2300f
             val frac = (1f - ((bot.botNextDropAtMs - now).toFloat() / totalWait)).coerceIn(0f, 1f)
             val topY = -(bot.height * UNITS_PER_METER)
-            bot.botFallingY = (topY - 190f) + frac * 150f
+            bot.botFallingY = (topY - 170f) + frac * 135f
             if (underWind) {
-                bot.botFallingX = (bot.botFallingX + (sin(now / 240.0) * 2.5f).toFloat()).coerceIn(-75f, 75f)
+                bot.botFallingX = (bot.botFallingX + (sin(now / 240.0) * 1.8f).toFloat()).coerceIn(-56f, 56f)
             }
             changed = true
         } else {
-            // Place the falling block onto the stack
-            val stack = bot.blocks.filter { it.status != "falling" }.toMutableList()
-            val maxStackY = stack.minOfOrNull { it.y } ?: 0f // negative Y goes up
-            val slot = Random.nextInt(4)
-            val laneX = when (slot) {
-                0 -> -54f
-                1 -> -18f
-                2 -> 18f
-                else -> 54f
-            } + Random.nextFloat() * 12f - 6f
+            val stack = bot.blocks.filter { !it.status.startsWith("falling") }.toMutableList()
+            val (halfW, _, _) = tetrominoMetrics(bot.botFallingType)
 
             val placedStatus = if (bot.botPendingStatuses.isNotEmpty()) {
                 bot.botPendingStatuses.removeAt(0)
             } else {
                 "normal"
             }
+            val jitterAmp = if (underWind || placedStatus == "ice" || difficulty == "unstable") 0.14f else 0.06f
+            val finalAngle = ((Random.nextFloat() - 0.5f) * jitterAmp) + swayOffset
 
-            // Compute realistic Y near top of stack
-            val blockRows = when (bot.botFallingType) {
-                "I" -> if (Random.nextBoolean()) 1 else 2
-                "O" -> 2
-                else -> 2
+            // Evaluate candidate lanes using exact cell-to-cell contact geometry so blocks NEVER levitate!
+            val candidateLanes = listOf(-48f, -24f, 0f, 24f, 48f).shuffled()
+            var bestLane = 0f
+            var bestY = 0f
+            var bestScore = Float.NEGATIVE_INFINITY
+            for (cand in candidateLanes) {
+                val safeX = cand.coerceIn(-(88f - halfW), 88f - halfW)
+                val dropY = computeBotDropY(stack, safeX, bot.botFallingType, finalAngle)
+                // Prefer flatter/lower support (larger dropY) so towers build up solidly without giant air steps
+                val score = dropY + Random.nextFloat() * 18f
+                if (score > bestScore) {
+                    bestScore = score
+                    bestLane = safeX
+                    bestY = dropY
+                }
             }
-            val stepH = blockRows * CELL * 0.85f
-            val newY = (maxStackY - stepH * 0.72f).coerceAtMost(-CELL * 0.7f)
-            val jitterAngle = ((Random.nextFloat() - 0.5f) * (if (difficulty == "unstable" || placedStatus == "ice") 0.22f else 0.09f))
 
             stack.add(
                 BancalBlockDto(
                     type = bot.botFallingType,
-                    x = laneX.coerceIn(-78f, 78f),
-                    y = newY,
-                    angle = jitterAngle + swayOffset,
+                    x = bestLane,
+                    y = bestY,
+                    angle = finalAngle,
                     status = placedStatus
                 )
             )
 
-            // Occasional realistic slip if unstable or on ice
-            if ((placedStatus == "ice" || difficulty == "unstable") && stack.size > 4 && Random.nextFloat() < 0.14f) {
+            // Occasional realistic slip of the topmost block if unstable or on ice
+            if ((placedStatus == "ice" || difficulty == "unstable") && stack.size > 4 && Random.nextFloat() < 0.13f) {
                 stack.removeAt(stack.lastIndex)
                 bot.lives = (bot.lives - 1).coerceAtLeast(0)
+                events.removeAll { it.kind == "fall" && it.text.startsWith("${bot.player.name} ") }
                 if (bot.lives <= 0) {
                     bot.state = "ELIMINATED"
                     addEvent("${bot.player.name} a tout fait dégringoler !", "fall")
@@ -540,22 +595,20 @@ class BancalEngine(
             bot.height = computeHeightFromBlocks(bot.blocks)
             if (bot.height > bot.peakHeight) bot.peakHeight = bot.height
 
-            // Prepare next piece
             bot.botFallingType = bot.nextType
             bot.nextType = TETROMINO_TYPES[Random.nextInt(TETROMINO_TYPES.size)]
-            bot.botFallingX = (Random.nextFloat() - 0.5f) * 90f
-            bot.botFallingY = -(bot.height * UNITS_PER_METER) - 180f
+            bot.botFallingX = (Random.nextFloat() - 0.5f) * 60f
+            bot.botFallingY = -(bot.height * UNITS_PER_METER) - 175f
             bot.botFallingStatus = if (bot.botPendingStatuses.isNotEmpty()) bot.botPendingStatuses.first() else "normal"
             bot.botFallingAngle = 0f
 
-            val baseDelay = if (mode == "race30") Random.nextLong(2100L, 3000L) else Random.nextLong(2300L, 3200L)
+            val baseDelay = if (mode == "race30") Random.nextLong(1750L, 3300L) else Random.nextLong(1900L, 3500L)
             bot.botNextDropAtMs = now + baseDelay
             changed = true
 
             checkMilestonesAndVictory(bot)
         }
 
-        // Bot occasionally fires an attack if enabled
         if (attacksEnabled && now >= bot.botNextAttackAtMs && bot.state != "ELIMINATED") {
             bot.botNextAttackAtMs = now + Random.nextLong(12000L, 20000L)
             val targets = participants.filter { it.player.id != bot.player.id && it.state != "ELIMINATED" && it.lives > 0 }
@@ -570,9 +623,31 @@ class BancalEngine(
         return changed
     }
 
+    @Synchronized
+    fun advanceRoundForTest() {
+        if (phase == BancalPhase.PLAYING) {
+            finishRoundInternal(reasonWinnerId = null)
+        } else if (phase == BancalPhase.ROUND_END) {
+            if (round < totalRounds) {
+                startRoundInternal(round + 1)
+            } else {
+                phase = BancalPhase.GAME_OVER
+                assignFinalRanks()
+                onAudioStage(2)
+                onSound("bonus_jingle", 1.0f)
+                onStateChanged(true)
+            }
+        }
+    }
+
     private fun computeHeightFromBlocks(blocks: List<BancalBlockDto>): Float {
         if (blocks.isEmpty()) return 0f
-        val highestY = blocks.filter { it.status != "falling" }.minOfOrNull { it.y - CELL * 0.6f } ?: 0f
+        val highestY = blocks.filter { !it.status.startsWith("falling") }.minOfOrNull { b ->
+            val (hw, topExt, _) = tetrominoMetrics(b.type)
+            val s = kotlin.math.abs(sin(b.angle.toDouble())).toFloat()
+            val c = kotlin.math.abs(kotlin.math.cos(b.angle.toDouble())).toFloat()
+            b.y - (hw * s + topExt * c)
+        } ?: 0f
         val pxUp = (-highestY).coerceAtLeast(0f)
         return ((pxUp / UNITS_PER_METER) * 10f).roundToInt() / 10f
     }
@@ -594,33 +669,95 @@ class BancalEngine(
         cancelJobs()
         phase = BancalPhase.ROUND_END
 
-        // Rank players: forced winner first, then alive over eliminated, then height desc, then peakHeight desc, then lives desc
-        val sorted = participants.sortedWith(
-            compareByDescending<InternalBancalPlayer> { it.player.id == reasonWinnerId }
-                .thenByDescending { it.state != "ELIMINATED" && it.lives > 0 }
-                .thenByDescending { it.height }
-                .thenByDescending { it.peakHeight }
-                .thenByDescending { it.lives }
-        )
+        // Rank players: forced winner first; in race30 height leads before alive status, whereas survival favors survivors first
+        val sorted = if (mode == "survival") {
+            participants.sortedWith(
+                compareByDescending<InternalBancalPlayer> { it.player.id == reasonWinnerId }
+                    .thenByDescending { it.state != "ELIMINATED" && it.lives > 0 }
+                    .thenByDescending { it.height }
+                    .thenByDescending { it.peakHeight }
+                    .thenByDescending { it.lives }
+            )
+        } else {
+            participants.sortedWith(
+                compareByDescending<InternalBancalPlayer> { it.player.id == reasonWinnerId }
+                    .thenByDescending { it.height }
+                    .thenByDescending { it.state != "ELIMINATED" && it.lives > 0 }
+                    .thenByDescending { it.peakHeight }
+                    .thenByDescending { it.lives }
+            )
+        }
 
         val pointsTable = listOf(100, 60, 40, 20, 10, 5, 5, 5)
-        sorted.forEachIndexed { idx, ip ->
-            val pts = pointsTable.getOrElse(idx) { 5 }
-            ip.rank = idx + 1
-            ip.lastRoundPoints = pts
-            ip.score += pts
+        val compRanks = IntArray(sorted.size) { 1 }
+        for (idx in 1 until sorted.size) {
+            val prev = sorted[idx - 1]
+            val ip = sorted[idx]
+            val prevForcedWin = prev.player.id == reasonWinnerId
+            val curForcedWin = ip.player.id == reasonWinnerId
+            val sameAlive = (prev.state != "ELIMINATED" && prev.lives > 0) == (ip.state != "ELIMINATED" && ip.lives > 0)
+            val tied = !prevForcedWin && !curForcedWin &&
+                sameAlive &&
+                kotlin.math.abs(prev.height - ip.height) < 0.05f
+            compRanks[idx] = if (tied) compRanks[idx - 1] else (idx + 1)
+        }
+        var i = 0
+        while (i < sorted.size) {
+            var j = i + 1
+            while (j < sorted.size && compRanks[j] == compRanks[i]) j++
+            val sumPts = (i until j).sumOf { pointsTable.getOrElse(it) { 5 } }
+            val splitPts = sumPts / (j - i)
+            for (k in i until j) {
+                sorted[k].rank = compRanks[i]
+                sorted[k].lastRoundPoints = splitPts
+                sorted[k].score += splitPts
+            }
+            i = j
         }
 
         val winner = sorted.firstOrNull()
-        val last = sorted.lastOrNull()
         roundWinnerId = winner?.player?.id
         roundWinnerName = winner?.player?.name
-        wobbliestPlayerId = if (sorted.size >= 2) last?.player?.id else null
+        val wobbleCandidates = sorted.filter { it.player.id != roundWinnerId }
+            .filter { it.blocks.any { b -> !b.status.startsWith("falling") } || it.lives < it.maxLives }
+        wobbliestPlayerId = if (wobbleCandidates.isNotEmpty()) {
+            wobbleCandidates.maxByOrNull { ip ->
+                val settled = ip.blocks.filter { !it.status.startsWith("falling") }
+                val maxTilt = settled.maxOfOrNull { kotlin.math.abs(it.angle) } ?: 0f
+                val maxOffCenter = settled.maxOfOrNull { kotlin.math.abs(it.x) / 90f } ?: 0f
+                maxTilt * 3.0f + maxOffCenter * 0.6f + (ip.maxLives - ip.lives) * 0.15f
+            }?.player?.id
+        } else null
 
         addEvent("${winner?.player?.name ?: "Joueur"} remporte la manche $round !", "win")
         onAudioStage(2)
         onSound("bonus_jingle", 1.0f)
         onStateChanged(true)
+    }
+
+    private fun assignFinalRanks() {
+        val sortedByScore = participants.sortedWith(
+            compareByDescending<InternalBancalPlayer> { it.score }
+                .thenBy { it.rank }
+                .thenByDescending { it.height }
+        )
+        var compRank = 1
+        sortedByScore.forEachIndexed { idx, ip ->
+            if (idx > 0 && ip.score != sortedByScore[idx - 1].score) {
+                compRank = idx + 1
+            }
+            ip.rank = compRank
+        }
+        val finalWinnerId = sortedByScore.firstOrNull()?.player?.id
+        if (wobbliestPlayerId == finalWinnerId) {
+            wobbliestPlayerId = sortedByScore.firstOrNull { it.player.id != finalWinnerId }?.player?.id
+        }
+    }
+
+    private fun deName(name: String): String {
+        val trimmed = name.trim()
+        val first = trimmed.firstOrNull()?.uppercaseChar()
+        return if (first != null && first in "AEIOUYHÀÂÉÈÊÎÔÛ") "d'$trimmed" else "de $trimmed"
     }
 
     private fun maybeThrottledBroadcast() {
@@ -712,14 +849,56 @@ class BancalEngine(
                 addEvent("Léa est à 2m de la victoire ! • Chloé tangue au vent !", "leader")
                 onStateChanged(true)
             }
-            "round_end" -> {
-                seedDemoShowcase("playing")
-                finishRoundInternal(participants.maxByOrNull { it.height }?.player?.id)
-            }
-            "game_over" -> {
-                seedDemoShowcase("round_end")
-                round = totalRounds
-                phase = BancalPhase.GAME_OVER
+            "round_end", "game_over" -> {
+                val isFinal = targetPhase.lowercase() == "game_over"
+                cancelJobs()
+                val demoHeights = listOf(18.0f, 21.0f, 14.0f, 28.0f, 16.0f, 11.0f, 19.0f, 13.0f)
+                val demoTypes = TETROMINO_TYPES
+                participants.forEachIndexed { idx, ip ->
+                    val h = demoHeights.getOrElse(idx) { 12f + idx * 2f }
+                    ip.height = h
+                    ip.peakHeight = h
+                    ip.lives = 3
+                    ip.state = "BUILDING"
+                    ip.activeAttack = null
+                    val blockCount = (h / 2.2f).roundToInt().coerceIn(3, 15)
+                    val built = mutableListOf<BancalBlockDto>()
+                    for (b in 0 until blockCount) {
+                        val rowY = -(b * 26f + 22f)
+                        val lane = ((b % 3) - 1) * 30f
+                        built.add(
+                            BancalBlockDto(
+                                type = demoTypes[(b + idx) % demoTypes.size],
+                                x = lane,
+                                y = rowY,
+                                angle = if (idx == 5) 0.12f * ((b % 2) * 2 - 1) else 0.03f * ((b % 3) - 1),
+                                status = "normal"
+                            )
+                        )
+                    }
+                    ip.blocks = built
+                }
+                val sorted = participants.sortedByDescending { it.height }
+                val pointsTable = listOf(100, 60, 40, 20, 10, 5, 5, 5)
+                val mult = if (isFinal) 2 else 1
+                sorted.forEachIndexed { idx, ip ->
+                    val pts = pointsTable.getOrElse(idx) { 5 }
+                    ip.rank = idx + 1
+                    ip.lastRoundPoints = pts
+                    ip.score = pts * mult
+                }
+                round = if (isFinal) totalRounds else 1
+                timeRemainingSec = 0
+                roundWinnerId = sorted.firstOrNull()?.player?.id
+                roundWinnerName = sorted.firstOrNull()?.player?.name
+                wobbliestPlayerId = if (sorted.size >= 2) sorted.lastOrNull()?.player?.id else null
+                phase = if (isFinal) BancalPhase.GAME_OVER else BancalPhase.ROUND_END
+                addEvent(
+                    if (isFinal) "${roundWinnerName ?: "Joueur"} remporte le grand podium !"
+                    else "${roundWinnerName ?: "Joueur"} remporte la manche $round !",
+                    "win"
+                )
+                onAudioStage(2)
                 onStateChanged(true)
             }
         }

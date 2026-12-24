@@ -20,6 +20,7 @@
       const root = document.getElementById("bancal-standalone-root");
       const resp = await fetch("/views/bancal.html");
       root.innerHTML = await resp.text();
+      root.querySelector(".screen")?.classList.add("active");
 
       const params = new URLSearchParams(location.search);
       window.myPlayerId = params.get("pid") || localStorage.getItem("partytv_pid") || null;

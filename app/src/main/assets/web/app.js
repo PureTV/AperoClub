@@ -2489,7 +2489,7 @@ if (demoPokerMode === "1" || demoPokerMode === "wait") {
     if (bcAtkBtn) {
       const on = st.bancalAttacks !== false;
       bcAtkBtn.className = `btn btn-small ${on ? "btn-primary" : "btn-outline"}`;
-      bcAtkBtn.textContent = on ? "Attaques ON" : "Attaques OFF";
+      bcAtkBtn.textContent = on ? "Attaques : OUI" : "Attaques : NON";
     }
     const bcHint = document.getElementById("bc-min-players-hint");
     if (bcHint) bcHint.classList.toggle("hidden", !isBancal || (st.players && st.players.length >= 2));

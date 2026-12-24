@@ -464,6 +464,9 @@ class PartyServer(private val context: Context) {
                     call.respondText("{\"ok\":true}", ContentType.Application.Json)
                 }
                 get("/api/demo/lobby") {
+                    if (call.request.queryParameters["clean"] == "1") {
+                        _players.value = emptyList()
+                    }
                     returnToLobby()
                     call.respondText("{\"ok\":true}", ContentType.Application.Json)
                 }
@@ -681,6 +684,12 @@ class PartyServer(private val context: Context) {
                 get("/api/demo/select_bancal") {
                     _selectedGameId.value = "bancal"
                     broadcastLobbyState()
+                    call.respondText("{\"ok\":true}", ContentType.Application.Json)
+                }
+                get("/api/demo/bancal_advance") {
+                    if (_phase.value == AppPhase.IN_GAME && _activeGameId.value == "bancal") {
+                        bancalEngine.advanceRoundForTest()
+                    }
                     call.respondText("{\"ok\":true}", ContentType.Application.Json)
                 }
                 get("/api/demo/bancal") {
@@ -1834,6 +1843,10 @@ class PartyServer(private val context: Context) {
             if (blockingStart) launchGameNow(gameId)
             return
         }
+        if (gameId == "bancal") {
+            com.partytv.app.ui.AssetBitmapCache.loadAssetBitmap(context, "tv/tex/rules_bancal_build.jpg", 360, 360)
+            com.partytv.app.ui.AssetBitmapCache.loadAssetBitmap(context, "tv/tex/rules_bancal_attacks.jpg", 360, 360)
+        }
         val safeIdx = pageIdx.coerceIn(0, bundle.pages.lastIndex)
         if (blockingStart) {
             pendingGameStartId = gameId
@@ -1859,7 +1872,7 @@ class PartyServer(private val context: Context) {
         pendingGameStartId = null
         _rulesTvState.value = RulesStatePayload(activeOnTv = false, blockingStart = false, gameId = cur?.gameId ?: "")
         setEnginesRulesPaused(false)
-        broadcastRulesState()
+        broadcastRulesStateNow()
         if (!toStart.isNullOrBlank()) {
             launchGameNow(toStart)
         }
@@ -1915,17 +1928,24 @@ class PartyServer(private val context: Context) {
         }
     }
 
-    private fun broadcastRulesState() {
+    private suspend fun broadcastRulesStateNow() {
         val st = _rulesTvState.value ?: RulesStatePayload(activeOnTv = false)
         val payloadJson = json.encodeToString(st)
-        scope.launch {
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(payloadJson)) }
-            }
-            sessions.values.forEach { session ->
-                runCatching { session.send(Frame.Text(payloadJson)) }
-            }
+        sessions.values.forEach { session ->
+            runCatching { session.send(Frame.Text(payloadJson)) }
         }
+        val deadObservers = mutableListOf<DefaultWebSocketServerSession>()
+        tvObservers.forEach { observer ->
+            val ok = runCatching {
+                kotlinx.coroutines.withTimeoutOrNull(300L) { observer.send(Frame.Text(payloadJson)) } != null
+            }.getOrDefault(false)
+            if (!ok) deadObservers.add(observer)
+        }
+        if (deadObservers.isNotEmpty()) tvObservers.removeAll(deadObservers.toSet())
+    }
+
+    private fun broadcastRulesState() {
+        scope.launch { broadcastRulesStateNow() }
     }
 
     fun returnToLobbyFromTv() {
