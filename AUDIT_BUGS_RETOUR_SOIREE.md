@@ -198,3 +198,18 @@ Ces points ont été **laissés intacts** conformément à la consigne de ne pas
   - `PokerTvScreen.kt` : dégagement du bandeau `POT TOTAL` / pile de jetons et placement des mises diagonales hors du cadre des 5 cartes communes.
   - `app.js` / `style.css` (`Soif de Pouvoir` mobile) : remplacement du dé éclair jaune SVG/CSS par les vrais rendus 3D `/tv/soif_de_pouvoir/dice/*.webp` utilisés sur la TV.
   - `soif_de_pouvoir.js` / `soif_de_pouvoir.css` & `DrunkopolyTvScreen.kt` : ancrage des pions *Soif* sur le rebord intérieur des cases pour préserver la lecture des noms de rues, et regroupement compact de la grappe de 6 pions sur `DÉPART` (*Drunkopoly*) afin d'éviter tout débordement sur `Boire 1 coup`.
+
+---
+
+## I. Blind Test — Recherche libre décennies & Comédies musicales (`v0.1.7`, `PRET` 6/6)
+
+> **Statut final (`v0.1.7`, `versionCode = 17`) :** Vérification E2E complète de bout en bout sur Fire TV Stick (`192.168.1.10:5555`) avec la recherche libre exacte `"francais année 80"` : **20/20 titres 100 % français des années 80** sur deux passes live Deezer (zéro titre 90s/2000s, zéro reprise), reconnexion WebSocket validée, `0` erreur console/HTTP, `scrollW = 390` sur les 17 captures, et **6/6 `PRET`** en Passe 2 par l'auditeur QA visuel (`Model: "pro"`).
+
+### Correctifs appliqués
+- **Filtrage décennies & normalisation des requêtes libres ([BlindTestMusicalCatalog.kt](file:///c:/Users/hide/Documents/Antigravity/PartyTV/app/src/main/java/com/partytv/app/games/blindtest/BlindTestMusicalCatalog.kt), [DeezerApiClient.kt](file:///c:/Users/hide/Documents/Antigravity/PartyTV/app/src/main/java/com/partytv/app/games/blindtest/DeezerApiClient.kt)) :**
+  - Détection d'intention (`année 80`, `francais année 80`, `année 80 france`, `90`, `2000`…), normalisation singulier/pluriel + requêtes dédiées + playlists FR 80 vérifiées.
+  - Rejet des playlists multi-décennies (`80 / 90`, `70 80 90`), filtrage des reprises/covers (`Génération 80`, `Nostalgie Disco`, etc.) et contrôle de cohérence via `release_date` sur `/track/{id}`.
+- **Comédies musicales & co-interprètes ([BlindTestModels.kt](file:///c:/Users/hide/Documents/Antigravity/PartyTV/app/src/main/java/com/partytv/app/games/blindtest/BlindTestModels.kt), [BlindTestMatcher.kt](file:///c:/Users/hide/Documents/Antigravity/PartyTV/app/src/main/java/com/partytv/app/games/blindtest/BlindTestMatcher.kt), [BlindTestEngine.kt](file:///c:/Users/hide/Documents/Antigravity/PartyTV/app/src/main/java/com/partytv/app/games/blindtest/BlindTestEngine.kt)) :**
+  - Détection des comédies musicales (*Notre-Dame de Paris*, *Roméo et Juliette*, *Les Dix Commandements*, *Le Roi Soleil*, *Starmania*, etc.) et récupération des `contributors` Deezer.
+  - QCM affiche le nom de la comédie musicale (avec d'autres comédies musicales en distracteurs) et prompt `QUELLE COMÉDIE MUSICALE ?`, tout en acceptant le nom du spectacle comme chacun des chanteurs en Clavier / Buzzer et en les affichant ensemble à la révélation.
+- **Finitions visuelles & règles (`GameRulesCatalog.kt`, `blindtest.js`, `blindtest.css`, `BlindTestTvScreen.kt`) :** règles alignées sur le choix `10–30` manches et le barème avec bonus, masquage du chrono figé pendant la révélation mobile, et coins plus doux sans rognage des pochettes d'album.

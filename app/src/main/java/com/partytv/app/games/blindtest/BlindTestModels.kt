@@ -101,8 +101,20 @@ data class BlindTestTrack(
     val coverBig: String,
     val coverXl: String,
     val previewUrl: String,
-    val rank: Long
-)
+    val rank: Long,
+    val releaseYear: Int? = null,
+    val musicalShow: String? = null,
+    val extraArtists: List<String> = emptyList()
+) {
+    fun displayArtistWithShow(): String {
+        val show = musicalShow?.takeIf { it.isNotBlank() } ?: return artist
+        val allSingers = (listOf(artist) + extraArtists)
+            .map { it.trim() }
+            .filter { it.isNotBlank() && !it.equals(show, ignoreCase = true) }
+            .distinctBy { it.lowercase() }
+        return if (allSingers.isEmpty()) show else "$show (${allSingers.take(3).joinToString(", ")})"
+    }
+}
 
 @Serializable
 data class BlindTestQcmOption(

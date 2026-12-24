@@ -82,7 +82,9 @@ object BlindTestMatcher {
         guess: String,
         targetTitle: String,
         targetArtist: String,
-        target: BlindTestQuestionTarget
+        target: BlindTestQuestionTarget,
+        extraArtists: List<String> = emptyList(),
+        musicalShow: String? = null
     ): MatchOutcome {
         val normGuess = stripLeadingArticles(normalize(guess))
         if (normGuess.length < 2) return MatchOutcome.WRONG
@@ -91,7 +93,18 @@ object BlindTestMatcher {
         val cleanTitle = cleanTrackTitle(targetTitle)
         val normTitle = stripLeadingArticles(normalize(cleanTitle))
         val editionCleanTitle = stripLeadingArticles(normalize(parenEditionOnlyRegex.replace(targetTitle.trim(), "")))
-        val artistCandidates = buildArtistCandidates(targetArtist, targetTitle)
+        val artistCandidates = buildList {
+            addAll(buildArtistCandidates(targetArtist, targetTitle))
+            extraArtists.forEach { extra ->
+                addAll(buildArtistCandidates(extra, ""))
+            }
+            if (!musicalShow.isNullOrBlank()) {
+                val normShow = normalize(musicalShow)
+                if (normShow.isNotBlank()) add(normShow)
+                val strippedShow = stripLeadingArticles(normShow)
+                if (strippedShow.isNotBlank()) add(strippedShow)
+            }
+        }.filter { it.isNotBlank() }.distinct()
         val normArtist = artistCandidates.firstOrNull() ?: ""
 
         val candidates = when (target) {

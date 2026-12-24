@@ -1,6 +1,11 @@
 package com.partytv.app.games.blindtest
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -37,8 +42,10 @@ private data class DeezerTrackDto(
     val title: String = "",
     val preview: String = "",
     val rank: Long = 0,
+    val release_date: String = "",
     val artist: DeezerArtistDto = DeezerArtistDto(),
-    val album: DeezerAlbumDto = DeezerAlbumDto()
+    val album: DeezerAlbumDto = DeezerAlbumDto(),
+    val contributors: List<DeezerArtistDto> = emptyList()
 )
 
 @Serializable
@@ -76,68 +83,93 @@ class DeezerApiClient {
         curatedPlaylistIds: List<Long> = emptyList()
     ): Result<DeezerFetchResult> = withContext(Dispatchers.IO) {
         runCatching {
+            val intent = BlindTestMusicalCatalog.parseSearchIntent(query)
             val encoded = URLEncoder.encode(query.trim(), "UTF-8")
             val pool = LinkedHashMap<String, BlindTestTrack>()
+            val combinedCurated = (curatedPlaylistIds + intent.curatedPlaylistIds).distinct()
 
-            // 1. Priority 1: Curated verified playlists for preset themes
-            if (curatedPlaylistIds.isNotEmpty()) {
-                for (plId in curatedPlaylistIds) {
+            // 1. Priority 1: Curated verified playlists (preset themes + recognized custom decade intents)
+            if (combinedCurated.isNotEmpty()) {
+                for (plId in combinedCurated) {
                     val tracksJson = runCatching {
                         httpGet("https://api.deezer.com/playlist/$plId/tracks?limit=100")
                     }.getOrNull() ?: continue
                     val tracks = runCatching {
                         json.decodeFromString<DeezerTracksResponse>(tracksJson).data
                     }.getOrDefault(emptyList())
-                    addValidTracks(tracks, pool, plId)
+                    addValidTracks(tracks, pool, plId, intent)
                 }
             }
 
-            // 2. Priority 2: Search public playlists (for custom queries or fallback)
-            if (pool.size < maxOf(requestedCount * 2, 40)) {
-                val plJson = runCatching {
-                    httpGet("https://api.deezer.com/search/playlist?q=$encoded&limit=15")
-                }.getOrNull()
-                if (plJson != null) {
-                    val queryWords = BlindTestMatcher.normalize(query).split(" ").filter { it.length >= 2 }
-                    val qLower = query.lowercase()
-                    val playlists = json.decodeFromString<DeezerPlaylistSearchResponse>(plJson).data
-                        .filter { it.id > 0 && it.nb_tracks >= 8 }
+            // 2. Priority 2: Search public playlists across normalized/expanded queries with strict decade compatibility
+            val targetPoolSize = maxOf(requestedCount * 3, 55)
+            if (pool.size < targetPoolSize) {
+                val triedPlaylistIds = HashSet<Long>(combinedCurated)
+                for (plQuery in intent.expandedPlaylistQueries.take(3)) {
+                    if (pool.size >= targetPoolSize) break
+                    val encPlQuery = URLEncoder.encode(plQuery, "UTF-8")
+                    val plJson = runCatching {
+                        httpGet("https://api.deezer.com/search/playlist?q=$encPlQuery&limit=15")
+                    }.getOrNull() ?: continue
+
+                    val queryWords = BlindTestMatcher.normalize(plQuery).split(" ").filter { it.length >= 2 }
+                    val qLower = plQuery.lowercase()
+                    val rawPlaylists = runCatching {
+                        json.decodeFromString<DeezerPlaylistSearchResponse>(plJson).data
+                    }.getOrDefault(emptyList())
+                        .filter { it.id > 0 && it.id !in triedPlaylistIds && it.nb_tracks >= 8 }
                         .filter { pl ->
                             val t = pl.title.lowercase()
-                            val spam = listOf("karaok", "lullaby", "berceuse", "tribute", "piano cover", "8-bit")
+                            val spam = listOf(
+                                "karaok", "lullaby", "berceuse", "tribute", "piano cover",
+                                "8-bit", "generation 80", "génération 80", "nostalgie disco"
+                            )
                             spam.none { s -> t.contains(s) && !qLower.contains(s) }
                         }
+
+                    val strictDecadePlaylists = rawPlaylists.filter {
+                        BlindTestMusicalCatalog.isPlaylistDecadeCompatible(it.title, intent)
+                    }
+                    val candidates = strictDecadePlaylists
                         .sortedByDescending { pl ->
                             var score = 0
                             val u = pl.user.name.lowercase()
-                            val t = BlindTestMatcher.normalize(pl.title)
-                            if (u.contains("deezer") || u.contains("editor") || u.contains("editrice")) score += 100
-                            score += queryWords.count { w -> t.contains(w) } * 30
+                            val tNorm = BlindTestMatcher.normalize(pl.title)
+                            if (u.contains("deezer") || u.contains("editor") || u.contains("editrice") || u.contains("filtr")) score += 100
+                            if (intent.wantsFrench && (tNorm.contains("francais") || tNorm.contains("francaise") || tNorm.contains("variete") || tNorm.contains("france"))) {
+                                score += 60
+                            }
+                            intent.singleDecade?.let { dec ->
+                                val shortDec = if (dec >= 2000) dec.toString() else (dec - 1900).toString()
+                                if (Regex("\\b(?:$shortDec|$dec)\\b").containsMatchIn(tNorm)) score += 40
+                            }
+                            score += queryWords.count { w -> tNorm.contains(w) } * 30
                             if (pl.nb_tracks in 25..250) score += 15
                             score
                         }
 
                     val orderedPlaylists = when (difficulty) {
-                        BlindTestDifficulty.EASY -> playlists.take(4)
-                        BlindTestDifficulty.BALANCED -> playlists.take(6).shuffled().take(3)
-                        BlindTestDifficulty.EXPERT -> playlists.drop(1).ifEmpty { playlists }.take(5).shuffled().take(3)
+                        BlindTestDifficulty.EASY -> candidates.take(4)
+                        BlindTestDifficulty.BALANCED -> candidates.take(6).shuffled().take(3)
+                        BlindTestDifficulty.EXPERT -> candidates.drop(1).ifEmpty { candidates }.take(5).shuffled().take(3)
                     }
 
                     for (pl in orderedPlaylists) {
-                        if (pool.size >= maxOf(requestedCount * 2, 45)) break
+                        if (pool.size >= targetPoolSize) break
+                        triedPlaylistIds.add(pl.id)
                         val tracksJson = runCatching {
                             httpGet("https://api.deezer.com/playlist/${pl.id}/tracks?limit=100")
                         }.getOrNull() ?: continue
                         val tracks = runCatching {
                             json.decodeFromString<DeezerTracksResponse>(tracksJson).data
                         }.getOrDefault(emptyList())
-                        addValidTracks(tracks, pool, pl.id)
+                        addValidTracks(tracks, pool, pl.id, intent)
                     }
                 }
             }
 
-            // 3. Fallback to direct track search if pool is still too small
-            if (pool.size < requestedCount + 6) {
+            // 3. Fallback to direct track search only if pool is still too small
+            if (pool.size < requestedCount + 4) {
                 val searchJson = runCatching {
                     httpGet("https://api.deezer.com/search?q=$encoded&limit=50")
                 }.getOrNull()
@@ -145,7 +177,7 @@ class DeezerApiClient {
                     val tracks = runCatching {
                         json.decodeFromString<DeezerTracksResponse>(searchJson).data
                     }.getOrDefault(emptyList())
-                    addValidTracks(tracks, pool, 0L)
+                    addValidTracks(tracks, pool, 0L, intent)
                 }
             }
 
@@ -157,16 +189,28 @@ class DeezerApiClient {
             val sortedByRank = allValid.sortedByDescending { it.rank }
             val n = sortedByRank.size
             val slice = when (difficulty) {
-                BlindTestDifficulty.EASY -> sortedByRank.take(maxOf(requestedCount, (n * 0.45).toInt()))
+                BlindTestDifficulty.EASY -> sortedByRank.take(maxOf(requestedCount * 2, (n * 0.45).toInt()))
                 BlindTestDifficulty.EXPERT -> sortedByRank.drop((n * 0.35).toInt()).ifEmpty { sortedByRank }
                 BlindTestDifficulty.BALANCED -> sortedByRank
             }
 
+            // Enrich & verify candidate tracks with full Deezer metadata (release_date + contributors)
+            val candidateBudget = minOf(slice.size, maxOf(requestedCount * 2 + 8, 28))
+            val enrichedCandidates = enrichTracksMetadata(slice.shuffled().take(candidateBudget))
+            val strictDecade = intent.singleDecade
+            val filteredSlice = if (strictDecade != null) {
+                val inDecade = enrichedCandidates.filter { t ->
+                    BlindTestMusicalCatalog.isTrackCompatibleWithDecade(t.title, t.album, t.releaseYear, strictDecade)
+                }
+                if (inDecade.size >= minOf(requestedCount, 4)) inDecade else (inDecade + enrichedCandidates).distinctBy { it.id }
+            } else {
+                enrichedCandidates
+            }
+
             // Pick with artist diversity (max 2 tracks per artist)
-            val shuffledSlice = slice.shuffled()
             val picked = mutableListOf<BlindTestTrack>()
             val artistCounts = HashMap<String, Int>()
-            for (t in shuffledSlice) {
+            for (t in filteredSlice) {
                 if (picked.size >= requestedCount) break
                 val ak = t.artist.lowercase()
                 val c = artistCounts[ak] ?: 0
@@ -175,14 +219,41 @@ class DeezerApiClient {
                     artistCounts[ak] = c + 1
                 }
             }
-            if (picked.size < minOf(requestedCount, shuffledSlice.size)) {
-                for (t in shuffledSlice) {
+            if (picked.size < minOf(requestedCount, filteredSlice.size)) {
+                for (t in filteredSlice) {
                     if (picked.size >= requestedCount) break
                     if (picked.none { it.id == t.id }) picked.add(t)
                 }
             }
             DeezerFetchResult(roundTracks = picked, distractorPool = allValid)
         }
+    }
+
+    private suspend fun enrichTracksMetadata(tracks: List<BlindTestTrack>): List<BlindTestTrack> = coroutineScope {
+        val gate = Semaphore(6)
+        tracks.map { track ->
+            async {
+                gate.withPermit {
+                    val detail = runCatching {
+                        val raw = httpGet("https://api.deezer.com/track/${track.id}")
+                        json.decodeFromString<DeezerTrackDto>(raw)
+                    }.getOrNull() ?: return@withPermit track
+
+                    val year = detail.release_date.take(4).toIntOrNull()
+                    val contribs = detail.contributors
+                        .map { it.name.trim() }
+                        .filter { it.isNotBlank() && !it.equals(track.artist, ignoreCase = true) }
+                    val mergedExtras = (track.extraArtists + contribs).distinctBy { it.lowercase() }
+                    val refreshedShow = track.musicalShow
+                        ?: BlindTestMusicalCatalog.detectMusicalShow(track.title, track.artist, detail.album.title.ifBlank { track.album })?.showName
+                    track.copy(
+                        releaseYear = year,
+                        musicalShow = refreshedShow,
+                        extraArtists = mergedExtras
+                    )
+                }
+            }
+        }.awaitAll()
     }
 
     suspend fun refreshPreviewUrl(trackId: Long): String? = withContext(Dispatchers.IO) {
@@ -224,17 +295,20 @@ class DeezerApiClient {
     private fun addValidTracks(
         dtos: List<DeezerTrackDto>,
         pool: LinkedHashMap<String, BlindTestTrack>,
-        sourcePlaylistId: Long = 0L
+        sourcePlaylistId: Long = 0L,
+        intent: BlindTestMusicalCatalog.BlindTestSearchIntent? = null
     ) {
-        val junk = listOf("karaoke", "karaoké", "tribute", "lullaby", "originally performed", "made famous", "8-bit", "instrumental version")
         for (t in dtos) {
             if (t.preview.isBlank() || t.title.isBlank() || t.artist.name.isBlank()) continue
-            val tl = t.title.lowercase()
-            val al = t.artist.name.lowercase()
-            if (junk.any { j -> tl.contains(j) || al.contains(j) }) continue
+            if (BlindTestMusicalCatalog.isCoverOrJunkTrack(t.title, t.artist.name, t.album.title)) continue
+            val dec = intent?.singleDecade
+            if (dec != null && !BlindTestMusicalCatalog.isTrackCompatibleWithDecade(t.title, t.album.title, null, dec)) {
+                continue
+            }
             val cleanTitle = BlindTestMatcher.cleanTrackTitle(t.title)
             val key = "${BlindTestMatcher.normalize(t.artist.name)}|${BlindTestMatcher.normalize(cleanTitle)}"
             if (pool.containsKey(key)) continue
+            val musical = BlindTestMusicalCatalog.detectMusicalShow(t.title, t.artist.name, t.album.title)
             pool[key] = BlindTestTrack(
                 id = t.id,
                 title = t.title,
@@ -246,7 +320,9 @@ class DeezerApiClient {
                 coverBig = t.album.cover_big.ifBlank { t.album.cover_xl },
                 coverXl = t.album.cover_xl.ifBlank { t.album.cover_big },
                 previewUrl = t.preview,
-                rank = t.rank
+                rank = t.rank,
+                musicalShow = musical?.showName,
+                extraArtists = musical?.knownPerformers ?: emptyList()
             )
         }
     }

@@ -242,4 +242,58 @@ class BlindTestEngineTest {
         engine.stopGame()
         scope.cancel()
     }
+
+    @Test
+    fun `musical tracks show musical comedy name in QCM and reveal while accepting show or co-singers`() = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        val audio = FakeAudioPort()
+        val engine = BlindTestEngine(scope, audio, onStateChanged = {}, onSound = { _, _ -> })
+        engine.roundIntroDelayMs = 15L
+        engine.roundRevealDelayMs = 20L
+        engine.roundTickMs = 20L
+        engine.audioWaitTimeoutMs = 200
+        val belle = BlindTestTrack(
+            id = 72317802L,
+            title = "Belle (Extrait du spectacle «Notre Dame de Paris 1998» Live)",
+            cleanTitle = "Belle",
+            artist = "Patrick Fiori",
+            artistId = 99L,
+            sourcePlaylistId = 100L,
+            album = "Notre Dame de Paris - Live au Palais des Congrés 1998",
+            coverBig = "https://cov/belle",
+            coverXl = "https://cov/belle",
+            previewUrl = "https://prev/belle",
+            rank = 900L,
+            releaseYear = 1998,
+            musicalShow = "Notre-Dame de Paris",
+            extraArtists = listOf("Garou", "Daniel Lavoie")
+        )
+        engine.fetchTracksOverride = { _, _, _, _ ->
+            Result.success(DeezerFetchResult(listOf(belle), listOf(belle)))
+        }
+        engine.relatedArtistsOverride = { emptyList() }
+
+        engine.startGame(makePlayers(), BlindTestConfig(roundCount = 1, clipSeconds = 5, mode = BlindTestMode.QCM))
+
+        withTimeout(5000) {
+            while (engine.getStateFor(null).let { it.phase != BlindTestPhase.PLAYING || it.round != 1 }) {
+                kotlinx.coroutines.delay(5)
+            }
+            val tvSt = engine.getStateFor(null)
+            assertEquals("QUELLE COMÉDIE MUSICALE ?", tvSt.questionPrompt)
+            assertTrue(tvSt.qcmOptions.any { it.label == "Notre-Dame de Paris" })
+            assertFalse(tvSt.qcmOptions.any { it.label == "Patrick Fiori" })
+
+            val ndpOpt = tvSt.qcmOptions.first { it.label == "Notre-Dame de Paris" }
+            engine.handleAction("p1", "qcm", choice = ndpOpt.id)
+            engine.handleAction("p2", "qcm", choice = ndpOpt.id)
+            engine.handleAction("p3", "qcm", choice = ndpOpt.id)
+            while (engine.getStateFor(null).phase != BlindTestPhase.REVEAL) kotlinx.coroutines.delay(5)
+            val rev = engine.getStateFor(null).reveal!!
+            assertTrue(rev.artist.contains("Notre-Dame de Paris"))
+            assertTrue(rev.artist.contains("Patrick Fiori"))
+        }
+        engine.stopGame()
+        scope.cancel()
+    }
 }

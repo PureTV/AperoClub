@@ -700,8 +700,10 @@ body.blindtest-full-mode .topbar {
 .bt-reveal-cover {
   width: 150px;
   height: 150px;
-  border-radius: 18px;
-  object-fit: cover;
+  border-radius: 8px;
+  padding: 2px;
+  background: #0f172a;
+  object-fit: contain;
   border: 2px solid #00e5ff;
   box-shadow: 0 0 24px rgba(0, 229, 255, 0.4);
   margin-bottom: 12px;

@@ -480,16 +480,17 @@ private fun BtStageCenter(
                         modifier = Modifier
                             .size(revealSize)
                             .aspectRatio(1f)
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(Color(0xFF110C24))
-                            .border(2.5.dp, Brush.linearGradient(listOf(BtCyan, BtMagenta)), RoundedCornerShape(20.dp)),
+                            .border(2.dp, Brush.linearGradient(listOf(BtCyan, BtMagenta)), RoundedCornerShape(10.dp))
+                            .padding(3.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
                             bitmap = revealCover,
                             contentDescription = state.reveal?.title,
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(20.dp))
+                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(6.dp))
                         )
                     }
                 } else {

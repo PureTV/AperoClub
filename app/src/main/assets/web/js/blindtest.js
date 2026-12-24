@@ -180,6 +180,9 @@
       const hudLive = document.getElementById("bt-m-hud-live");
       if (hudLive) hudLive.classList.toggle("hidden", st.phase === "SETUP" || st.phase === "GAME_OVER");
 
+      const hideRevealTimer = st.phase === "REVEAL" || st.phase === "ROUND_INTRO";
+      const timerWrap = document.querySelector("#bt-m-hud-live .bt-m-timer-wrap");
+      if (timerWrap) timerWrap.classList.toggle("hidden", hideRevealTimer);
       const timerFill = document.getElementById("bt-m-timer-fill");
       if (timerFill) {
         const pct = st.totalMs > 0 ? Math.max(0, Math.min(100, (st.remainingMs / st.totalMs) * 100)) : 0;
@@ -187,7 +190,10 @@
       }
       const timerSec = document.getElementById("bt-m-timer-sec");
       const secText = `${Math.ceil((st.remainingMs || 0) / 1000)}s`;
-      if (timerSec) timerSec.textContent = secText;
+      if (timerSec) {
+        timerSec.textContent = secText;
+        timerSec.classList.toggle("hidden", hideRevealTimer);
+      }
       const vinylSec = document.getElementById("bt-m-vinyl-sec");
       if (vinylSec) vinylSec.textContent = secText;
       const themePill = document.getElementById("bt-m-theme-pill");

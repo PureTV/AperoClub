@@ -236,54 +236,64 @@ class BlindTestEngine(
         correct: BlindTestTrack,
         target: BlindTestQuestionTarget
     ): Pair<List<BlindTestQcmOption>, String> {
-        val correctLabel = if (target == BlindTestQuestionTarget.ARTIST) correct.artist else correct.cleanTitle
+        val showName = correct.musicalShow?.takeIf { it.isNotBlank() }
+        val correctLabel = when {
+            target == BlindTestQuestionTarget.ARTIST && showName != null -> showName
+            target == BlindTestQuestionTarget.ARTIST -> correct.artist
+            else -> correct.cleanTitle
+        }
         val distractors = mutableListOf<String>()
-        val related = relatedArtistsOverride?.invoke(correct.artistId)
-            ?: deezerClient.fetchRelatedArtists(correct.artistId)
 
-        if (target == BlindTestQuestionTarget.ARTIST) {
-            val targetGender = ArtistGenderHelper.detect(correct.artist)
-            val allRelatedNames = related
-                .map { it.second }
-                .filter { !it.equals(correctLabel, ignoreCase = true) }
-                .filter { ArtistGenderHelper.isCompatible(targetGender, ArtistGenderHelper.detect(it)) }
-            val sameGenderFirst = if (targetGender != ArtistGenderHelper.VocalProfile.UNKNOWN) {
-                val exact = allRelatedNames.filter { ArtistGenderHelper.detect(it) == targetGender }
-                if (exact.size >= 3) exact else allRelatedNames
-            } else {
-                allRelatedNames
-            }
-            val pickedRelated = when (config.difficulty) {
-                BlindTestDifficulty.EXPERT -> sameGenderFirst.take(5).shuffled().take(3)
-                BlindTestDifficulty.BALANCED -> sameGenderFirst.take(10).shuffled().take(3)
-                BlindTestDifficulty.EASY -> sameGenderFirst.drop(4).ifEmpty { sameGenderFirst }.shuffled().take(3)
-            }
-            distractors.addAll(pickedRelated)
+        if (target == BlindTestQuestionTarget.ARTIST && showName != null) {
+            distractors.addAll(BlindTestMusicalCatalog.musicalDistractors(showName, 3))
         } else {
-            val sameArtistCount = when (config.difficulty) {
-                BlindTestDifficulty.EXPERT -> 3
-                BlindTestDifficulty.BALANCED -> 1
-                BlindTestDifficulty.EASY -> 0
-            }
-            if (sameArtistCount > 0) {
-                val top = deezerClient.fetchArtistTopTracks(correct.artistId)
+            val related = relatedArtistsOverride?.invoke(correct.artistId)
+                ?: deezerClient.fetchRelatedArtists(correct.artistId)
+
+            if (target == BlindTestQuestionTarget.ARTIST) {
+                val targetGender = ArtistGenderHelper.detect(correct.artist)
+                val allRelatedNames = related
+                    .map { it.second }
                     .filter { !it.equals(correctLabel, ignoreCase = true) }
-                    .shuffled()
-                    .take(sameArtistCount)
-                distractors.addAll(top)
-            }
-            if (distractors.size < 3 && related.isNotEmpty()) {
-                val relArtists = if (config.difficulty == BlindTestDifficulty.EASY) {
-                    related.drop(2).ifEmpty { related }.shuffled()
+                    .filter { ArtistGenderHelper.isCompatible(targetGender, ArtistGenderHelper.detect(it)) }
+                val sameGenderFirst = if (targetGender != ArtistGenderHelper.VocalProfile.UNKNOWN) {
+                    val exact = allRelatedNames.filter { ArtistGenderHelper.detect(it) == targetGender }
+                    if (exact.size >= 3) exact else allRelatedNames
                 } else {
-                    related.take(6).shuffled()
+                    allRelatedNames
                 }
-                for ((relId, _) in relArtists) {
-                    if (distractors.size >= 3) break
-                    val relTop = deezerClient.fetchArtistTopTracks(relId)
-                        .filter { lbl -> lbl.isNotBlank() && !lbl.equals(correctLabel, ignoreCase = true) && distractors.none { it.equals(lbl, ignoreCase = true) } }
-                    val pick = relTop.shuffled().firstOrNull()
-                    if (pick != null) distractors.add(pick)
+                val pickedRelated = when (config.difficulty) {
+                    BlindTestDifficulty.EXPERT -> sameGenderFirst.take(5).shuffled().take(3)
+                    BlindTestDifficulty.BALANCED -> sameGenderFirst.take(10).shuffled().take(3)
+                    BlindTestDifficulty.EASY -> sameGenderFirst.drop(4).ifEmpty { sameGenderFirst }.shuffled().take(3)
+                }
+                distractors.addAll(pickedRelated)
+            } else {
+                val sameArtistCount = when (config.difficulty) {
+                    BlindTestDifficulty.EXPERT -> 3
+                    BlindTestDifficulty.BALANCED -> 1
+                    BlindTestDifficulty.EASY -> 0
+                }
+                if (sameArtistCount > 0) {
+                    val top = deezerClient.fetchArtistTopTracks(correct.artistId)
+                        .filter { !it.equals(correctLabel, ignoreCase = true) }
+                        .shuffled()
+                        .take(sameArtistCount)
+                    distractors.addAll(top)
+                }
+                if (distractors.size < 3 && related.isNotEmpty()) {
+                    val relArtists = if (config.difficulty == BlindTestDifficulty.EASY) {
+                        related.drop(2).ifEmpty { related }.shuffled()
+                    } else {
+                        related.take(6).shuffled()
+                    }
+                    for ((relId, _) in relArtists) {
+                        if (distractors.size >= 3) break
+                        val relTop = deezerClient.fetchArtistTopTracks(relId)
+                            .filter { lbl -> lbl.isNotBlank() && !lbl.equals(correctLabel, ignoreCase = true) && distractors.none { it.equals(lbl, ignoreCase = true) } }
+                        val pick = relTop.shuffled().firstOrNull()
+                        if (pick != null) distractors.add(pick)
+                    }
                 }
             }
         }
@@ -458,7 +468,10 @@ class BlindTestEngine(
                     }
                     BlindTestRoundType.TYPING -> {
                         if (Random.nextFloat() < 0.55f) {
-                            val ans = if (round.target == BlindTestQuestionTarget.ARTIST) round.track.artist else round.track.cleanTitle
+                            val ans = when {
+                                round.target == BlindTestQuestionTarget.ARTIST -> round.track.musicalShow ?: round.track.artist
+                                else -> round.track.cleanTitle
+                            }
                             submitTypedAnswer(bot.player.id, ans)
                         }
                     }
@@ -539,7 +552,14 @@ class BlindTestEngine(
         val pr = playersRuntime.firstOrNull { it.player.id == playerId } ?: return
         if (pr.answeredCorrect) return
 
-        when (BlindTestMatcher.evaluate(rawText, round.track.title, round.track.artist, round.target)) {
+        when (BlindTestMatcher.evaluate(
+            guess = rawText,
+            targetTitle = round.track.title,
+            targetArtist = round.track.artist,
+            target = round.target,
+            extraArtists = round.track.extraArtists,
+            musicalShow = round.track.musicalShow
+        )) {
             BlindTestMatcher.MatchOutcome.EXACT,
             BlindTestMatcher.MatchOutcome.FUZZY_ACCEPTED -> {
                 pr.answered = true
@@ -682,7 +702,7 @@ class BlindTestEngine(
         val arbName = arbId?.let { id -> playersRuntime.firstOrNull { it.player.id == id }?.player?.name }
         val isMeArb = playerId != null && arbId != null && playerId == arbId
         val hostHint = if (phase == BlindTestPhase.BUZZ_LOCKED && isMeArb && round != null) {
-            "${round.track.cleanTitle} — ${round.track.artist}"
+            "${round.track.cleanTitle} — ${round.track.displayArtistWithShow()}"
         } else null
 
         val sortedWinner = if (phase == BlindTestPhase.GAME_OVER && playersRuntime.isNotEmpty()) {
@@ -697,7 +717,11 @@ class BlindTestEngine(
             totalRounds = if (plannedRounds.isNotEmpty()) plannedRounds.size else config.roundCount,
             themeLabel = themeLabel,
             roundType = round?.roundType ?: BlindTestRoundType.QCM,
-            questionPrompt = round?.target?.promptFr ?: "ÉCOUTEZ BIEN…",
+            questionPrompt = when {
+                round == null -> "ÉCOUTEZ BIEN…"
+                round.target == BlindTestQuestionTarget.ARTIST && !round.track.musicalShow.isNullOrBlank() -> "QUELLE COMÉDIE MUSICALE ?"
+                else -> round.target.promptFr
+            },
             remainingMs = remainingMs,
             totalMs = totalMs,
             isAudioPlaying = isAudioPlaying,
@@ -709,7 +733,7 @@ class BlindTestEngine(
             reveal = if (showReveal) {
                 BlindTestRevealInfo(
                     title = round.track.cleanTitle,
-                    artist = round.track.artist,
+                    artist = round.track.displayArtistWithShow(),
                     album = round.track.album,
                     coverUrl = round.track.coverXl.ifBlank { round.track.coverBig },
                     winnerName = roundWinnerName,

@@ -752,14 +752,14 @@ object GameRulesCatalog {
             RulesStepItem(
                 badge = "MODE APÉRO",
                 title = "Gages pour les derniers",
-                body = "À la fin des ${cfg.btRoundCount} manches, le bas du classement hérite d'un gage Apéro !",
+                body = "En fin de partie (10 à 30 manches au choix), le bas du classement hérite d'un gage Apéro !",
                 accentHex = "#FF2E93"
             )
         } else {
             RulesStepItem(
                 badge = "PODIUM",
-                title = "Feu d'artifice après ${cfg.btRoundCount} manches",
-                body = "Chaque bonne réponse rapporte jusqu'à +1000 points selon ta rapidité.",
+                title = "Feu d'artifice final",
+                body = "Jusqu'à +1 000 pts selon ta rapidité, plus bonus de premier (+150/+300) et de série !",
                 accentHex = "#FFD600"
             )
         }
