@@ -155,6 +155,31 @@
   color: #2b190d;
   box-shadow: 0 22px 55px rgba(20, 10, 4, 0.72);
 }
+.rules-sheet[data-theme="retro"] {
+  --rules-accent: #f3d27a;
+  --rules-accent2: #d4af37;
+  background: linear-gradient(172deg, #0e2c3e 0%, #061620 100%);
+  border: 2.5px solid #d4af37;
+  color: #f6eed9;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8);
+}
+.rules-sheet[data-theme="retro"] .rules-sheet-head,
+.rules-sheet[data-theme="retro"] .rules-sheet-foot {
+  background: linear-gradient(180deg, #4a2c18 0%, #2b180c 100%);
+  border-color: #d4af37;
+}
+.rules-sheet[data-theme="retro"] .rules-btn-pri {
+  background: linear-gradient(180deg, #f3d27a 0%, #c89b2b 100%);
+  color: #2b180c;
+}
+.rules-sheet[data-theme="retro"] .rules-asset-card.kind-wide_art .rules-asset-img-wrap,
+.rules-sheet[data-theme="retro"] .rules-asset-card.kind-square_art .rules-asset-img-wrap {
+  background: #061620;
+  border: 1.5px solid #d4af37;
+}
+.rules-sheet[data-theme="retro"] .rules-asset-img-wrap img {
+  object-fit: contain;
+}
 .rules-sheet[data-theme="bancal"] .rules-sheet-head,
 .rules-sheet[data-theme="bancal"] .rules-sheet-foot {
   background: linear-gradient(180deg, #7c4d25 0%, #502f16 100%);

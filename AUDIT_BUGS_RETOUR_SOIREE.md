@@ -231,3 +231,16 @@ Ces points ont été **laissés intacts** conformément à la consigne de ne pas
 - **Mobile (`bancal.js`, `bancal.css`, `bancal.html`) :**
   - Refonte illustrée de l'arène mobile assortie à la TV (ciel pastel avec nuages et fanions, plancher bois cloué, socle en pierre ancré par croix de bois, grue en bois à chariot-poulie, règle de charpentier rivetée) avec zoom adaptatif gardant le socle et la base intacts jusqu'à `30m`.
   - Curseur de hauteur décalé à droite des graduations (`10`, `20`, `30` lisibles en permanence), toasts d'attaque en parchemin riveté accordés à la TV, grille 2 colonnes sans rognage dans la popup de ciblage (`RIVAL N°1` sur une ligne), icône enclume pour `POIDS LOURD`, préservation de `SUIV.` et du bloc actif à la reconnexion, et cohérence `M3 : Xm` sur le bilan final.
+
+---
+
+## K. Audit de « C'était Mieux Avant ! » (`v0.1.9`) — Fire TV Stick (`192.168.1.10:5555`)
+
+- **Optimisation des assets (~8 Mo économisés)** : compression/redimensionnement de `cover_mieux_avant.jpg`, `backdrop_mieux_avant.jpg`, `mieux_avant_stage_bg.jpg`, `mieux_avant_mystery_cover.jpg`, `mieux_avant_turntable.jpg`.
+- **Règles & Contrôleur mobile (`GameRulesCatalog.kt`, `rules.css`, `mieux_avant.html/js/css`)** :
+  - Ajout du thème `retro` dans `rules.css` et des illustrations sur les 3 pages de règles.
+  - Bouton `?` en cours de partie, bouton `Salon` pour l'hôte, cartes sombres bordées d'or avec vignettes d'albums, bandeau bordeaux/or, avatar joueur, et correction du débordement en-tête (`ANNÉE 1 / 10`, `Salon`, `.ma-title-main`).
+- **Écran TV (`MieuxAvantTvScreen.kt`, `LobbyScreen.kt`) & Données (`songs_db.json`)** :
+  - Correction de l'espace dans `C'ÉTAIT MIEUX AVANT !` sur le Hub.
+  - Podium 3D à 3 marches (`2e`, `1er`, `3e`) en fin de partie, bilan `YEAR_REVEAL`, et accents français corrigés dans `songs_db.json`.
+- **Tests** : `MieuxAvantEngineTest.kt` + suite unitaire complète (`testDebugUnitTest` + `assembleRelease`) validés ; E2E Fire TV Stick sans erreur HTTP/console (`sw=390`).

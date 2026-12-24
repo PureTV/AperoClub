@@ -17,6 +17,9 @@ import com.partytv.app.games.dixcord.DixCordStatePayload
 import com.partytv.app.games.bancal.BancalEngine
 import com.partytv.app.games.bancal.BancalPhase
 import com.partytv.app.games.bancal.BancalStatePayload
+import com.partytv.app.games.mieuxavant.MieuxAvantConfig
+import com.partytv.app.games.mieuxavant.MieuxAvantEngine
+import com.partytv.app.games.mieuxavant.MieuxAvantStatePayload
 import com.partytv.app.games.sansgene.SansGeneEngine
 import com.partytv.app.games.sansgene.SansGenePhase
 import com.partytv.app.games.sansgene.SansGeneStatePayload
@@ -161,6 +164,12 @@ class PartyServer(private val context: Context) {
     private val _bancalTvState = MutableStateFlow<BancalStatePayload?>(null)
     val bancalTvState: StateFlow<BancalStatePayload?> = _bancalTvState.asStateFlow()
 
+    private val _maDecade = MutableStateFlow(1980)
+    private val _maClipSeconds = MutableStateFlow(20)
+
+    private val _mieuxAvantTvState = MutableStateFlow<MieuxAvantStatePayload?>(null)
+    val mieuxAvantTvState: StateFlow<MieuxAvantStatePayload?> = _mieuxAvantTvState.asStateFlow()
+
     private val _showRulesOnStart = MutableStateFlow(true)
     val showRulesOnStart: StateFlow<Boolean> = _showRulesOnStart.asStateFlow()
 
@@ -255,6 +264,14 @@ class PartyServer(private val context: Context) {
                 audioManager.setMusicMode(PartyAudioManager.MusicMode.BANCAL, stage)
             }
         }
+    )
+
+    val mieuxAvantEngine = MieuxAvantEngine(
+        context = context,
+        scope = scope,
+        audioManager = audioManager,
+        onStateChanged = { broadcastMieuxAvantState() },
+        onSound = { name, rate -> audioManager.playSfx(name, rate) }
     )
 
     private var botCounter = 1
@@ -686,6 +703,41 @@ class PartyServer(private val context: Context) {
                     broadcastLobbyState()
                     call.respondText("{\"ok\":true}", ContentType.Application.Json)
                 }
+                get("/api/mieux_avant/state") {
+                    val pid = call.request.queryParameters["pid"]
+                    if (_phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                        call.respondText(json.encodeToString(mieuxAvantEngine.getStateFor(pid, includeSelfies = false)), ContentType.Application.Json)
+                    } else {
+                        call.respondText("{\"phase\":\"NONE\"}", ContentType.Application.Json)
+                    }
+                }
+                get("/api/demo/select_mieux_avant") {
+                    _selectedGameId.value = "mieux_avant"
+                    broadcastLobbyState()
+                    call.respondText("{\"ok\":true}", ContentType.Application.Json)
+                }
+                get("/api/demo/mieux_avant_advance") {
+                    if (_phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                        mieuxAvantEngine.advanceForTest()
+                    }
+                    call.respondText("{\"ok\":true}", ContentType.Application.Json)
+                }
+                get("/api/demo/mieux_avant") {
+                    val demoPlayers = listOf(
+                        Player("p1", "Alex", PlayerColor.BLUE, "avatar_1", null, PokerAvatar(), isHost = true, isBot = false, connected = true),
+                        Player("bot_1", "Chloé", PlayerColor.RED, "avatar_3", null, PokerAvatar(), isHost = false, isBot = true, connected = true),
+                        Player("bot_2", "Lucas", PlayerColor.YELLOW, "avatar_2", null, PokerAvatar(), isHost = false, isBot = true, connected = true),
+                        Player("bot_3", "Léa", PlayerColor.GREEN, "avatar_5", null, PokerAvatar(), isHost = false, isBot = true, connected = true),
+                        Player("bot_4", "Maman", PlayerColor.PURPLE, "avatar_4", null, PokerAvatar(), isHost = false, isBot = true, connected = true),
+                        Player("bot_5", "Papa", PlayerColor.WHITE, "avatar_6", null, PokerAvatar(), isHost = false, isBot = true, connected = true)
+                    )
+                    _players.value = demoPlayers
+                    _selectedGameId.value = "mieux_avant"
+                    call.request.queryParameters["decade"]?.toIntOrNull()?.let { if (it in listOf(1960, 1970, 1980, 1990, 2000, 2010)) _maDecade.value = it }
+                    call.request.queryParameters["clipSeconds"]?.toIntOrNull()?.let { if (it in listOf(10, 15, 20)) _maClipSeconds.value = it }
+                    startMieuxAvant()
+                    call.respondText("{\"ok\":true}", ContentType.Application.Json)
+                }
                 get("/api/demo/bancal_advance") {
                     if (_phase.value == AppPhase.IN_GAME && _activeGameId.value == "bancal") {
                         bancalEngine.advanceRoundForTest()
@@ -873,6 +925,8 @@ class PartyServer(private val context: Context) {
                                             send(Frame.Text(json.encodeToString(dixCordEngine.getStateFor(null))))
                                         } else if (_phase.value == AppPhase.IN_GAME && _activeGameId.value == "bancal") {
                                             send(Frame.Text(json.encodeToString(bancalEngine.getStateFor(null, includeSelfies = true))))
+                                        } else if (_phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            send(Frame.Text(json.encodeToString(mieuxAvantEngine.getStateFor(null, includeSelfies = true))))
                                         } else {
                                             send(Frame.Text(json.encodeToString(drunkopolyEngine.state.value)))
                                         }
@@ -917,9 +971,54 @@ class PartyServer(private val context: Context) {
                                         }
                                     }
                                     "select_game" -> {
-                                        if (isHost(boundPlayerId ?: msg.playerId) && msg.gameId in listOf("drunkopoly", "poker", "undercover", "solo", "casse_royal", "soif_de_pouvoir", "blindtest", "sans_gene", "picasso", "dix_cord", "bancal")) {
+                                        if (isHost(boundPlayerId ?: msg.playerId) && msg.gameId in listOf("drunkopoly", "poker", "undercover", "solo", "casse_royal", "soif_de_pouvoir", "blindtest", "sans_gene", "picasso", "dix_cord", "bancal", "mieux_avant")) {
                                             _selectedGameId.value = msg.gameId!!
                                             broadcastLobbyState()
+                                        }
+                                    }
+                                    "mieux_avant_config" -> {
+                                        if (isHost(boundPlayerId ?: msg.playerId)) {
+                                            msg.maDecade?.let { if (it in listOf(1960, 1970, 1980, 1990, 2000, 2010)) _maDecade.value = it }
+                                            msg.maClipSeconds?.let { if (it in listOf(10, 15, 20)) _maClipSeconds.value = it }
+                                            broadcastLobbyState()
+                                        }
+                                    }
+                                    "mieux_avant_select" -> {
+                                        val pid = boundPlayerId ?: msg.playerId
+                                        val idx = msg.maTrackIndex
+                                        if (pid != null && idx != null && _phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            mieuxAvantEngine.selectTrack(pid, idx)
+                                        }
+                                    }
+                                    "mieux_avant_vote" -> {
+                                        val pid = boundPlayerId ?: msg.playerId
+                                        if (pid != null && _phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            mieuxAvantEngine.lockVote(pid, msg.maTrackIndex)
+                                        }
+                                    }
+                                    "mieux_avant_skip_track" -> {
+                                        val pid = boundPlayerId ?: msg.playerId
+                                        if (pid != null && _phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            mieuxAvantEngine.skipTrack(pid)
+                                        }
+                                    }
+                                    "mieux_avant_skip_vote" -> {
+                                        val pid = boundPlayerId ?: msg.playerId
+                                        if (pid != null && _phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            mieuxAvantEngine.skipVote(pid)
+                                        }
+                                    }
+                                    "mieux_avant_skip_reveal" -> {
+                                        val pid = boundPlayerId ?: msg.playerId
+                                        if (pid != null && _phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            mieuxAvantEngine.skipReveal(pid)
+                                        }
+                                    }
+                                    "mieux_avant_finale_preview" -> {
+                                        val pid = boundPlayerId ?: msg.playerId
+                                        val idx = msg.maTrackIndex
+                                        if (pid != null && idx != null && _phase.value == AppPhase.IN_GAME && _activeGameId.value == "mieux_avant") {
+                                            mieuxAvantEngine.previewFinaleTrack(pid, idx)
                                         }
                                     }
                                     "bancal_config" -> {
@@ -1517,7 +1616,7 @@ class PartyServer(private val context: Context) {
     private suspend fun addVirtualPlayer() {
         val current = _players.value.toMutableList()
         val maxPlayers = when (_selectedGameId.value) {
-            "poker", "undercover", "blindtest", "sans_gene", "picasso" -> 12
+            "poker", "undercover", "blindtest", "sans_gene", "picasso", "mieux_avant" -> 12
             "dix_cord" -> 11
             "solo", "casse_royal", "bancal" -> 8
             "drunkopoly" -> 6
@@ -1772,8 +1871,27 @@ class PartyServer(private val context: Context) {
         broadcastLobbyState()
     }
 
+    private suspend fun startMieuxAvant() {
+        clearRulesOverlayForStart()
+        val activePlayers = _players.value.filter { it.connected }.take(12)
+        if (activePlayers.size < 2) return
+        _activeGameId.value = "mieux_avant"
+        _phase.value = AppPhase.IN_GAME
+        audioManager.setMusicMode(PartyAudioManager.MusicMode.MIEUX_AVANT)
+        mieuxAvantEngine.startGame(
+            lobbyPlayers = activePlayers,
+            cfg = MieuxAvantConfig(
+                genre = "variete_fr",
+                decade = _maDecade.value,
+                clipSeconds = _maClipSeconds.value,
+                voteSeconds = 20
+            )
+        )
+        broadcastLobbyState()
+    }
+
     fun selectGameFromTv(gameId: String) {
-        if (gameId in listOf("drunkopoly", "poker", "undercover", "solo", "casse_royal", "soif_de_pouvoir", "blindtest", "sans_gene", "picasso", "dix_cord", "bancal")) {
+        if (gameId in listOf("drunkopoly", "poker", "undercover", "solo", "casse_royal", "soif_de_pouvoir", "blindtest", "sans_gene", "picasso", "dix_cord", "bancal", "mieux_avant")) {
             _selectedGameId.value = gameId
             scope.launch { broadcastLobbyState() }
         }
@@ -1924,6 +2042,7 @@ class PartyServer(private val context: Context) {
             "picasso" -> startPicasso()
             "dix_cord" -> startDixCord()
             "bancal" -> startBancal()
+            "mieux_avant" -> startMieuxAvant()
             else -> startDrunkopoly()
         }
     }
@@ -1982,6 +2101,7 @@ class PartyServer(private val context: Context) {
         picassoEngine.stopGame()
         dixCordEngine.stopGame()
         bancalEngine.stopGame()
+        mieuxAvantEngine.stopGame()
         _pokerTvState.value = null
         _soloTvState.value = null
         _undercoverTvState.value = null
@@ -2044,6 +2164,8 @@ class PartyServer(private val context: Context) {
             bancalDifficulty = _bancalDifficulty.value,
             bancalAttacks = _bancalAttacks.value,
             bancalRounds = _bancalRounds.value,
+            maDecade = _maDecade.value,
+            maClipSeconds = _maClipSeconds.value,
             showRulesOnStart = _showRulesOnStart.value,
             updateStatus = updateManager.state.value.status.name,
             updateCurrentVersion = updateManager.state.value.currentVersion,
@@ -2173,6 +2295,21 @@ class PartyServer(private val context: Context) {
             }
             sessions.forEach { (pid, session) ->
                 val pJson = json.encodeToString(dixCordEngine.getStateFor(pid))
+                runCatching { session.send(Frame.Text(pJson)) }
+            }
+        }
+    }
+
+    private fun broadcastMieuxAvantState() {
+        val tvState = mieuxAvantEngine.getStateFor(null, includeSelfies = true)
+        _mieuxAvantTvState.value = tvState
+        scope.launch {
+            val tvJson = json.encodeToString(tvState)
+            tvObservers.forEach { observer ->
+                runCatching { observer.send(Frame.Text(tvJson)) }
+            }
+            sessions.forEach { (pid, session) ->
+                val pJson = json.encodeToString(mieuxAvantEngine.getStateFor(pid, includeSelfies = false))
                 runCatching { session.send(Frame.Text(pJson)) }
             }
         }

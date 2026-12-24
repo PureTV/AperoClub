@@ -287,6 +287,10 @@ function connectWs() {
       window._lastBancalState = data;
       if (window.handleBancalState) window.handleBancalState(data);
     }
+    if (data.type === "mieux_avant_state") {
+      window._lastMieuxAvantState = data;
+      if (window.handleMieuxAvantState) window.handleMieuxAvantState(data);
+    }
     if (data.type === "bancal_attack_incoming" && window.BancalUI?.onAttackIncoming) {
       window.BancalUI.onAttackIncoming(data);
     }
@@ -2414,6 +2418,7 @@ if (demoPokerMode === "1" || demoPokerMode === "wait") {
     const isPicasso = gid === "picasso";
     const isDixCord = gid === "dix_cord";
     const isBancal = gid === "bancal";
+    const isMieuxAvant = gid === "mieux_avant";
 
     const maxEl = document.getElementById("lobby-max");
     if (maxEl && isCasse) maxEl.textContent = "8";
@@ -2423,6 +2428,7 @@ if (demoPokerMode === "1" || demoPokerMode === "wait") {
     if (maxEl && isPicasso) maxEl.textContent = "12";
     if (maxEl && isDixCord) maxEl.textContent = "11";
     if (maxEl && isBancal) maxEl.textContent = "8";
+    if (maxEl && isMieuxAvant) maxEl.textContent = "12";
 
     const thumbEl = document.getElementById("selected-game-thumb");
     if (thumbEl && isCasse) thumbEl.src = "/tv/tex/cover_casse_royal.jpg";
@@ -2432,6 +2438,7 @@ if (demoPokerMode === "1" || demoPokerMode === "wait") {
     if (thumbEl && isPicasso) thumbEl.src = "/tv/tex/cover_picasso.jpg";
     if (thumbEl && isDixCord) thumbEl.src = "/tv/tex/cover_dix_cord.jpg";
     if (thumbEl && isBancal) thumbEl.src = "/tv/tex/cover_bancal.jpg";
+    if (thumbEl && isMieuxAvant) thumbEl.src = "/tv/tex/cover_mieux_avant.jpg";
 
     const drunkCard = document.getElementById("lobby-drunkopoly-avatar-card");
     const casseBox = document.getElementById("casse-config-box");
@@ -2452,6 +2459,20 @@ if (demoPokerMode === "1" || demoPokerMode === "wait") {
     if (dcBox) dcBox.classList.toggle("hidden", !isDixCord);
     const bcBox = document.getElementById("bancal-config-box");
     if (bcBox) bcBox.classList.toggle("hidden", !isBancal);
+    const maBox = document.getElementById("mieux-avant-config-box");
+    if (maBox) maBox.classList.toggle("hidden", !isMieuxAvant);
+    if (isMieuxAvant) {
+      const dec = st.maDecade || 1980;
+      [1960, 1970, 1980, 1990, 2000, 2010].forEach((d) => {
+        const b = document.getElementById(`btn-ma-dec-${d}`);
+        if (b) b.className = `btn btn-small ${dec === d ? "btn-primary" : "btn-outline"}`;
+      });
+      const sec = st.maClipSeconds || 20;
+      [10, 15, 20].forEach((s) => {
+        const b = document.getElementById(`btn-ma-sec-${s}`);
+        if (b) b.className = `btn btn-small ${sec === s ? "btn-primary" : "btn-outline"}`;
+      });
+    }
     if (btnSelectCasse) btnSelectCasse.classList.toggle("selected", isCasse);
     if (btnSelectSoif) btnSelectSoif.classList.toggle("selected", isSoif);
     document.getElementById("btn-select-blindtest")?.classList.toggle("selected", isBlindTest);

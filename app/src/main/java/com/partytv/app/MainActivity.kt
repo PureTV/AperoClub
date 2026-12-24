@@ -42,10 +42,12 @@ import com.partytv.app.games.picasso.PicassoPhase
 import com.partytv.app.games.sansgene.SansGenePhase
 import com.partytv.app.games.dixcord.DixCordPhase
 import com.partytv.app.games.bancal.BancalPhase
+import com.partytv.app.games.mieuxavant.MieuxAvantPhase
 import com.partytv.app.games.solo.SoloPhase
 import com.partytv.app.games.undercover.UndercoverPhase
 import com.partytv.app.ui.BlindTestTvScreen
 import com.partytv.app.ui.BancalTvScreen
+import com.partytv.app.ui.MieuxAvantTvScreen
 import com.partytv.app.ui.CasseRoyalTvScreen
 import com.partytv.app.ui.DixCordTvScreen
 import com.partytv.app.ui.GameRulesTvOverlay
@@ -89,6 +91,7 @@ class MainActivity : ComponentActivity() {
             val picassoState by partyServer.picassoTvState.collectAsState()
             val dixCordState by partyServer.dixCordTvState.collectAsState()
             val bancalState by partyServer.bancalTvState.collectAsState()
+            val mieuxAvantState by partyServer.mieuxAvantTvState.collectAsState()
             val rulesState by partyServer.rulesTvState.collectAsState()
             var showExitConfirm by remember { mutableStateOf(false) }
 
@@ -101,6 +104,7 @@ class MainActivity : ComponentActivity() {
                 "soif_de_pouvoir" -> soifState?.phase == "GAME_OVER"
                 "sans_gene" -> sansGeneState?.phase == SansGenePhase.GAME_OVER
                 "picasso" -> picassoState?.phase == PicassoPhase.GAME_OVER
+                "mieux_avant" -> mieuxAvantState?.phase == MieuxAvantPhase.GAME_OVER
                 // Bancal, DixCordTvScreen & DrunkopolyTvScreen gèrent déjà leurs effets festifs derrière le podium
                 else -> false
             }
@@ -143,6 +147,7 @@ class MainActivity : ComponentActivity() {
                             "picasso" -> PicassoTvScreen(state = picassoState)
                             "dix_cord" -> DixCordTvScreen(state = dixCordState)
                             "bancal" -> BancalTvScreen(state = bancalState)
+                            "mieux_avant" -> MieuxAvantTvScreen(state = mieuxAvantState)
                             else -> DrunkopolyTvScreen(state = gameState)
                         }
                         if (isVictoryOverlay) {

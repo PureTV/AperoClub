@@ -1,0 +1,3124 @@
+{
+  "variete_fr": {
+    "1960": [
+      {
+        "title": "Ne me quitte pas",
+        "artist": "Jacques Brel",
+        "deezer_query": "Jacques Brel Ne me quitte pas"
+      },
+      {
+        "title": "Les Feuilles mortes",
+        "artist": "Yves Montand",
+        "deezer_query": "Yves Montand Les Feuilles mortes"
+      },
+      {
+        "title": "Milord",
+        "artist": "Edith Piaf",
+        "deezer_query": "Edith Piaf Milord"
+      },
+      {
+        "title": "L'Aigle noir",
+        "artist": "Barbara",
+        "deezer_query": "Barbara L'Aigle noir"
+      },
+      {
+        "title": "Salade de fruits",
+        "artist": "Bourvil",
+        "deezer_query": "Bourvil Salade de fruits"
+      },
+      {
+        "title": "Itsi bitsi petit bikini",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Itsi bitsi petit bikini"
+      },
+      {
+        "title": "Les Enfants du Piree",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Les Enfants du Piree"
+      },
+      {
+        "title": "Tombe la neige",
+        "artist": "Salvatore Adamo",
+        "deezer_query": "Salvatore Adamo Tombe la neige"
+      },
+      {
+        "title": "Souvenirs souvenirs",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Souvenirs souvenirs"
+      },
+      {
+        "title": "Le Poinconneur des Lilas",
+        "artist": "Serge Gainsbourg",
+        "deezer_query": "Serge Gainsbourg Le Poinconneur des Lilas"
+      }
+    ],
+    "1961": [
+      {
+        "title": "Non, je ne regrette rien",
+        "artist": "Edith Piaf",
+        "deezer_query": "Edith Piaf Non, je ne regrette rien"
+      },
+      {
+        "title": "Tu t'laisses aller",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Tu t'laisses aller"
+      },
+      {
+        "title": "Il faut savoir",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Il faut savoir"
+      },
+      {
+        "title": "Retiens la nuit",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Retiens la nuit"
+      },
+      {
+        "title": "Daniela",
+        "artist": "Les Chaussettes Noires",
+        "deezer_query": "Les Chaussettes Noires Daniela"
+      },
+      {
+        "title": "Elle etait si jolie",
+        "artist": "Alain Barriere",
+        "deezer_query": "Alain Barriere Elle etait si jolie"
+      },
+      {
+        "title": "La Javanaise",
+        "artist": "Serge Gainsbourg",
+        "deezer_query": "Serge Gainsbourg La Javanaise"
+      },
+      {
+        "title": "24 000 baisers",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday 24 000 baisers"
+      },
+      {
+        "title": "Syracuse",
+        "artist": "Henri Salvador",
+        "deezer_query": "Henri Salvador Syracuse"
+      },
+      {
+        "title": "Et maintenant",
+        "artist": "Gilbert Becaud",
+        "deezer_query": "Gilbert Becaud Et maintenant"
+      }
+    ],
+    "1962": [
+      {
+        "title": "Tous les garcons et les filles",
+        "artist": "Francoise Hardy",
+        "deezer_query": "Francoise Hardy Tous les garcons et les filles"
+      },
+      {
+        "title": "L'Idole des jeunes",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday L'Idole des jeunes"
+      },
+      {
+        "title": "Le Temps de l'amour",
+        "artist": "Francoise Hardy",
+        "deezer_query": "Francoise Hardy Le Temps de l'amour"
+      },
+      {
+        "title": "Le Petit Gonzales",
+        "artist": "Danyel Gerard",
+        "deezer_query": "Danyel Gerard Le Petit Gonzales"
+      },
+      {
+        "title": "Les Comediens",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Les Comediens"
+      },
+      {
+        "title": "Belles belles belles",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Belles belles belles"
+      },
+      {
+        "title": "Le Plat Pays",
+        "artist": "Jacques Brel",
+        "deezer_query": "Jacques Brel Le Plat Pays"
+      },
+      {
+        "title": "C'est pas serieux",
+        "artist": "Les Chats Sauvages",
+        "deezer_query": "Les Chats Sauvages C'est pas serieux"
+      },
+      {
+        "title": "La Plus Belle Pour Aller Danser",
+        "artist": "Sylvie Vartan",
+        "deezer_query": "Sylvie Vartan La Plus Belle Pour Aller Danser"
+      },
+      {
+        "title": "Le Gorille",
+        "artist": "Georges Brassens",
+        "deezer_query": "Georges Brassens Le Gorille"
+      }
+    ],
+    "1963": [
+      {
+        "title": "Pour moi la vie va commencer",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Pour moi la vie va commencer"
+      },
+      {
+        "title": "Si j'avais un marteau",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Si j'avais un marteau"
+      },
+      {
+        "title": "L'Ecole est finie",
+        "artist": "Sheila",
+        "deezer_query": "Sheila L'Ecole est finie"
+      },
+      {
+        "title": "La Boheme",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour La Boheme"
+      },
+      {
+        "title": "La Mamma",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour La Mamma"
+      },
+      {
+        "title": "Da dou ron ron",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Da dou ron ron"
+      },
+      {
+        "title": "Ma biche",
+        "artist": "Frank Alamo",
+        "deezer_query": "Frank Alamo Ma biche"
+      },
+      {
+        "title": "Mon ami la rose",
+        "artist": "Francoise Hardy",
+        "deezer_query": "Francoise Hardy Mon ami la rose"
+      },
+      {
+        "title": "Vous permettez Monsieur",
+        "artist": "Salvatore Adamo",
+        "deezer_query": "Salvatore Adamo Vous permettez Monsieur"
+      },
+      {
+        "title": "Les Copains d'abord",
+        "artist": "Georges Brassens",
+        "deezer_query": "Georges Brassens Les Copains d'abord"
+      }
+    ],
+    "1964": [
+      {
+        "title": "Le Penitencier",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Le Penitencier"
+      },
+      {
+        "title": "Les Parapluies de Cherbourg",
+        "artist": "Nana Mouskouri",
+        "deezer_query": "Nana Mouskouri Les Parapluies de Cherbourg"
+      },
+      {
+        "title": "Nathalie",
+        "artist": "Gilbert Becaud",
+        "deezer_query": "Gilbert Becaud Nathalie"
+      },
+      {
+        "title": "La Montagne",
+        "artist": "Jean Ferrat",
+        "deezer_query": "Jean Ferrat La Montagne"
+      },
+      {
+        "title": "Que c'est triste Venise",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Que c'est triste Venise"
+      },
+      {
+        "title": "Amsterdam",
+        "artist": "Jacques Brel",
+        "deezer_query": "Jacques Brel Amsterdam"
+      },
+      {
+        "title": "Donna Donna",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Donna Donna"
+      },
+      {
+        "title": "Sacré Charlemagne",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Sacré Charlemagne"
+      },
+      {
+        "title": "Ma vie",
+        "artist": "Alain Barriere",
+        "deezer_query": "Alain Barriere Ma vie"
+      },
+      {
+        "title": "Aline",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Aline"
+      }
+    ],
+    "1965": [
+      {
+        "title": "Poupee de cire poupee de son",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Poupee de cire poupee de son"
+      },
+      {
+        "title": "Capri c'est fini",
+        "artist": "Herve Vilard",
+        "deezer_query": "Herve Vilard Capri c'est fini"
+      },
+      {
+        "title": "Le Ciel le soleil et la mer",
+        "artist": "Francois Deguelt",
+        "deezer_query": "Francois Deguelt Le Ciel le soleil et la mer"
+      },
+      {
+        "title": "Emmenez-moi",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Emmenez-moi"
+      },
+      {
+        "title": "Mes mains sur tes hanches",
+        "artist": "Salvatore Adamo",
+        "deezer_query": "Salvatore Adamo Mes mains sur tes hanches"
+      },
+      {
+        "title": "Aimer a perdre la raison",
+        "artist": "Jean Ferrat",
+        "deezer_query": "Jean Ferrat Aimer a perdre la raison"
+      },
+      {
+        "title": "Je t'aime moi non plus",
+        "artist": "Serge Gainsbourg",
+        "deezer_query": "Serge Gainsbourg Je t'aime moi non plus"
+      },
+      {
+        "title": "Comme d'habitude",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Comme d'habitude"
+      },
+      {
+        "title": "Noir c'est noir",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Noir c'est noir"
+      },
+      {
+        "title": "Il est cinq heures Paris s'eveille",
+        "artist": "Jacques Dutronc",
+        "deezer_query": "Jacques Dutronc Il est cinq heures Paris s'eveille"
+      }
+    ],
+    "1966": [
+      {
+        "title": "Et moi et moi et moi",
+        "artist": "Jacques Dutronc",
+        "deezer_query": "Jacques Dutronc Et moi et moi et moi"
+      },
+      {
+        "title": "Les Cactus",
+        "artist": "Jacques Dutronc",
+        "deezer_query": "Jacques Dutronc Les Cactus"
+      },
+      {
+        "title": "Noir c'est noir",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Noir c'est noir"
+      },
+      {
+        "title": "Kilimandjaro",
+        "artist": "Pascal Danel",
+        "deezer_query": "Pascal Danel Kilimandjaro"
+      },
+      {
+        "title": "Celine",
+        "artist": "Hugues Aufray",
+        "deezer_query": "Hugues Aufray Celine"
+      },
+      {
+        "title": "Les Marionnettes",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Les Marionnettes"
+      },
+      {
+        "title": "Bambino",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Bambino"
+      },
+      {
+        "title": "La Mer",
+        "artist": "Charles Trenet",
+        "deezer_query": "Charles Trenet La Mer"
+      },
+      {
+        "title": "Les Playboys",
+        "artist": "Jacques Dutronc",
+        "deezer_query": "Jacques Dutronc Les Playboys"
+      },
+      {
+        "title": "Cheveux longs et idees courtes",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Cheveux longs et idees courtes"
+      }
+    ],
+    "1967": [
+      {
+        "title": "Comme d'habitude",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Comme d'habitude"
+      },
+      {
+        "title": "Aline",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Aline"
+      },
+      {
+        "title": "Les Rois Mages",
+        "artist": "Sheila",
+        "deezer_query": "Sheila Les Rois Mages"
+      },
+      {
+        "title": "L'Opportuniste",
+        "artist": "Jacques Dutronc",
+        "deezer_query": "Jacques Dutronc L'Opportuniste"
+      },
+      {
+        "title": "Comment te dire adieu",
+        "artist": "Francoise Hardy",
+        "deezer_query": "Francoise Hardy Comment te dire adieu"
+      },
+      {
+        "title": "Harley Davidson",
+        "artist": "Brigitte Bardot",
+        "deezer_query": "Brigitte Bardot Harley Davidson"
+      },
+      {
+        "title": "Bonnie and Clyde",
+        "artist": "Serge Gainsbourg",
+        "deezer_query": "Serge Gainsbourg Bonnie and Clyde"
+      },
+      {
+        "title": "Petit Papa Noel",
+        "artist": "Tino Rossi",
+        "deezer_query": "Tino Rossi Petit Papa Noel"
+      },
+      {
+        "title": "Inch'Allah",
+        "artist": "Salvatore Adamo",
+        "deezer_query": "Salvatore Adamo Inch'Allah"
+      },
+      {
+        "title": "La Gadoue",
+        "artist": "Jane Birkin",
+        "deezer_query": "Jane Birkin La Gadoue"
+      }
+    ],
+    "1968": [
+      {
+        "title": "Il est cinq heures Paris s'eveille",
+        "artist": "Jacques Dutronc",
+        "deezer_query": "Jacques Dutronc Il est cinq heures Paris s'eveille"
+      },
+      {
+        "title": "Que je t'aime",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Que je t'aime"
+      },
+      {
+        "title": "La Cavalerie",
+        "artist": "Julien Clerc",
+        "deezer_query": "Julien Clerc La Cavalerie"
+      },
+      {
+        "title": "Les Champs-Elysees",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Les Champs-Elysees"
+      },
+      {
+        "title": "Le Meteque",
+        "artist": "Georges Moustaki",
+        "deezer_query": "Georges Moustaki Le Meteque"
+      },
+      {
+        "title": "Comment te dire adieu",
+        "artist": "Francoise Hardy",
+        "deezer_query": "Francoise Hardy Comment te dire adieu"
+      },
+      {
+        "title": "Eloise",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Eloise"
+      },
+      {
+        "title": "Le Telephone pleure",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Le Telephone pleure"
+      },
+      {
+        "title": "C'est extra",
+        "artist": "Leo Ferre",
+        "deezer_query": "Leo Ferre C'est extra"
+      },
+      {
+        "title": "La Tendresse",
+        "artist": "Bourvil",
+        "deezer_query": "Bourvil La Tendresse"
+      }
+    ],
+    "1969": [
+      {
+        "title": "Les Champs-Elysees",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Les Champs-Elysees"
+      },
+      {
+        "title": "Que je t'aime",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Que je t'aime"
+      },
+      {
+        "title": "Je t'aime moi non plus",
+        "artist": "Jane Birkin",
+        "deezer_query": "Jane Birkin Je t'aime moi non plus"
+      },
+      {
+        "title": "Le Meteque",
+        "artist": "Georges Moustaki",
+        "deezer_query": "Georges Moustaki Le Meteque"
+      },
+      {
+        "title": "L'Amerique",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin L'Amerique"
+      },
+      {
+        "title": "Siffler sur la colline",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Siffler sur la colline"
+      },
+      {
+        "title": "La Vie en rose",
+        "artist": "Edith Piaf",
+        "deezer_query": "Edith Piaf La Vie en rose"
+      },
+      {
+        "title": "Et si tu n'existais pas",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Et si tu n'existais pas"
+      },
+      {
+        "title": "La Ballade des gens heureux",
+        "artist": "Gerard Lenorman",
+        "deezer_query": "Gerard Lenorman La Ballade des gens heureux"
+      },
+      {
+        "title": "Pour un flirt",
+        "artist": "Michel Delpech",
+        "deezer_query": "Michel Delpech Pour un flirt"
+      }
+    ],
+    "1970": [
+      {
+        "title": "L'Amerique",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin L'Amerique"
+      },
+      {
+        "title": "Pour un flirt",
+        "artist": "Michel Delpech",
+        "deezer_query": "Michel Delpech Pour un flirt"
+      },
+      {
+        "title": "L'Aigle noir",
+        "artist": "Barbara",
+        "deezer_query": "Barbara L'Aigle noir"
+      },
+      {
+        "title": "Les Valses de Vienne",
+        "artist": "Francois Feldman",
+        "deezer_query": "Francois Feldman Les Valses de Vienne"
+      },
+      {
+        "title": "Le Chanteur",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Le Chanteur"
+      },
+      {
+        "title": "La Maladie d'amour",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou La Maladie d'amour"
+      },
+      {
+        "title": "Les Lacs du Connemara",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Les Lacs du Connemara"
+      },
+      {
+        "title": "J'ai encore reve d'elle",
+        "artist": "Il Etait Une Fois",
+        "deezer_query": "Il Etait Une Fois J'ai encore reve d'elle"
+      },
+      {
+        "title": "Un banc un arbre une rue",
+        "artist": "Severine",
+        "deezer_query": "Severine Un banc un arbre une rue"
+      },
+      {
+        "title": "Mourir d'aimer",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Mourir d'aimer"
+      }
+    ],
+    "1971": [
+      {
+        "title": "Pour un flirt",
+        "artist": "Michel Delpech",
+        "deezer_query": "Michel Delpech Pour un flirt"
+      },
+      {
+        "title": "Mourir d'aimer",
+        "artist": "Charles Aznavour",
+        "deezer_query": "Charles Aznavour Mourir d'aimer"
+      },
+      {
+        "title": "Ce n'est rien",
+        "artist": "Julien Clerc",
+        "deezer_query": "Julien Clerc Ce n'est rien"
+      },
+      {
+        "title": "Il etait une fois nous deux",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Il etait une fois nous deux"
+      },
+      {
+        "title": "Les Rois Mages",
+        "artist": "Sheila",
+        "deezer_query": "Sheila Les Rois Mages"
+      },
+      {
+        "title": "Foule sentimentale",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Foule sentimentale"
+      },
+      {
+        "title": "Le Sud",
+        "artist": "Nino Ferrer",
+        "deezer_query": "Nino Ferrer Le Sud"
+      },
+      {
+        "title": "Butterfly",
+        "artist": "Danyel Gerard",
+        "deezer_query": "Danyel Gerard Butterfly"
+      },
+      {
+        "title": "Aline",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Aline"
+      },
+      {
+        "title": "Les Mots bleus",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Les Mots bleus"
+      }
+    ],
+    "1972": [
+      {
+        "title": "Une belle histoire",
+        "artist": "Michel Fugain",
+        "deezer_query": "Michel Fugain Une belle histoire"
+      },
+      {
+        "title": "Fais comme l'oiseau",
+        "artist": "Michel Fugain",
+        "deezer_query": "Michel Fugain Fais comme l'oiseau"
+      },
+      {
+        "title": "Paroles paroles",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Paroles paroles"
+      },
+      {
+        "title": "La Musique",
+        "artist": "Nicoletta",
+        "deezer_query": "Nicoletta La Musique"
+      },
+      {
+        "title": "Le Loir-et-Cher",
+        "artist": "Michel Delpech",
+        "deezer_query": "Michel Delpech Le Loir-et-Cher"
+      },
+      {
+        "title": "Les Divorcees",
+        "artist": "Michel Delpech",
+        "deezer_query": "Michel Delpech Les Divorcees"
+      },
+      {
+        "title": "Ma preference",
+        "artist": "Julien Clerc",
+        "deezer_query": "Julien Clerc Ma preference"
+      },
+      {
+        "title": "Je suis malade",
+        "artist": "Serge Lama",
+        "deezer_query": "Serge Lama Je suis malade"
+      },
+      {
+        "title": "Comme un avion sans aile",
+        "artist": "Charlelie Couture",
+        "deezer_query": "Charlelie Couture Comme un avion sans aile"
+      },
+      {
+        "title": "Alexandrie Alexandra",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Alexandrie Alexandra"
+      }
+    ],
+    "1973": [
+      {
+        "title": "La Maladie d'amour",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou La Maladie d'amour"
+      },
+      {
+        "title": "Je suis malade",
+        "artist": "Serge Lama",
+        "deezer_query": "Serge Lama Je suis malade"
+      },
+      {
+        "title": "Gigi l'Amoroso",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Gigi l'Amoroso"
+      },
+      {
+        "title": "Le Chanteur malheureux",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Le Chanteur malheureux"
+      },
+      {
+        "title": "J'ai encore reve d'elle",
+        "artist": "Il Etait Une Fois",
+        "deezer_query": "Il Etait Une Fois J'ai encore reve d'elle"
+      },
+      {
+        "title": "L'Ete indien",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin L'Ete indien"
+      },
+      {
+        "title": "Les Mots bleus",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Les Mots bleus"
+      },
+      {
+        "title": "La Ballade des gens heureux",
+        "artist": "Gerard Lenorman",
+        "deezer_query": "Gerard Lenorman La Ballade des gens heureux"
+      },
+      {
+        "title": "Le Telephone pleure",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Le Telephone pleure"
+      },
+      {
+        "title": "Chante",
+        "artist": "Les Forbans",
+        "deezer_query": "Les Forbans Chante"
+      }
+    ],
+    "1974": [
+      {
+        "title": "Le Telephone pleure",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Le Telephone pleure"
+      },
+      {
+        "title": "Gigi l'Amoroso",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Gigi l'Amoroso"
+      },
+      {
+        "title": "Le Sud",
+        "artist": "Nino Ferrer",
+        "deezer_query": "Nino Ferrer Le Sud"
+      },
+      {
+        "title": "Les Mots bleus",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Les Mots bleus"
+      },
+      {
+        "title": "Que je t'aime",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Que je t'aime"
+      },
+      {
+        "title": "Allo maman bobo",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Allo maman bobo"
+      },
+      {
+        "title": "J'ai encore reve d'elle",
+        "artist": "Il Etait Une Fois",
+        "deezer_query": "Il Etait Une Fois J'ai encore reve d'elle"
+      },
+      {
+        "title": "Si tu t'appelles melancolie",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Si tu t'appelles melancolie"
+      },
+      {
+        "title": "La Vie ne m'apprend rien",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine La Vie ne m'apprend rien"
+      },
+      {
+        "title": "Le France",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Le France"
+      }
+    ],
+    "1975": [
+      {
+        "title": "L'Ete indien",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin L'Ete indien"
+      },
+      {
+        "title": "La Ballade des gens heureux",
+        "artist": "Gerard Lenorman",
+        "deezer_query": "Gerard Lenorman La Ballade des gens heureux"
+      },
+      {
+        "title": "Et si tu n'existais pas",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin Et si tu n'existais pas"
+      },
+      {
+        "title": "Le France",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Le France"
+      },
+      {
+        "title": "J'ai encore reve d'elle",
+        "artist": "Il Etait Une Fois",
+        "deezer_query": "Il Etait Une Fois J'ai encore reve d'elle"
+      },
+      {
+        "title": "Les Mots bleus",
+        "artist": "Christophe",
+        "deezer_query": "Christophe Les Mots bleus"
+      },
+      {
+        "title": "Le Sud",
+        "artist": "Nino Ferrer",
+        "deezer_query": "Nino Ferrer Le Sud"
+      },
+      {
+        "title": "Les Divorces",
+        "artist": "Michel Delpech",
+        "deezer_query": "Michel Delpech Les Divorces"
+      },
+      {
+        "title": "Magnolias for Ever",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Magnolias for Ever"
+      },
+      {
+        "title": "Gabrielle",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Gabrielle"
+      }
+    ],
+    "1976": [
+      {
+        "title": "Gabrielle",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Gabrielle"
+      },
+      {
+        "title": "A toi",
+        "artist": "Joe Dassin",
+        "deezer_query": "Joe Dassin A toi"
+      },
+      {
+        "title": "Ca plane pour moi",
+        "artist": "Plastic Bertrand",
+        "deezer_query": "Plastic Bertrand Ca plane pour moi"
+      },
+      {
+        "title": "Alexandrie Alexandra",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Alexandrie Alexandra"
+      },
+      {
+        "title": "Je vais t'aimer",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Je vais t'aimer"
+      },
+      {
+        "title": "Allo maman bobo",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Allo maman bobo"
+      },
+      {
+        "title": "Un autre monde",
+        "artist": "Telephone",
+        "deezer_query": "Telephone Un autre monde"
+      },
+      {
+        "title": "La Java de Broadway",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou La Java de Broadway"
+      },
+      {
+        "title": "Laisse tomber les filles",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Laisse tomber les filles"
+      },
+      {
+        "title": "Mistral gagnant",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Mistral gagnant"
+      }
+    ],
+    "1977": [
+      {
+        "title": "Alexandrie Alexandra",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Alexandrie Alexandra"
+      },
+      {
+        "title": "Magnolias for Ever",
+        "artist": "Claude Francois",
+        "deezer_query": "Claude Francois Magnolias for Ever"
+      },
+      {
+        "title": "Ca plane pour moi",
+        "artist": "Plastic Bertrand",
+        "deezer_query": "Plastic Bertrand Ca plane pour moi"
+      },
+      {
+        "title": "Laissez-moi danser",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Laissez-moi danser"
+      },
+      {
+        "title": "Hygiaphone",
+        "artist": "Telephone",
+        "deezer_query": "Telephone Hygiaphone"
+      },
+      {
+        "title": "Le Chanteur",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Le Chanteur"
+      },
+      {
+        "title": "En chantant",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou En chantant"
+      },
+      {
+        "title": "Ma preference",
+        "artist": "Julien Clerc",
+        "deezer_query": "Julien Clerc Ma preference"
+      },
+      {
+        "title": "Bidon",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Bidon"
+      },
+      {
+        "title": "La Boite de jazz",
+        "artist": "Michel Jonasz",
+        "deezer_query": "Michel Jonasz La Boite de jazz"
+      }
+    ],
+    "1978": [
+      {
+        "title": "Le Chanteur",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Le Chanteur"
+      },
+      {
+        "title": "Ca c'est vraiment toi",
+        "artist": "Telephone",
+        "deezer_query": "Telephone Ca c'est vraiment toi"
+      },
+      {
+        "title": "En chantant",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou En chantant"
+      },
+      {
+        "title": "Born to Be Alive",
+        "artist": "Patrick Hernandez",
+        "deezer_query": "Patrick Hernandez Born to Be Alive"
+      },
+      {
+        "title": "Laissez-moi danser",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Laissez-moi danser"
+      },
+      {
+        "title": "Starmania Le Blues du businessman",
+        "artist": "Claude Dubois",
+        "deezer_query": "Claude Dubois Starmania Le Blues du businessman"
+      },
+      {
+        "title": "Quand on n'a que l'amour",
+        "artist": "Jacques Brel",
+        "deezer_query": "Jacques Brel Quand on n'a que l'amour"
+      },
+      {
+        "title": "Manu",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Manu"
+      },
+      {
+        "title": "Il jouait du piano debout",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Il jouait du piano debout"
+      },
+      {
+        "title": "Resiste",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Resiste"
+      }
+    ],
+    "1979": [
+      {
+        "title": "Born to Be Alive",
+        "artist": "Patrick Hernandez",
+        "deezer_query": "Patrick Hernandez Born to Be Alive"
+      },
+      {
+        "title": "Laissez-moi danser",
+        "artist": "Dalida",
+        "deezer_query": "Dalida Laissez-moi danser"
+      },
+      {
+        "title": "Il jouait du piano debout",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Il jouait du piano debout"
+      },
+      {
+        "title": "La Bombe humaine",
+        "artist": "Telephone",
+        "deezer_query": "Telephone La Bombe humaine"
+      },
+      {
+        "title": "Antisocial",
+        "artist": "Trust",
+        "deezer_query": "Trust Antisocial"
+      },
+      {
+        "title": "L'Aziza",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine L'Aziza"
+      },
+      {
+        "title": "Je l'aime à mourir",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel Je l'aime a mourir"
+      },
+      {
+        "title": "La Petite Marie",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel La Petite Marie"
+      },
+      {
+        "title": "Les Lacs du Connemara",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Les Lacs du Connemara"
+      },
+      {
+        "title": "Chanter pour ceux qui sont loin de chez eux",
+        "artist": "Michel Berger",
+        "deezer_query": "Michel Berger Chanter pour ceux qui sont loin de chez eux"
+      }
+    ],
+    "1980": [
+      {
+        "title": "Il jouait du piano debout",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Il jouait du piano debout"
+      },
+      {
+        "title": "Antisocial",
+        "artist": "Trust",
+        "deezer_query": "Trust Antisocial"
+      },
+      {
+        "title": "Mon fils ma bataille",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Mon fils ma bataille"
+      },
+      {
+        "title": "Je l'aime à mourir",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel Je l'aime a mourir"
+      },
+      {
+        "title": "La Groupie du pianiste",
+        "artist": "Michel Berger",
+        "deezer_query": "Michel Berger La Groupie du pianiste"
+      },
+      {
+        "title": "L'Amour en héritage",
+        "artist": "Nana Mouskouri",
+        "deezer_query": "Nana Mouskouri L'Amour en heritage"
+      },
+      {
+        "title": "Macumba",
+        "artist": "Jean-Pierre Mader",
+        "deezer_query": "Jean-Pierre Mader Macumba"
+      },
+      {
+        "title": "Chanter pour ceux",
+        "artist": "Michel Berger",
+        "deezer_query": "Michel Berger Chanter pour ceux"
+      },
+      {
+        "title": "Dès que le vent soufflera",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Dès que le vent soufflera"
+      },
+      {
+        "title": "Encore et encore",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel Encore et encore"
+      }
+    ],
+    "1981": [
+      {
+        "title": "Les Lacs du Connemara",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Les Lacs du Connemara"
+      },
+      {
+        "title": "Resiste",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Resiste"
+      },
+      {
+        "title": "Il suffira d'un signe",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Il suffira d'un signe"
+      },
+      {
+        "title": "Chacun fait c'qui lui plait",
+        "artist": "Chagrin d'Amour",
+        "deezer_query": "Chagrin d'Amour Chacun fait c'qui lui plait"
+      },
+      {
+        "title": "C'est comme ca",
+        "artist": "Les Rita Mitsouko",
+        "deezer_query": "Les Rita Mitsouko C'est comme ca"
+      },
+      {
+        "title": "Quelque chose de Tennessee",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Quelque chose de Tennessee"
+      },
+      {
+        "title": "Vivre ou survivre",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Vivre ou survivre"
+      },
+      {
+        "title": "Confidence pour confidence",
+        "artist": "Jean Schultheis",
+        "deezer_query": "Jean Schultheis Confidence pour confidence"
+      },
+      {
+        "title": "Chante",
+        "artist": "Les Forbans",
+        "deezer_query": "Les Forbans Chante"
+      },
+      {
+        "title": "Cendrillon",
+        "artist": "Telephone",
+        "deezer_query": "Telephone Cendrillon"
+      }
+    ],
+    "1982": [
+      {
+        "title": "Quand la musique est bonne",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Quand la musique est bonne"
+      },
+      {
+        "title": "Cendrillon",
+        "artist": "Telephone",
+        "deezer_query": "Telephone Cendrillon"
+      },
+      {
+        "title": "Chante",
+        "artist": "Les Forbans",
+        "deezer_query": "Les Forbans Chante"
+      },
+      {
+        "title": "Comme toi",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Comme toi"
+      },
+      {
+        "title": "Etre une femme",
+        "artist": "Michel Sardou",
+        "deezer_query": "Michel Sardou Etre une femme"
+      },
+      {
+        "title": "Voyage voyage",
+        "artist": "Desireless",
+        "deezer_query": "Desireless Voyage voyage"
+      },
+      {
+        "title": "Ouragan",
+        "artist": "Stephanie de Monaco",
+        "deezer_query": "Stephanie de Monaco Ouragan"
+      },
+      {
+        "title": "Pull marine",
+        "artist": "Isabelle Adjani",
+        "deezer_query": "Isabelle Adjani Pull marine"
+      },
+      {
+        "title": "Toute premiere fois",
+        "artist": "Jeanne Mas",
+        "deezer_query": "Jeanne Mas Toute premiere fois"
+      },
+      {
+        "title": "Nuit de folie",
+        "artist": "Début de Soirée",
+        "deezer_query": "Debut de Soiree Nuit de folie"
+      }
+    ],
+    "1983": [
+      {
+        "title": "Dès que le vent soufflera",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Des que le vent soufflera"
+      },
+      {
+        "title": "Au bout de mes rêves",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Au bout de mes reves"
+      },
+      {
+        "title": "Morgane de toi",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Morgane de toi"
+      },
+      {
+        "title": "Pull marine",
+        "artist": "Isabelle Adjani",
+        "deezer_query": "Isabelle Adjani Pull marine"
+      },
+      {
+        "title": "Sauver l'amour",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Sauver l'amour"
+      },
+      {
+        "title": "Femme libérée",
+        "artist": "Cookie Dingler",
+        "deezer_query": "Cookie Dingler Femme liberee"
+      },
+      {
+        "title": "Besoin de rien envie de toi",
+        "artist": "Peter et Sloane",
+        "deezer_query": "Peter et Sloane Besoin de rien envie de toi"
+      },
+      {
+        "title": "Toute premiere fois",
+        "artist": "Jeanne Mas",
+        "deezer_query": "Jeanne Mas Toute premiere fois"
+      },
+      {
+        "title": "Maman a tort",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Maman a tort"
+      },
+      {
+        "title": "Cargo",
+        "artist": "Axel Bauer",
+        "deezer_query": "Axel Bauer Cargo"
+      }
+    ],
+    "1984": [
+      {
+        "title": "Besoin de rien, envie de toi",
+        "artist": "Peter et Sloane",
+        "deezer_query": "Peter et Sloane Besoin de rien, envie de toi"
+      },
+      {
+        "title": "Femme libérée",
+        "artist": "Cookie Dingler",
+        "deezer_query": "Cookie Dingler Femme liberee"
+      },
+      {
+        "title": "Cargo",
+        "artist": "Axel Bauer",
+        "deezer_query": "Axel Bauer Cargo"
+      },
+      {
+        "title": "Envole-moi",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Envole-moi"
+      },
+      {
+        "title": "Toute premiere fois",
+        "artist": "Jeanne Mas",
+        "deezer_query": "Jeanne Mas Toute premiere fois"
+      },
+      {
+        "title": "Maman a tort",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Maman a tort"
+      },
+      {
+        "title": "Les Démons de minuit",
+        "artist": "Emile et Images",
+        "deezer_query": "Emile et Images Les Demons de minuit"
+      },
+      {
+        "title": "Mistral gagnant",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Mistral gagnant"
+      },
+      {
+        "title": "Un autre monde",
+        "artist": "Telephone",
+        "deezer_query": "Telephone Un autre monde"
+      },
+      {
+        "title": "Marcia Baila",
+        "artist": "Les Rita Mitsouko",
+        "deezer_query": "Les Rita Mitsouko Marcia Baila"
+      }
+    ],
+    "1985": [
+      {
+        "title": "Mistral gagnant",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Mistral gagnant"
+      },
+      {
+        "title": "L'Aziza",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine L'Aziza"
+      },
+      {
+        "title": "Quelque chose de Tennessee",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Quelque chose de Tennessee"
+      },
+      {
+        "title": "Je te donne",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Je te donne"
+      },
+      {
+        "title": "Macumba",
+        "artist": "Jean-Pierre Mader",
+        "deezer_query": "Jean-Pierre Mader Macumba"
+      },
+      {
+        "title": "Les Démons de minuit",
+        "artist": "Images",
+        "deezer_query": "Images Les Demons de minuit"
+      },
+      {
+        "title": "En rouge et noir",
+        "artist": "Jeanne Mas",
+        "deezer_query": "Jeanne Mas En rouge et noir"
+      },
+      {
+        "title": "Partenaire particulier",
+        "artist": "Partenaire Particulier",
+        "deezer_query": "Partenaire Particulier Partenaire particulier"
+      },
+      {
+        "title": "Libertine",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Libertine"
+      },
+      {
+        "title": "Ella elle l'a",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Ella elle l'a"
+      }
+    ],
+    "1986": [
+      {
+        "title": "Les Démons de minuit",
+        "artist": "Images",
+        "deezer_query": "Images Les Demons de minuit"
+      },
+      {
+        "title": "En rouge et noir",
+        "artist": "Jeanne Mas",
+        "deezer_query": "Jeanne Mas En rouge et noir"
+      },
+      {
+        "title": "Ouragan",
+        "artist": "Stephanie",
+        "deezer_query": "Stephanie Ouragan"
+      },
+      {
+        "title": "Voyage voyage",
+        "artist": "Desireless",
+        "deezer_query": "Desireless Voyage voyage"
+      },
+      {
+        "title": "Libertine",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Libertine"
+      },
+      {
+        "title": "La Boite de jazz",
+        "artist": "Michel Jonasz",
+        "deezer_query": "Michel Jonasz La Boite de jazz"
+      },
+      {
+        "title": "C'est la ouate",
+        "artist": "Caroline Loeb",
+        "deezer_query": "Caroline Loeb C'est la ouate"
+      },
+      {
+        "title": "Eve leve-toi",
+        "artist": "Julie Pietri",
+        "deezer_query": "Julie Pietri Eve leve-toi"
+      },
+      {
+        "title": "L'Aventurier",
+        "artist": "Indochine",
+        "deezer_query": "Indochine L'Aventurier"
+      },
+      {
+        "title": "3e sexe",
+        "artist": "Indochine",
+        "deezer_query": "Indochine 3e sexe"
+      }
+    ],
+    "1987": [
+      {
+        "title": "Là-bas",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman La-bas"
+      },
+      {
+        "title": "Ella elle l'a",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Ella elle l'a"
+      },
+      {
+        "title": "Sans contrefacon",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Sans contrefacon"
+      },
+      {
+        "title": "Joe le taxi",
+        "artist": "Vanessa Paradis",
+        "deezer_query": "Vanessa Paradis Joe le taxi"
+      },
+      {
+        "title": "C'est la ouate",
+        "artist": "Caroline Loeb",
+        "deezer_query": "Caroline Loeb C'est la ouate"
+      },
+      {
+        "title": "Nuit de folie",
+        "artist": "Début de Soirée",
+        "deezer_query": "Debut de Soiree Nuit de folie"
+      },
+      {
+        "title": "La Bamba",
+        "artist": "Los Lobos",
+        "deezer_query": "Los Lobos La Bamba"
+      },
+      {
+        "title": "Babacar",
+        "artist": "France Gall",
+        "deezer_query": "France Gall Babacar"
+      },
+      {
+        "title": "Etienne",
+        "artist": "Guesch Patti",
+        "deezer_query": "Guesch Patti Etienne"
+      },
+      {
+        "title": "Je te survivrai",
+        "artist": "Jean-Pierre Francois",
+        "deezer_query": "Jean-Pierre Francois Je te survivrai"
+      }
+    ],
+    "1988": [
+      {
+        "title": "Nuit de folie",
+        "artist": "Début de Soirée",
+        "deezer_query": "Debut de Soiree Nuit de folie"
+      },
+      {
+        "title": "Pourvu qu'elles soient douces",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Pourvu qu'elles soient douces"
+      },
+      {
+        "title": "Mademoiselle chante le blues",
+        "artist": "Patricia Kaas",
+        "deezer_query": "Patricia Kaas Mademoiselle chante le blues"
+      },
+      {
+        "title": "Puisque tu pars",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Puisque tu pars"
+      },
+      {
+        "title": "Tandem",
+        "artist": "Vanessa Paradis",
+        "deezer_query": "Vanessa Paradis Tandem"
+      },
+      {
+        "title": "J'ai demande a la lune",
+        "artist": "Indochine",
+        "deezer_query": "Indochine J'ai demande a la lune"
+      },
+      {
+        "title": "Je ne suis pas un heros",
+        "artist": "Daniel Balavoine",
+        "deezer_query": "Daniel Balavoine Je ne suis pas un heros"
+      },
+      {
+        "title": "A cause des garcons",
+        "artist": "A Cause des Garcons",
+        "deezer_query": "A Cause des Garcons A cause des garcons"
+      },
+      {
+        "title": "Viens boire un p'tit coup a la maison",
+        "artist": "Licence IV",
+        "deezer_query": "Licence IV Viens boire un p'tit coup a la maison"
+      },
+      {
+        "title": "Les Valses de Vienne",
+        "artist": "Francois Feldman",
+        "deezer_query": "Francois Feldman Les Valses de Vienne"
+      }
+    ],
+    "1989": [
+      {
+        "title": "La Lambada",
+        "artist": "Kaoma",
+        "deezer_query": "Kaoma La Lambada"
+      },
+      {
+        "title": "Je te survivrai",
+        "artist": "Jean-Pierre Francois",
+        "deezer_query": "Jean-Pierre Francois Je te survivrai"
+      },
+      {
+        "title": "Sarbacane",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel Sarbacane"
+      },
+      {
+        "title": "Les Valses de Vienne",
+        "artist": "Francois Feldman",
+        "deezer_query": "Francois Feldman Les Valses de Vienne"
+      },
+      {
+        "title": "Desenchantee",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Desenchantee"
+      },
+      {
+        "title": "Foule sentimentale",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Foule sentimentale"
+      },
+      {
+        "title": "C'est ecrit",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel C'est ecrit"
+      },
+      {
+        "title": "Encore et encore",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel Encore et encore"
+      },
+      {
+        "title": "Place des Grands Hommes",
+        "artist": "Patrick Bruel",
+        "deezer_query": "Patrick Bruel Place des Grands Hommes"
+      },
+      {
+        "title": "Casser la voix",
+        "artist": "Patrick Bruel",
+        "deezer_query": "Patrick Bruel Casser la voix"
+      }
+    ],
+    "1990": [
+      {
+        "title": "Casser la voix",
+        "artist": "Patrick Bruel",
+        "deezer_query": "Patrick Bruel Casser la voix"
+      },
+      {
+        "title": "Place des Grands Hommes",
+        "artist": "Patrick Bruel",
+        "deezer_query": "Patrick Bruel Place des Grands Hommes"
+      },
+      {
+        "title": "Ne en 17 a Leidenstadt",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Ne en 17 a Leidenstadt"
+      },
+      {
+        "title": "Tandem",
+        "artist": "Vanessa Paradis",
+        "deezer_query": "Vanessa Paradis Tandem"
+      },
+      {
+        "title": "Savoir aimer",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Savoir aimer"
+      },
+      {
+        "title": "A nos actes manques",
+        "artist": "Fredericks Goldman Jones",
+        "deezer_query": "Fredericks Goldman Jones A nos actes manques"
+      },
+      {
+        "title": "La Zoubida",
+        "artist": "Lagaf",
+        "deezer_query": "Lagaf La Zoubida"
+      },
+      {
+        "title": "Bouge de la",
+        "artist": "MC Solaar",
+        "deezer_query": "MC Solaar Bouge de la"
+      },
+      {
+        "title": "Caroline",
+        "artist": "MC Solaar",
+        "deezer_query": "MC Solaar Caroline"
+      },
+      {
+        "title": "Desenchantee",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Desenchantee"
+      }
+    ],
+    "1991": [
+      {
+        "title": "Desenchantee",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Desenchantee"
+      },
+      {
+        "title": "A nos actes manques",
+        "artist": "Fredericks Goldman Jones",
+        "deezer_query": "Fredericks Goldman Jones A nos actes manques"
+      },
+      {
+        "title": "Qui a le droit",
+        "artist": "Patrick Bruel",
+        "deezer_query": "Patrick Bruel Qui a le droit"
+      },
+      {
+        "title": "La Zoubida",
+        "artist": "Lagaf",
+        "deezer_query": "Lagaf La Zoubida"
+      },
+      {
+        "title": "Bouge de la",
+        "artist": "MC Solaar",
+        "deezer_query": "MC Solaar Bouge de la"
+      },
+      {
+        "title": "Regrets",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer Regrets"
+      },
+      {
+        "title": "Je danse le Mia",
+        "artist": "IAM",
+        "deezer_query": "IAM Je danse le Mia"
+      },
+      {
+        "title": "Sensualite",
+        "artist": "Axelle Red",
+        "deezer_query": "Axelle Red Sensualite"
+      },
+      {
+        "title": "J't'emmene au vent",
+        "artist": "Louise Attaque",
+        "deezer_query": "Louise Attaque J't'emmene au vent"
+      },
+      {
+        "title": "Pour que tu m'aimes encore",
+        "artist": "Celine Dion",
+        "deezer_query": "Celine Dion Pour que tu m'aimes encore"
+      }
+    ],
+    "1992": [
+      {
+        "title": "Caroline",
+        "artist": "MC Solaar",
+        "deezer_query": "MC Solaar Caroline"
+      },
+      {
+        "title": "Double Jeu",
+        "artist": "Michel Berger France Gall",
+        "deezer_query": "Michel Berger France Gall Double Jeu"
+      },
+      {
+        "title": "Je danse le Mia",
+        "artist": "IAM",
+        "deezer_query": "IAM Je danse le Mia"
+      },
+      {
+        "title": "Sensualite",
+        "artist": "Axelle Red",
+        "deezer_query": "Axelle Red Sensualite"
+      },
+      {
+        "title": "Foule sentimentale",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Foule sentimentale"
+      },
+      {
+        "title": "Dieu m'a donne la foi",
+        "artist": "Ophélie Winter",
+        "deezer_query": "Ophélie Winter Dieu m'a donne la foi"
+      },
+      {
+        "title": "La Tribu de Dana",
+        "artist": "Manau",
+        "deezer_query": "Manau La Tribu de Dana"
+      },
+      {
+        "title": "Tombé pour la France",
+        "artist": "Etienne Daho",
+        "deezer_query": "Etienne Daho Tombé pour la France"
+      },
+      {
+        "title": "L'Envie",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday L'Envie"
+      },
+      {
+        "title": "Allumer le feu",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Allumer le feu"
+      }
+    ],
+    "1993": [
+      {
+        "title": "Foule sentimentale",
+        "artist": "Alain Souchon",
+        "deezer_query": "Alain Souchon Foule sentimentale"
+      },
+      {
+        "title": "Je danse le Mia",
+        "artist": "IAM",
+        "deezer_query": "IAM Je danse le Mia"
+      },
+      {
+        "title": "Sensualite",
+        "artist": "Axelle Red",
+        "deezer_query": "Axelle Red Sensualite"
+      },
+      {
+        "title": "La Corrida",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel La Corrida"
+      },
+      {
+        "title": "Je sais pas",
+        "artist": "Celine Dion",
+        "deezer_query": "Celine Dion Je sais pas"
+      },
+      {
+        "title": "Savoir aimer",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Savoir aimer"
+      },
+      {
+        "title": "L'Homme presse",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir L'Homme presse"
+      },
+      {
+        "title": "XXL",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer XXL"
+      },
+      {
+        "title": "Dieu m'a donne la foi",
+        "artist": "Ophelie Winter",
+        "deezer_query": "Ophelie Winter Dieu m'a donne la foi"
+      },
+      {
+        "title": "Tomber la chemise",
+        "artist": "Zebda",
+        "deezer_query": "Zebda Tomber la chemise"
+      }
+    ],
+    "1994": [
+      {
+        "title": "Je danse le Mia",
+        "artist": "IAM",
+        "deezer_query": "IAM Je danse le Mia"
+      },
+      {
+        "title": "La Corrida",
+        "artist": "Francis Cabrel",
+        "deezer_query": "Francis Cabrel La Corrida"
+      },
+      {
+        "title": "Pour que tu m'aimes encore",
+        "artist": "Celine Dion",
+        "deezer_query": "Celine Dion Pour que tu m'aimes encore"
+      },
+      {
+        "title": "Un jour en France",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir Un jour en France"
+      },
+      {
+        "title": "Savoir aimer",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Savoir aimer"
+      },
+      {
+        "title": "Tu m'oublieras",
+        "artist": "Larusso",
+        "deezer_query": "Larusso Tu m'oublieras"
+      },
+      {
+        "title": "Belle",
+        "artist": "Notre Dame de Paris",
+        "deezer_query": "Notre Dame de Paris Belle"
+      },
+      {
+        "title": "Dieu m'a donne la foi",
+        "artist": "Ophelie Winter",
+        "deezer_query": "Ophelie Winter Dieu m'a donne la foi"
+      },
+      {
+        "title": "Aicha",
+        "artist": "Khaled",
+        "deezer_query": "Khaled Aicha"
+      },
+      {
+        "title": "Les Rois du monde",
+        "artist": "Romeo et Juliette",
+        "deezer_query": "Romeo et Juliette Les Rois du monde"
+      }
+    ],
+    "1995": [
+      {
+        "title": "Pour que tu m'aimes encore",
+        "artist": "Celine Dion",
+        "deezer_query": "Celine Dion Pour que tu m'aimes encore"
+      },
+      {
+        "title": "Dieu m'a donne la foi",
+        "artist": "Ophelie Winter",
+        "deezer_query": "Ophelie Winter Dieu m'a donne la foi"
+      },
+      {
+        "title": "XXL",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer XXL"
+      },
+      {
+        "title": "L'Homme presse",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir L'Homme presse"
+      },
+      {
+        "title": "Aicha",
+        "artist": "Khaled",
+        "deezer_query": "Khaled Aicha"
+      },
+      {
+        "title": "Le Dernier Jour du disco",
+        "artist": "Juliette Armanet",
+        "deezer_query": "Juliette Armanet Le Dernier Jour du disco"
+      },
+      {
+        "title": "Je sais pas",
+        "artist": "Celine Dion",
+        "deezer_query": "Celine Dion Je sais pas"
+      },
+      {
+        "title": "J't'emmene au vent",
+        "artist": "Louise Attaque",
+        "deezer_query": "Louise Attaque J't'emmene au vent"
+      },
+      {
+        "title": "La Tribu de Dana",
+        "artist": "Manau",
+        "deezer_query": "Manau La Tribu de Dana"
+      },
+      {
+        "title": "Allumer le feu",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Allumer le feu"
+      }
+    ],
+    "1996": [
+      {
+        "title": "Aicha",
+        "artist": "Khaled",
+        "deezer_query": "Khaled Aicha"
+      },
+      {
+        "title": "L'Homme presse",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir L'Homme presse"
+      },
+      {
+        "title": "Savoir aimer",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Savoir aimer"
+      },
+      {
+        "title": "J't'emmene au vent",
+        "artist": "Louise Attaque",
+        "deezer_query": "Louise Attaque J't'emmene au vent"
+      },
+      {
+        "title": "Angela",
+        "artist": "Saian Supa Crew",
+        "deezer_query": "Saian Supa Crew Angela"
+      },
+      {
+        "title": "Petit Frere",
+        "artist": "IAM",
+        "deezer_query": "IAM Petit Frere"
+      },
+      {
+        "title": "L'Ame-stram-gram",
+        "artist": "Mylene Farmer",
+        "deezer_query": "Mylene Farmer L'Ame-stram-gram"
+      },
+      {
+        "title": "Allumer le feu",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Allumer le feu"
+      },
+      {
+        "title": "Tomber la chemise",
+        "artist": "Zebda",
+        "deezer_query": "Zebda Tomber la chemise"
+      },
+      {
+        "title": "Tu m'oublieras",
+        "artist": "Larusso",
+        "deezer_query": "Larusso Tu m'oublieras"
+      }
+    ],
+    "1997": [
+      {
+        "title": "J't'emmene au vent",
+        "artist": "Louise Attaque",
+        "deezer_query": "Louise Attaque J't'emmene au vent"
+      },
+      {
+        "title": "Savoir aimer",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Savoir aimer"
+      },
+      {
+        "title": "Petit Frere",
+        "artist": "IAM",
+        "deezer_query": "IAM Petit Frere"
+      },
+      {
+        "title": "Belle",
+        "artist": "Garou Daniel Lavoie Patrick Fiori",
+        "deezer_query": "Garou Daniel Lavoie Patrick Fiori Belle"
+      },
+      {
+        "title": "La Tribu de Dana",
+        "artist": "Manau",
+        "deezer_query": "Manau La Tribu de Dana"
+      },
+      {
+        "title": "Allumer le feu",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Allumer le feu"
+      },
+      {
+        "title": "Tomber la chemise",
+        "artist": "Zebda",
+        "deezer_query": "Zebda Tomber la chemise"
+      },
+      {
+        "title": "Tu m'oublieras",
+        "artist": "Larusso",
+        "deezer_query": "Larusso Tu m'oublieras"
+      },
+      {
+        "title": "Tournent les violons",
+        "artist": "Jean-Jacques Goldman",
+        "deezer_query": "Jean-Jacques Goldman Tournent les violons"
+      },
+      {
+        "title": "Sous le vent",
+        "artist": "Garou Celine Dion",
+        "deezer_query": "Garou Celine Dion Sous le vent"
+      }
+    ],
+    "1998": [
+      {
+        "title": "La Tribu de Dana",
+        "artist": "Manau",
+        "deezer_query": "Manau La Tribu de Dana"
+      },
+      {
+        "title": "Belle",
+        "artist": "Notre Dame de Paris",
+        "deezer_query": "Notre Dame de Paris Belle"
+      },
+      {
+        "title": "Allumer le feu",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Allumer le feu"
+      },
+      {
+        "title": "Tomber la chemise",
+        "artist": "Zebda",
+        "deezer_query": "Zebda Tomber la chemise"
+      },
+      {
+        "title": "Tu m'oublieras",
+        "artist": "Larusso",
+        "deezer_query": "Larusso Tu m'oublieras"
+      },
+      {
+        "title": "I Will Survive",
+        "artist": "Hermes House Band",
+        "deezer_query": "Hermes House Band I Will Survive"
+      },
+      {
+        "title": "Je veux",
+        "artist": "Zaz",
+        "deezer_query": "Zaz Je veux"
+      },
+      {
+        "title": "Ma liberte de penser",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Ma liberte de penser"
+      },
+      {
+        "title": "J'ai demande a la lune",
+        "artist": "Indochine",
+        "deezer_query": "Indochine J'ai demande a la lune"
+      },
+      {
+        "title": "Le Vent nous portera",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir Le Vent nous portera"
+      }
+    ],
+    "1999": [
+      {
+        "title": "Tomber la chemise",
+        "artist": "Zebda",
+        "deezer_query": "Zebda Tomber la chemise"
+      },
+      {
+        "title": "Tu m'oublieras",
+        "artist": "Larusso",
+        "deezer_query": "Larusso Tu m'oublieras"
+      },
+      {
+        "title": "Les Rois du monde",
+        "artist": "Romeo et Juliette",
+        "deezer_query": "Romeo et Juliette Les Rois du monde"
+      },
+      {
+        "title": "Aimer",
+        "artist": "Romeo et Juliette",
+        "deezer_query": "Romeo et Juliette Aimer"
+      },
+      {
+        "title": "Sous le vent",
+        "artist": "Garou Celine Dion",
+        "deezer_query": "Garou Celine Dion Sous le vent"
+      },
+      {
+        "title": "Angela",
+        "artist": "Saian Supa Crew",
+        "deezer_query": "Saian Supa Crew Angela"
+      },
+      {
+        "title": "Marie",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Marie"
+      },
+      {
+        "title": "J'ai demande a la lune",
+        "artist": "Indochine",
+        "deezer_query": "Indochine J'ai demande a la lune"
+      },
+      {
+        "title": "Le Vent nous portera",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir Le Vent nous portera"
+      },
+      {
+        "title": "Manhattan-Kaboul",
+        "artist": "Renaud Axelle Red",
+        "deezer_query": "Renaud Axelle Red Manhattan-Kaboul"
+      }
+    ],
+    "2000": [
+      {
+        "title": "Les Rois du monde",
+        "artist": "Romeo et Juliette",
+        "deezer_query": "Romeo et Juliette Les Rois du monde"
+      },
+      {
+        "title": "Sous le vent",
+        "artist": "Garou",
+        "deezer_query": "Garou Sous le vent"
+      },
+      {
+        "title": "Moi Lolita",
+        "artist": "Alizee",
+        "deezer_query": "Alizee Moi Lolita"
+      },
+      {
+        "title": "Le Vent nous portera",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir Le Vent nous portera"
+      },
+      {
+        "title": "Seul",
+        "artist": "Garou",
+        "deezer_query": "Garou Seul"
+      },
+      {
+        "title": "Solaar pleure",
+        "artist": "MC Solaar",
+        "deezer_query": "MC Solaar Solaar pleure"
+      },
+      {
+        "title": "Toutes les femmes de ta vie",
+        "artist": "L5",
+        "deezer_query": "L5 Toutes les femmes de ta vie"
+      },
+      {
+        "title": "J'ai demande a la lune",
+        "artist": "Indochine",
+        "deezer_query": "Indochine J'ai demande a la lune"
+      },
+      {
+        "title": "Marie",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Marie"
+      },
+      {
+        "title": "Ma liberte de penser",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Ma liberte de penser"
+      }
+    ],
+    "2001": [
+      {
+        "title": "Le Vent nous portera",
+        "artist": "Noir Desir",
+        "deezer_query": "Noir Desir Le Vent nous portera"
+      },
+      {
+        "title": "Toutes les femmes de ta vie",
+        "artist": "L5",
+        "deezer_query": "L5 Toutes les femmes de ta vie"
+      },
+      {
+        "title": "Solaar pleure",
+        "artist": "MC Solaar",
+        "deezer_query": "MC Solaar Solaar pleure"
+      },
+      {
+        "title": "J'ai demande a la lune",
+        "artist": "Indochine",
+        "deezer_query": "Indochine J'ai demande a la lune"
+      },
+      {
+        "title": "Manhattan-Kaboul",
+        "artist": "Renaud",
+        "deezer_query": "Renaud Manhattan-Kaboul"
+      },
+      {
+        "title": "Marie",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Marie"
+      },
+      {
+        "title": "Ma liberte de penser",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Ma liberte de penser"
+      },
+      {
+        "title": "Respire",
+        "artist": "Mickey 3D",
+        "deezer_query": "Mickey 3D Respire"
+      },
+      {
+        "title": "Sur un air latino",
+        "artist": "Lorie",
+        "deezer_query": "Lorie Sur un air latino"
+      },
+      {
+        "title": "Fan",
+        "artist": "Pascal Obispo",
+        "deezer_query": "Pascal Obispo Fan"
+      }
+    ],
+    "2002": [
+      {
+        "title": "J'ai demande a la lune",
+        "artist": "Indochine",
+        "deezer_query": "Indochine J'ai demande a la lune"
+      },
+      {
+        "title": "Manhattan-Kaboul",
+        "artist": "Renaud Axelle Red",
+        "deezer_query": "Renaud Axelle Red Manhattan-Kaboul"
+      },
+      {
+        "title": "Marie",
+        "artist": "Johnny Hallyday",
+        "deezer_query": "Johnny Hallyday Marie"
+      },
+      {
+        "title": "Ma liberte de penser",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Ma liberte de penser"
+      },
+      {
+        "title": "Respire",
+        "artist": "Mickey 3D",
+        "deezer_query": "Mickey 3D Respire"
+      },
+      {
+        "title": "Fan",
+        "artist": "Pascal Obispo",
+        "deezer_query": "Pascal Obispo Fan"
+      },
+      {
+        "title": "Dj",
+        "artist": "Diam's",
+        "deezer_query": "Diam's Dj"
+      },
+      {
+        "title": "Boulette",
+        "artist": "Diam's",
+        "deezer_query": "Diam's Boulette"
+      },
+      {
+        "title": "Double Je",
+        "artist": "Christophe Willem",
+        "deezer_query": "Christophe Willem Double Je"
+      },
+      {
+        "title": "Parle a ma main",
+        "artist": "Fatal Bazooka",
+        "deezer_query": "Fatal Bazooka Parle a ma main"
+      }
+    ],
+    "2003": [
+      {
+        "title": "Ma liberte de penser",
+        "artist": "Florent Pagny",
+        "deezer_query": "Florent Pagny Ma liberte de penser"
+      },
+      {
+        "title": "Respire",
+        "artist": "Mickey 3D",
+        "deezer_query": "Mickey 3D Respire"
+      },
+      {
+        "title": "Fan",
+        "artist": "Pascal Obispo",
+        "deezer_query": "Pascal Obispo Fan"
+      },
+      {
+        "title": "Dj",
+        "artist": "Diam's",
+        "deezer_query": "Diam's Dj"
+      },
+      {
+        "title": "Si demain",
+        "artist": "Bonnie Tyler Kareen Antonn",
+        "deezer_query": "Bonnie Tyler Kareen Antonn Si demain"
+      },
+      {
+        "title": "Et c'est parti",
+        "artist": "Nadiya",
+        "deezer_query": "Nadiya Et c'est parti"
+      },
+      {
+        "title": "Femme like U",
+        "artist": "K.Maro",
+        "deezer_query": "K.Maro Femme like U"
+      },
+      {
+        "title": "Face a la mer",
+        "artist": "Calogero Passi",
+        "deezer_query": "Calogero Passi Face a la mer"
+      },
+      {
+        "title": "En apesanteur",
+        "artist": "Calogero",
+        "deezer_query": "Calogero En apesanteur"
+      },
+      {
+        "title": "Le Frunkp",
+        "artist": "Alphonse Brown",
+        "deezer_query": "Alphonse Brown Le Frunkp"
+      }
+    ],
+    "2004": [
+      {
+        "title": "Femme like U",
+        "artist": "K.Maro",
+        "deezer_query": "K.Maro Femme like U"
+      },
+      {
+        "title": "Face a la mer",
+        "artist": "Calogero",
+        "deezer_query": "Calogero Face a la mer"
+      },
+      {
+        "title": "Et c'est parti",
+        "artist": "Nadiya",
+        "deezer_query": "Nadiya Et c'est parti"
+      },
+      {
+        "title": "Caravane",
+        "artist": "Raphael",
+        "deezer_query": "Raphael Caravane"
+      },
+      {
+        "title": "Le Petit Bonhomme en mousse",
+        "artist": "Patrick Sebastien",
+        "deezer_query": "Patrick Sebastien Le Petit Bonhomme en mousse"
+      },
+      {
+        "title": "La Boulette",
+        "artist": "Diam's",
+        "deezer_query": "Diam's La Boulette"
+      },
+      {
+        "title": "Fous ta cagoule",
+        "artist": "Fatal Bazooka",
+        "deezer_query": "Fatal Bazooka Fous ta cagoule"
+      },
+      {
+        "title": "Double Je",
+        "artist": "Christophe Willem",
+        "deezer_query": "Christophe Willem Double Je"
+      },
+      {
+        "title": "Ma philosophie",
+        "artist": "Amel Bent",
+        "deezer_query": "Amel Bent Ma philosophie"
+      },
+      {
+        "title": "Les Sardines",
+        "artist": "Patrick Sebastien",
+        "deezer_query": "Patrick Sebastien Les Sardines"
+      }
+    ],
+    "2005": [
+      {
+        "title": "Ma philosophie",
+        "artist": "Amel Bent",
+        "deezer_query": "Amel Bent Ma philosophie"
+      },
+      {
+        "title": "Caravane",
+        "artist": "Raphael",
+        "deezer_query": "Raphael Caravane"
+      },
+      {
+        "title": "La Boulette",
+        "artist": "Diam's",
+        "deezer_query": "Diam's La Boulette"
+      },
+      {
+        "title": "Confessions nocturnes",
+        "artist": "Diam's Vitaa",
+        "deezer_query": "Diam's Vitaa Confessions nocturnes"
+      },
+      {
+        "title": "Fous ta cagoule",
+        "artist": "Fatal Bazooka",
+        "deezer_query": "Fatal Bazooka Fous ta cagoule"
+      },
+      {
+        "title": "Double Je",
+        "artist": "Christophe Willem",
+        "deezer_query": "Christophe Willem Double Je"
+      },
+      {
+        "title": "Toi + Moi",
+        "artist": "Gregoire",
+        "deezer_query": "Gregoire Toi + Moi"
+      },
+      {
+        "title": "Ca ira mon amour",
+        "artist": "Rod Janois",
+        "deezer_query": "Rod Janois Ca ira mon amour"
+      },
+      {
+        "title": "Le Droit a l'erreur",
+        "artist": "Amel Bent",
+        "deezer_query": "Amel Bent Le Droit a l'erreur"
+      },
+      {
+        "title": "Gabriel",
+        "artist": "Najoua Belyzel",
+        "deezer_query": "Najoua Belyzel Gabriel"
+      }
+    ],
+    "2006": [
+      {
+        "title": "La Boulette",
+        "artist": "Diam's",
+        "deezer_query": "Diam's La Boulette"
+      },
+      {
+        "title": "Confessions nocturnes",
+        "artist": "Diam's",
+        "deezer_query": "Diam's Confessions nocturnes"
+      },
+      {
+        "title": "Fous ta cagoule",
+        "artist": "Fatal Bazooka",
+        "deezer_query": "Fatal Bazooka Fous ta cagoule"
+      },
+      {
+        "title": "Double Je",
+        "artist": "Christophe Willem",
+        "deezer_query": "Christophe Willem Double Je"
+      },
+      {
+        "title": "Derniere Danse",
+        "artist": "Kyo",
+        "deezer_query": "Kyo Derniere Danse"
+      },
+      {
+        "title": "Le Chemin",
+        "artist": "Kyo",
+        "deezer_query": "Kyo Le Chemin"
+      },
+      {
+        "title": "Parle a ma main",
+        "artist": "Fatal Bazooka",
+        "deezer_query": "Fatal Bazooka Parle a ma main"
+      },
+      {
+        "title": "A fleur de toi",
+        "artist": "Vitaa",
+        "deezer_query": "Vitaa A fleur de toi"
+      },
+      {
+        "title": "Jeunes et cons",
+        "artist": "Saez",
+        "deezer_query": "Saez Jeunes et cons"
+      },
+      {
+        "title": "On s'attache",
+        "artist": "Christophe Mae",
+        "deezer_query": "Christophe Mae On s'attache"
+      }
+    ],
+    "2007": [
+      {
+        "title": "Double Je",
+        "artist": "Christophe Willem",
+        "deezer_query": "Christophe Willem Double Je"
+      },
+      {
+        "title": "Parle a ma main",
+        "artist": "Fatal Bazooka",
+        "deezer_query": "Fatal Bazooka Parle a ma main"
+      },
+      {
+        "title": "On s'attache",
+        "artist": "Christophe Mae",
+        "deezer_query": "Christophe Mae On s'attache"
+      },
+      {
+        "title": "Relax Take It Easy",
+        "artist": "Mika",
+        "deezer_query": "Mika Relax Take It Easy"
+      },
+      {
+        "title": "Grace Kelly",
+        "artist": "Mika",
+        "deezer_query": "Mika Grace Kelly"
+      },
+      {
+        "title": "Toi + Moi",
+        "artist": "Gregoire",
+        "deezer_query": "Gregoire Toi + Moi"
+      },
+      {
+        "title": "C'est beau la bourgeoisie",
+        "artist": "Discobitch",
+        "deezer_query": "Discobitch C'est beau la bourgeoisie"
+      },
+      {
+        "title": "Ca m'enerve",
+        "artist": "Helmut Fritz",
+        "deezer_query": "Helmut Fritz Ca m'enerve"
+      },
+      {
+        "title": "Alors on danse",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Alors on danse"
+      },
+      {
+        "title": "Je veux",
+        "artist": "Zaz",
+        "deezer_query": "Zaz Je veux"
+      }
+    ],
+    "2008": [
+      {
+        "title": "Toi + Moi",
+        "artist": "Gregoire",
+        "deezer_query": "Gregoire Toi + Moi"
+      },
+      {
+        "title": "C'est beau la bourgeoisie",
+        "artist": "Discobitch",
+        "deezer_query": "Discobitch C'est beau la bourgeoisie"
+      },
+      {
+        "title": "Ca m'enerve",
+        "artist": "Helmut Fritz",
+        "deezer_query": "Helmut Fritz Ca m'enerve"
+      },
+      {
+        "title": "Belle demoiselle",
+        "artist": "Christophe Mae",
+        "deezer_query": "Christophe Mae Belle demoiselle"
+      },
+      {
+        "title": "Alors on danse",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Alors on danse"
+      },
+      {
+        "title": "Je veux",
+        "artist": "Zaz",
+        "deezer_query": "Zaz Je veux"
+      },
+      {
+        "title": "Desole",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Desole"
+      },
+      {
+        "title": "Sapés comme jamais",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Sapés comme jamais"
+      },
+      {
+        "title": "Elle me dit",
+        "artist": "Mika",
+        "deezer_query": "Mika Elle me dit"
+      },
+      {
+        "title": "Formidable",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Formidable"
+      }
+    ],
+    "2009": [
+      {
+        "title": "Alors on danse",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Alors on danse"
+      },
+      {
+        "title": "Ca m'enerve",
+        "artist": "Helmut Fritz",
+        "deezer_query": "Helmut Fritz Ca m'enerve"
+      },
+      {
+        "title": "Je veux",
+        "artist": "Zaz",
+        "deezer_query": "Zaz Je veux"
+      },
+      {
+        "title": "Desole",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Desole"
+      },
+      {
+        "title": "Wati by Night",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Wati by Night"
+      },
+      {
+        "title": "Elle me dit",
+        "artist": "Mika",
+        "deezer_query": "Mika Elle me dit"
+      },
+      {
+        "title": "Formidable",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Formidable"
+      },
+      {
+        "title": "Papaoutai",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Papaoutai"
+      },
+      {
+        "title": "Bella",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Bella"
+      },
+      {
+        "title": "Derniere Danse",
+        "artist": "Indila",
+        "deezer_query": "Indila Derniere Danse"
+      }
+    ],
+    "2010": [
+      {
+        "title": "Je veux",
+        "artist": "Zaz",
+        "deezer_query": "Zaz Je veux"
+      },
+      {
+        "title": "Desole",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Desole"
+      },
+      {
+        "title": "Wati by Night",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Wati by Night"
+      },
+      {
+        "title": "Avant qu'elle parte",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Avant qu'elle parte"
+      },
+      {
+        "title": "Elle me dit",
+        "artist": "Mika",
+        "deezer_query": "Mika Elle me dit"
+      },
+      {
+        "title": "La Seine",
+        "artist": "Vanessa Paradis M",
+        "deezer_query": "Vanessa Paradis M La Seine"
+      },
+      {
+        "title": "J'me tire",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims J'me tire"
+      },
+      {
+        "title": "Papaoutai",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Papaoutai"
+      },
+      {
+        "title": "Formidable",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Formidable"
+      },
+      {
+        "title": "Derniere Danse",
+        "artist": "Indila",
+        "deezer_query": "Indila Derniere Danse"
+      }
+    ],
+    "2011": [
+      {
+        "title": "Elle me dit",
+        "artist": "Mika",
+        "deezer_query": "Mika Elle me dit"
+      },
+      {
+        "title": "Avant qu'elle parte",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Avant qu'elle parte"
+      },
+      {
+        "title": "La Seine",
+        "artist": "M Vanessa Paradis",
+        "deezer_query": "M Vanessa Paradis La Seine"
+      },
+      {
+        "title": "Le Sens de la vie",
+        "artist": "Tal",
+        "deezer_query": "Tal Le Sens de la vie"
+      },
+      {
+        "title": "J'me tire",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims J'me tire"
+      },
+      {
+        "title": "Bella",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Bella"
+      },
+      {
+        "title": "Papaoutai",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Papaoutai"
+      },
+      {
+        "title": "Formidable",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Formidable"
+      },
+      {
+        "title": "Derniere Danse",
+        "artist": "Indila",
+        "deezer_query": "Indila Derniere Danse"
+      },
+      {
+        "title": "Andalouse",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Andalouse"
+      }
+    ],
+    "2012": [
+      {
+        "title": "Avant qu'elle parte",
+        "artist": "Sexion d'Assaut",
+        "deezer_query": "Sexion d'Assaut Avant qu'elle parte"
+      },
+      {
+        "title": "Le Sens de la vie",
+        "artist": "Tal",
+        "deezer_query": "Tal Le Sens de la vie"
+      },
+      {
+        "title": "J'me tire",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims J'me tire"
+      },
+      {
+        "title": "Bella",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Bella"
+      },
+      {
+        "title": "Papaoutai",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Papaoutai"
+      },
+      {
+        "title": "Formidable",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Formidable"
+      },
+      {
+        "title": "Tous les memes",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Tous les memes"
+      },
+      {
+        "title": "Derniere Danse",
+        "artist": "Indila",
+        "deezer_query": "Indila Derniere Danse"
+      },
+      {
+        "title": "Andalouse",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Andalouse"
+      },
+      {
+        "title": "Color Gitano",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Color Gitano"
+      }
+    ],
+    "2013": [
+      {
+        "title": "Papaoutai",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Papaoutai"
+      },
+      {
+        "title": "Formidable",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Formidable"
+      },
+      {
+        "title": "J'me tire",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims J'me tire"
+      },
+      {
+        "title": "Bella",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Bella"
+      },
+      {
+        "title": "Derniere Danse",
+        "artist": "Indila",
+        "deezer_query": "Indila Derniere Danse"
+      },
+      {
+        "title": "Tous les memes",
+        "artist": "Stromae",
+        "deezer_query": "Stromae Tous les memes"
+      },
+      {
+        "title": "Color Gitano",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Color Gitano"
+      },
+      {
+        "title": "Andalouse",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Andalouse"
+      },
+      {
+        "title": "Avenir",
+        "artist": "Louane",
+        "deezer_query": "Louane Avenir"
+      },
+      {
+        "title": "Jour 1",
+        "artist": "Louane",
+        "deezer_query": "Louane Jour 1"
+      }
+    ],
+    "2014": [
+      {
+        "title": "Derniere Danse",
+        "artist": "Indila",
+        "deezer_query": "Indila Derniere Danse"
+      },
+      {
+        "title": "Andalouse",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Andalouse"
+      },
+      {
+        "title": "Color Gitano",
+        "artist": "Kendji Girac",
+        "deezer_query": "Kendji Girac Color Gitano"
+      },
+      {
+        "title": "Avenir",
+        "artist": "Louane",
+        "deezer_query": "Louane Avenir"
+      },
+      {
+        "title": "Jour 1",
+        "artist": "Louane",
+        "deezer_query": "Louane Jour 1"
+      },
+      {
+        "title": "Sapes comme jamais",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Sapes comme jamais"
+      },
+      {
+        "title": "Est-ce que tu m'aimes",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Est-ce que tu m'aimes"
+      },
+      {
+        "title": "Christine",
+        "artist": "Christine and the Queens",
+        "deezer_query": "Christine and the Queens Christine"
+      },
+      {
+        "title": "On dirait",
+        "artist": "Amir",
+        "deezer_query": "Amir On dirait"
+      },
+      {
+        "title": "J'ai cherche",
+        "artist": "Amir",
+        "deezer_query": "Amir J'ai cherche"
+      }
+    ],
+    "2015": [
+      {
+        "title": "Sapes comme jamais",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Sapes comme jamais"
+      },
+      {
+        "title": "Est-ce que tu m'aimes",
+        "artist": "Maitre Gims",
+        "deezer_query": "Maitre Gims Est-ce que tu m'aimes"
+      },
+      {
+        "title": "Avenir",
+        "artist": "Louane",
+        "deezer_query": "Louane Avenir"
+      },
+      {
+        "title": "J'ai cherche",
+        "artist": "Amir",
+        "deezer_query": "Amir J'ai cherche"
+      },
+      {
+        "title": "Je m'en vais",
+        "artist": "Vianney",
+        "deezer_query": "Vianney Je m'en vais"
+      },
+      {
+        "title": "Basique",
+        "artist": "Orelsan",
+        "deezer_query": "Orelsan Basique"
+      },
+      {
+        "title": "Chocolat",
+        "artist": "Lartiste",
+        "deezer_query": "Lartiste Chocolat"
+      },
+      {
+        "title": "Bande organisee",
+        "artist": "13 Organise",
+        "deezer_query": "13 Organise Bande organisee"
+      },
+      {
+        "title": "Ramenez la coupe a la maison",
+        "artist": "Vegedream",
+        "deezer_query": "Vegedream Ramenez la coupe a la maison"
+      },
+      {
+        "title": "Tout oublier",
+        "artist": "Angele",
+        "deezer_query": "Angele Tout oublier"
+      }
+    ],
+    "2016": [
+      {
+        "title": "J'ai cherche",
+        "artist": "Amir",
+        "deezer_query": "Amir J'ai cherche"
+      },
+      {
+        "title": "Je m'en vais",
+        "artist": "Vianney",
+        "deezer_query": "Vianney Je m'en vais"
+      },
+      {
+        "title": "Chocolat",
+        "artist": "Lartiste",
+        "deezer_query": "Lartiste Chocolat"
+      },
+      {
+        "title": "Dommage",
+        "artist": "Bigflo et Oli",
+        "deezer_query": "Bigflo et Oli Dommage"
+      },
+      {
+        "title": "Basique",
+        "artist": "Orelsan",
+        "deezer_query": "Orelsan Basique"
+      },
+      {
+        "title": "Djadja",
+        "artist": "Aya Nakamura",
+        "deezer_query": "Aya Nakamura Djadja"
+      },
+      {
+        "title": "Ramenez la coupe a la maison",
+        "artist": "Vegedream",
+        "deezer_query": "Vegedream Ramenez la coupe a la maison"
+      },
+      {
+        "title": "Tout oublier",
+        "artist": "Angele",
+        "deezer_query": "Angele Tout oublier"
+      },
+      {
+        "title": "Balance ton quoi",
+        "artist": "Angele",
+        "deezer_query": "Angele Balance ton quoi"
+      },
+      {
+        "title": "La Meme",
+        "artist": "Maitre Gims Vianney",
+        "deezer_query": "Maitre Gims Vianney La Meme"
+      }
+    ],
+    "2017": [
+      {
+        "title": "Dommage",
+        "artist": "Bigflo et Oli",
+        "deezer_query": "Bigflo et Oli Dommage"
+      },
+      {
+        "title": "Basique",
+        "artist": "Orelsan",
+        "deezer_query": "Orelsan Basique"
+      },
+      {
+        "title": "Chocolat",
+        "artist": "Lartiste",
+        "deezer_query": "Lartiste Chocolat"
+      },
+      {
+        "title": "La Meme",
+        "artist": "Maitre Gims Vianney",
+        "deezer_query": "Maitre Gims Vianney La Meme"
+      },
+      {
+        "title": "Djadja",
+        "artist": "Aya Nakamura",
+        "deezer_query": "Aya Nakamura Djadja"
+      },
+      {
+        "title": "Ramenez la coupe a la maison",
+        "artist": "Vegedream",
+        "deezer_query": "Vegedream Ramenez la coupe a la maison"
+      },
+      {
+        "title": "Tout oublier",
+        "artist": "Angele",
+        "deezer_query": "Angele Tout oublier"
+      },
+      {
+        "title": "Balance ton quoi",
+        "artist": "Angele",
+        "deezer_query": "Angele Balance ton quoi"
+      },
+      {
+        "title": "Au DD",
+        "artist": "PNL",
+        "deezer_query": "PNL Au DD"
+      },
+      {
+        "title": "Bella Ciao",
+        "artist": "Naestro Maitre Gims",
+        "deezer_query": "Naestro Maitre Gims Bella Ciao"
+      }
+    ],
+    "2018": [
+      {
+        "title": "Ramenez la coupe a la maison",
+        "artist": "Vegedream",
+        "deezer_query": "Vegedream Ramenez la coupe a la maison"
+      },
+      {
+        "title": "Djadja",
+        "artist": "Aya Nakamura",
+        "deezer_query": "Aya Nakamura Djadja"
+      },
+      {
+        "title": "Tout oublier",
+        "artist": "Angele",
+        "deezer_query": "Angele Tout oublier"
+      },
+      {
+        "title": "Balance ton quoi",
+        "artist": "Angele",
+        "deezer_query": "Angele Balance ton quoi"
+      },
+      {
+        "title": "La Meme",
+        "artist": "Maitre Gims Vianney",
+        "deezer_query": "Maitre Gims Vianney La Meme"
+      },
+      {
+        "title": "Copines",
+        "artist": "Aya Nakamura",
+        "deezer_query": "Aya Nakamura Copines"
+      },
+      {
+        "title": "Bella Ciao",
+        "artist": "Naestro",
+        "deezer_query": "Naestro Bella Ciao"
+      },
+      {
+        "title": "Au DD",
+        "artist": "PNL",
+        "deezer_query": "PNL Au DD"
+      },
+      {
+        "title": "Pookie",
+        "artist": "Aya Nakamura",
+        "deezer_query": "Aya Nakamura Pookie"
+      },
+      {
+        "title": "La Grenade",
+        "artist": "Clara Luciani",
+        "deezer_query": "Clara Luciani La Grenade"
+      }
+    ],
+    "2019": [
+      {
+        "title": "Au DD",
+        "artist": "PNL",
+        "deezer_query": "PNL Au DD"
+      },
+      {
+        "title": "Pookie",
+        "artist": "Aya Nakamura",
+        "deezer_query": "Aya Nakamura Pookie"
+      },
+      {
+        "title": "Balance ton quoi",
+        "artist": "Angele",
+        "deezer_query": "Angele Balance ton quoi"
+      },
+      {
+        "title": "La Grenade",
+        "artist": "Clara Luciani",
+        "deezer_query": "Clara Luciani La Grenade"
+      },
+      {
+        "title": "Ca va ca vient",
+        "artist": "Vitaa Slimane",
+        "deezer_query": "Vitaa Slimane Ca va ca vient"
+      },
+      {
+        "title": "Avant toi",
+        "artist": "Vitaa Slimane",
+        "deezer_query": "Vitaa Slimane Avant toi"
+      },
+      {
+        "title": "Ne reviens pas",
+        "artist": "Gradur Heuss",
+        "deezer_query": "Gradur Heuss Ne reviens pas"
+      },
+      {
+        "title": "Bande organisee",
+        "artist": "13 Organise",
+        "deezer_query": "13 Organise Bande organisee"
+      },
+      {
+        "title": "Et bam",
+        "artist": "Mentissa",
+        "deezer_query": "Mentissa Et bam"
+      },
+      {
+        "title": "Le Dernier Jour du disco",
+        "artist": "Juliette Armanet",
+        "deezer_query": "Juliette Armanet Le Dernier Jour du disco"
+      }
+    ]
+  }
+}

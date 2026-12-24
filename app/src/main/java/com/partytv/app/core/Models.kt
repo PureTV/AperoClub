@@ -108,7 +108,10 @@ data class ClientMessage(
     val showRulesOnStart: Boolean? = null,
     val rulesNavAction: String? = null,
     val rulesPageIndex: Int? = null,
-    val rulesGameId: String? = null
+    val rulesGameId: String? = null,
+    val maDecade: Int? = null,
+    val maClipSeconds: Int? = null,
+    val maTrackIndex: Int? = null
 )
 
 @Serializable
@@ -157,6 +160,8 @@ data class LobbyStatePayload(
     val bancalAttacks: Boolean = true,
     val bancalRounds: Int = 3,
     val showRulesOnStart: Boolean = true,
+    val maDecade: Int = 1980,
+    val maClipSeconds: Int = 20,
     val updateStatus: String = "IDLE",
     val updateCurrentVersion: String = "",
     val updateRemoteVersion: String? = null,

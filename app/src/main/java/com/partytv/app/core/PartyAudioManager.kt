@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 class PartyAudioManager(private val context: Context) : BlindTestAudioPort {
     enum class MusicMode {
         LOBBY, DRUNKOPOLY, SOIF_DE_POUVOIR, BLINDTEST,
-        CASSE_ROYAL, UNDERCOVER, SOLO, POKER, SANS_GENE, PICASSO, DIX_CORD, BANCAL
+        CASSE_ROYAL, UNDERCOVER, SOLO, POKER, SANS_GENE, PICASSO, DIX_CORD, BANCAL, MIEUX_AVANT
     }
 
     private val audioScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -161,7 +161,7 @@ class PartyAudioManager(private val context: Context) : BlindTestAudioPort {
             MusicMode.LOBBY -> playLobbyBgm()
             MusicMode.DRUNKOPOLY -> playTrackAt(currentTrackIndex)
             MusicMode.SOIF_DE_POUVOIR -> playSoifLoungeBgm()
-            MusicMode.BLINDTEST -> stopBgmOnly()
+            MusicMode.BLINDTEST, MusicMode.MIEUX_AVANT -> stopBgmOnly()
             else -> Unit
         }
     }

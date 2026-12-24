@@ -93,8 +93,61 @@ object GameRulesCatalog {
             "picasso" -> buildPicasso(cfg)
             "dix_cord" -> buildDixCord(cfg)
             "bancal" -> buildBancal(cfg)
+            "mieux_avant" -> buildMieuxAvant(cfg)
             else -> null
         }
+    }
+
+    private fun buildMieuxAvant(cfg: RulesConfigSnapshot): RulesBundlePayload {
+        val page1 = RulesPagePayload(
+            pageTitle = "LE CONCEPT",
+            kicker = "RÈGLES • PAGE 1/3",
+            headline = "10 HITS PAR ANNÉE, 1 SEUL SURVIT\u00A0!",
+            summary = "Traversez les 10 années d'une décennie mythique de la variété française. À chaque année, 10 grands hits défilent : un seul sera sauvé de l'oubli par vos votes.",
+            steps = listOf(
+                RulesStepItem("ÉTAPE 1", "Choisissez une décennie", "Des années 60 aux années 2010 : 600 hits cultes prêts à être réécoutés.", "#F3D27A"),
+                RulesStepItem("ÉTAPE 2", "10 titres par année", "Chaque morceau passe en extrait sur la TV avec sa vraie pochette d'album.", "#38BDF8")
+            ),
+            assets = listOf(
+                RulesVisualAsset("tv/tex/cover_mieux_avant.jpg", "600 HITS CULTES", "1960 – 2019", "#F3D27A", "wide_art")
+            ),
+            footerTip = "Astuce : Le vote est ouvert sur votre téléphone dès le 1er morceau !"
+        )
+        val page2 = RulesPagePayload(
+            pageTitle = "ÉCOUTE & VOTE",
+            kicker = "RÈGLES • PAGE 2/3",
+            headline = "ÉCOUTEZ, SKIPPEZ SI VOUS VOULEZ, VOTEZ\u00A0!",
+            summary = "Chaque extrait dure 20 secondes par défaut. L'hôte peut passer un titre à tout moment avec le bouton Passer.",
+            steps = listOf(
+                RulesStepItem("VOTE DIRECT", "Sélectionnez votre favori", "Touchez un titre sur votre téléphone puis validez votre vote dès que vous êtes sûr.", "#16A34A"),
+                RulesStepItem("CONSENSUS", "+100 pts par accord", "Si le morceau que vous avez voté est sauvé par la majorité, vous gagnez +100 pts (+25 pts par série).", "#F59E0B")
+            ),
+            assets = listOf(
+                RulesVisualAsset("tv/tex/mieux_avant_turntable.jpg", "PLATINE VINYLE", "Vote en direct", "#38BDF8", "square_art")
+            ),
+            footerTip = "Une fois les extraits passés, dès que tout le monde a validé, place à la révélation !"
+        )
+        val page3 = RulesPagePayload(
+            pageTitle = "GRANDE FINALE",
+            kicker = "RÈGLES • PAGE 3/3",
+            headline = "ÉLISEZ LE TUBE ULTIME DE LA DÉCENNIE\u00A0!",
+            summary = "Une fois les 10 années terminées, les 10 hits sauvés s'affrontent lors d'un Super-Vote final pour désigner le Tube de la Décennie.",
+            steps = listOf(
+                RulesStepItem("SUPER-VOTE", "10 hits en finale", "Réécoutez si besoin et votez pour le morceau légendaire (+200 pts bonus si vous visez juste).", "#E11D48"),
+                RulesStepItem("PODIUM", "Playlist & Trophées", "Retrouvez votre playlist complète des 10 hits sauvés et le classement final.", "#D4AF37")
+            ),
+            assets = listOf(
+                RulesVisualAsset("tv/tex/mieux_avant_mystery_cover.jpg", "TUBE DE LA DÉCENNIE", "+200 pts bonus", "#E11D48", "square_art")
+            ),
+            footerTip = "Que le meilleur hit gagne !"
+        )
+        return RulesBundlePayload(
+            gameId = "mieux_avant",
+            gameTitle = "C'ÉTAIT MIEUX AVANT !",
+            accentHex = "#F3D27A",
+            themeStyle = "retro",
+            pages = listOf(page1, page2, page3)
+        )
     }
 
     private fun buildCasseRoyal(cfg: RulesConfigSnapshot): RulesBundlePayload {

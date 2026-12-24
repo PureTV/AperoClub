@@ -1,0 +1,50 @@
+<section id="screen-mieux-avant" class="screen ma-screen">
+  <div class="ma-header">
+    <div class="ma-player-pill">
+      <div id="ma-player-avatar" class="ma-avatar-ring"></div>
+      <span id="ma-player-name" class="ma-player-name">JOUEUR</span>
+    </div>
+    <div class="ma-title-badge">
+      <div class="ma-title-main">C'ÉTAIT MIEUX AVANT&nbsp;!</div>
+      <div id="ma-subtitle-decade" class="ma-title-sub">ANNÉES 80 • 1980</div>
+    </div>
+    <div class="ma-timer-box">
+      <div id="ma-timer-val" class="ma-timer-val">0:20</div>
+      <div id="ma-year-counter" class="ma-year-counter">ANNÉE 1 / 10</div>
+    </div>
+    <div class="ma-top-actions">
+      <button type="button" class="ma-icon-btn" data-rules-game="mieux_avant" aria-label="Règles">?</button>
+      <button id="btn-ma-back-salon" type="button" class="ma-salon-btn hidden">Salon</button>
+    </div>
+  </div>
+
+  <div class="ma-banner">
+    <div id="ma-banner-title" class="ma-banner-title">SAUVE TA CHANSON DE 1980 !</div>
+    <div id="ma-banner-sub" class="ma-banner-sub">Choisis le hit à sauver de l'oubli (1 seul choix)</div>
+  </div>
+
+  <div id="ma-host-bar" class="ma-host-bar hidden">
+    <button id="ma-btn-skip" class="ma-skip-btn" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z"/></svg>
+      <span id="ma-skip-label">Passer le titre</span>
+    </button>
+  </div>
+
+  <div id="ma-tracks-grid" class="ma-tracks-grid"></div>
+
+  <div id="ma-reveal-card" class="ma-reveal-card hidden"></div>
+  <div id="ma-gameover-card" class="ma-gameover-card hidden"></div>
+
+  <div id="ma-actions-bar" class="ma-actions-bar">
+    <button id="ma-btn-validate" class="ma-btn-validate" type="button" disabled>
+      VALIDER MON VOTE
+    </button>
+    <div id="ma-btn-confirmed" class="ma-btn-confirmed hidden">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="ma-confirmed-text">VOTE ENREGISTRÉ !</span>
+    </div>
+  </div>
+
+  <div id="ma-wait-status" class="ma-wait-status">Attente des votes (0/0 ont voté)...</div>
+  <div class="ma-footer-tip">Regarde la TV pour voir quel tube sera sauvé !</div>
+</section>

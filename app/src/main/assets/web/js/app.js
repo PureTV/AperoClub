@@ -47,6 +47,7 @@
     document.body.classList.toggle("picasso-full-mode", targetView === "PICASSO");
     document.body.classList.toggle("dixcord-full-mode", targetView === "DIX_CORD");
     document.body.classList.toggle("bancal-full-mode", targetView === "BANCAL");
+    document.body.classList.toggle("mieux-avant-full-mode", targetView === "MIEUX_AVANT");
     if (targetView !== "BANCAL") {
       window.BancalUI?.stop?.();
     }
@@ -125,6 +126,7 @@
       document.getElementById("btn-select-picasso")?.classList.toggle("selected", gid === "picasso");
       document.getElementById("btn-select-dix-cord")?.classList.toggle("selected", gid === "dix_cord");
       document.getElementById("btn-select-bancal")?.classList.toggle("selected", gid === "bancal");
+      document.getElementById("btn-select-mieux-avant")?.classList.toggle("selected", gid === "mieux_avant");
       const activeTile = document.querySelector(".mobile-game-tile.selected");
       if (activeTile && window._lastCenteredGameId !== gid) {
         window._lastCenteredGameId = gid;
@@ -180,6 +182,9 @@
     } else if (viewName === "BANCAL") {
       window.bindBancalControls?.();
       window.BancalUI?.update(state);
+    } else if (viewName === "MIEUX_AVANT") {
+      window.bindMieuxAvantControls?.();
+      window.MieuxAvantUI?.update(state);
     }
   }
 
@@ -258,6 +263,25 @@
       btnBc.dataset.bound = "1";
       btnBc.onclick = () => send({ type: "select_game", gameId: "bancal" });
     }
+    const btnMa = document.getElementById("btn-select-mieux-avant");
+    if (btnMa && !btnMa.dataset.bound) {
+      btnMa.dataset.bound = "1";
+      btnMa.onclick = () => send({ type: "select_game", gameId: "mieux_avant" });
+    }
+    [1960, 1970, 1980, 1990, 2000, 2010].forEach((dec) => {
+      const b = document.getElementById(`btn-ma-dec-${dec}`);
+      if (b && !b.dataset.bound) {
+        b.dataset.bound = "1";
+        b.onclick = () => send({ type: "mieux_avant_config", maDecade: dec });
+      }
+    });
+    [10, 15, 20].forEach((sec) => {
+      const b = document.getElementById(`btn-ma-sec-${sec}`);
+      if (b && !b.dataset.bound) {
+        b.dataset.bound = "1";
+        b.onclick = () => send({ type: "mieux_avant_config", maClipSeconds: sec });
+      }
+    });
     ["race30", "survival"].forEach((m) => {
       const b = document.getElementById(`btn-bc-mode-${m}`);
       if (b && !b.dataset.bound) {
@@ -568,6 +592,9 @@
 
   window.handleBancalState = function (state) {
     switchView("BANCAL", state);
+  };
+  window.handleMieuxAvantState = function (state) {
+    switchView("MIEUX_AVANT", state);
   };
 
   // Replay any state that arrived over WebSocket before js/app.js finished loading

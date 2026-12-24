@@ -103,7 +103,7 @@ fun LobbyScreen(
     val qrBitmap = remember(serverUrl) { QrCodeGenerator.generateQrBitmap(serverUrl, 512) }
     val shortHost = remember(serverUrl) { serverUrl.removePrefix("http://") }
     val maxPlayers = when (selectedGameId) {
-        "poker", "undercover", "blindtest", "sans_gene", "picasso" -> 12
+        "poker", "undercover", "blindtest", "sans_gene", "picasso", "mieux_avant" -> 12
         "dix_cord" -> 11
         "solo", "casse_royal", "bancal" -> 8
         else -> 6
@@ -226,6 +226,16 @@ fun LobbyScreen(
                 badges = listOf("2–8 JOUEURS", "PHYSIQUE TEMPS RÉEL", "ATTAQUES RAPIDES"),
                 tagline = "Bâtis ta tour en bric & broc jusqu'à 30 mètres et sabote tes rivaux sans tout faire tomber !"
             ),
+            LobbyGameItem(
+                id = "mieux_avant",
+                titleLeft = "C'ÉTAIT MIEUX ",
+                titleRight = "AVANT !",
+                tileTitle = "C'était Mieux Avant !",
+                coverRes = R.drawable.cover_mieux_avant,
+                backdropRes = R.drawable.backdrop_mieux_avant,
+                badges = listOf("2–12 JOUEURS", "600 HITS VARIÉTÉ FR", "1960–2019"),
+                tagline = "10 hits par année, 1 seul survit ! Écoutez, votez et élisez le tube ultime de la décennie."
+            ),
             LobbyGameItem(id = "soon_1", titleLeft = "", titleRight = "", tileTitle = "Prochainement", locked = true)
         )
     }
@@ -245,11 +255,12 @@ fun LobbyScreen(
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
-        if (activeGame.id == "sans_gene" || activeGame.id == "picasso" || activeGame.id == "dix_cord" || activeGame.id == "bancal") {
+        if (activeGame.id == "sans_gene" || activeGame.id == "picasso" || activeGame.id == "dix_cord" || activeGame.id == "bancal" || activeGame.id == "mieux_avant") {
             val bgRes = when (activeGame.id) {
                 "picasso" -> R.drawable.backdrop_picasso
                 "dix_cord" -> R.drawable.backdrop_dix_cord
                 "bancal" -> R.drawable.backdrop_bancal
+                "mieux_avant" -> R.drawable.backdrop_mieux_avant
                 else -> R.drawable.backdrop_sans_gene
             }
             Box(
