@@ -130,15 +130,19 @@
     let ru = 0.5 + dx * Math.cos(rad) - dy * Math.sin(rad);
     let rv = 0.5 + dx * Math.sin(rad) + dy * Math.cos(rad);
     if (isCard) {
-      if (ru < 0.15) ru = (rv > 0.85) ? 0.080 : 0.088;
-      else if (ru > 0.85) ru = (rv > 0.85) ? 0.920 : 0.912;
-      if (rv > 0.85) rv = 0.972;
-      else if (rv < 0.15) rv = 0.105;
+      const inMidU = ru >= 0.15 && ru <= 0.85;
+      const inMidV = rv >= 0.15 && rv <= 0.85;
+      if (ru < 0.15) ru = inMidV ? 0.110 : ((rv > 0.85) ? 0.080 : 0.095);
+      else if (ru > 0.85) ru = inMidV ? 0.890 : ((rv > 0.85) ? 0.920 : 0.905);
+      if (rv > 0.85) rv = inMidU ? 0.888 : 0.945;
+      else if (rv < 0.15) rv = 0.114;
     } else {
-      if (ru < 0.15) ru = 0.085;
-      else if (ru > 0.85) ru = 0.915;
-      if (rv < 0.15) rv = 0.095;
-      else if (rv > 0.85) rv = 0.955;
+      const inMidU = ru >= 0.15 && ru <= 0.85;
+      const inMidV = rv >= 0.15 && rv <= 0.85;
+      if (ru < 0.15) ru = inMidV ? 0.106 : 0.088;
+      else if (ru > 0.85) ru = inMidV ? 0.894 : 0.912;
+      if (rv < 0.15) rv = 0.106;
+      else if (rv > 0.85) rv = inMidU ? 0.888 : 0.945;
     }
     return isCard ? CARDINAL_PROJECT(ru, rv) : DIAG_PROJECT(ru, rv);
   }

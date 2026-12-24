@@ -118,8 +118,8 @@ html, body {
 
 .board-pawn {
   position: absolute;
-  width: 28px;
-  height: 35px;
+  width: 24px;
+  height: 30px;
   transform: translate(-50%, -90%);
   transition: left 0.14s linear, top 0.14s linear;
 }
@@ -128,8 +128,8 @@ html, body {
   position: absolute;
   left: 50%;
   bottom: 4%;
-  width: 25px;
-  height: 8px;
+  width: 22px;
+  height: 7px;
   border-radius: 50%;
   transform: translateX(-38%) skewX(-18deg);
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.44) 56%, transparent 86%);
@@ -139,12 +139,12 @@ html, body {
 }
 
 .board-pawn.active {
-  width: 32px;
-  height: 40px;
+  width: 28px;
+  height: 35px;
 }
 .board-pawn.active .pawn-ground-shadow {
-  width: 28px;
-  height: 9px;
+  width: 25px;
+  height: 8px;
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.48) 58%, transparent 86%);
 }
 .board-pawn.hopping .pawn-ground-shadow {

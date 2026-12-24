@@ -184,3 +184,17 @@ Ces points ont été **laissés intacts** conformément à la consigne de ne pas
 - **Undercover mobile (`rules.css`, `app.js`) :** bouton d'aide `?` restylé dans la palette or/sépia (`.rules-theme-uc`) et accord féminin sur `(Éliminée)` dans la liste d'indices.
 - **Casse Royal (`casse.js`, `casse_card_*.jpg`, `CasseRoyalTvScreen.kt`) :** optimisation des 3 textures de cartes `832×1248` (~900 Ko) en `512×768` (~125 Ko), préchargement en mémoire des cartes et avatars dans `casse.js` pour éviter tout écran vide en phase d'observation, et grille TV `2×2` équilibrée à 4 joueurs en fin de partie.
 - **Poker Royale (`app.js`, `PokerEngine.kt`), Blind Test (`BlindTestTvScreen.kt`, `blindtest.js`) & Feux d'artifice (`PartyFireworksOverlay.kt`) :** formatage uniforme des milliers (`1 050`, `4 000`), libellé `Vainqueur !` à l'abattage, accords `Championne de la table` / `Éliminée`, rangs ex-æquo `#2 / #2` cohérents sur Blind Test, et graine de feux d'artifice renouvelée par écran de victoire.
+
+---
+
+## H. Optimisation APK Fire TV Stick Lite (`AFTSS`, `v0.1.6`) & Durcissement OTA (`PRET` 6/6)
+
+> **Statut final (`v0.1.6`, `versionCode = 16`) :** APK release réduit de **338,87 Mo** à **132,00 Mo (`132 006 122` octets, `-61 %`)** afin d'éviter `INSTALL_FAILED_INSUFFICIENT_STORAGE` sur les Fire TV Stick `AFTSS` à partition `/data` restreinte (`4,9 Go`). Installé par-dessus l'existant (`adb install -r`) sur Fire TV Stick `192.168.1.10:5555` (`AFTSS`, SDK 28), vérifié sur les 14 captures TV & mobile (`0` erreur console/HTTP, `scrollW = 390`), et validé **6/6 `PRET`** en Passe 3 par l'auditeur QA visuel (`Model: "pro"`).
+
+### Correctifs appliqués
+- **Allègement des ressources (`assets/` & `res/drawable*`, ~197,7 Mo économisés avant compression APK) :** rééchantillonnage + quantification PNG avec préservation alpha des billets géants (`soif_de_pouvoir/billets/*.png`), icônes (`couronne.png`, `etoile.png`), sprites (`cards_kit/sprites/*.png`) et logos découpés (`logo_*_cutout.png`) ; compression JPEG propre des grandes textures (`tex/`, `drawable-nodpi`) ; réencodage MP3 `96 kbps` des pistes longues.
+- **Durcissement OTA (`UpdateManager.kt`) & Signature (`app/build.gradle.kts`) :** contrôle préalable d'espace libre via `StatFs` (`2 × APK + 120 Mo`), vérification stricte du total d'octets téléchargés, contrôle d'intégrité `PackageManager.getPackageArchiveInfo` avant d'ouvrir l'installeur Android, fallback `ACTION_APPLICATION_DETAILS_SETTINGS`, passage à `versionCode = 16` / `versionName = "0.1.6"` avec `enableV1Signing = true` & `enableV2Signing = true`.
+- **Finitions visuelles issues du QA Gate v0.1.6 :**
+  - `PokerTvScreen.kt` : dégagement du bandeau `POT TOTAL` / pile de jetons et placement des mises diagonales hors du cadre des 5 cartes communes.
+  - `app.js` / `style.css` (`Soif de Pouvoir` mobile) : remplacement du dé éclair jaune SVG/CSS par les vrais rendus 3D `/tv/soif_de_pouvoir/dice/*.webp` utilisés sur la TV.
+  - `soif_de_pouvoir.js` / `soif_de_pouvoir.css` & `DrunkopolyTvScreen.kt` : ancrage des pions *Soif* sur le rebord intérieur des cases pour préserver la lecture des noms de rues, et regroupement compact de la grappe de 6 pions sur `DÉPART` (*Drunkopoly*) afin d'éviter tout débordement sur `Boire 1 coup`.

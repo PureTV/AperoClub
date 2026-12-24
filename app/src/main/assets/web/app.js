@@ -2602,25 +2602,17 @@ function handleSoifState(state) {
   }
 
   function renderMiniDieSvg(val, isRed) {
-    const pipPos = {
-      1: [[14, 14]],
-      2: [[8.5, 8.5], [19.5, 19.5]],
-      3: [[8, 8], [14, 14], [20, 20]],
-      4: [[8.5, 8.5], [19.5, 8.5], [8.5, 19.5], [19.5, 19.5]],
-      5: [[8.5, 8.5], [19.5, 8.5], [14, 14], [8.5, 19.5], [19.5, 19.5]],
-      6: [[8.5, 7.5], [19.5, 7.5], [8.5, 14], [19.5, 14], [8.5, 20.5], [19.5, 20.5]]
-    };
-    const fillPip = isRed ? "#fffbeb" : "#0f172a";
-    if (isRed && (val === "ECLAIR" || val === "BUS")) {
-      const glyph = val === "ECLAIR"
-        ? `<path d="M15 4L8 15h5.5l-1 9L20 13h-5.5L15 4z" fill="#fde047"/>`
-        : `<rect x="6" y="8" width="16" height="11" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 14h16" stroke="#fff" stroke-width="1.6"/><circle cx="10" cy="20.5" r="1.4" fill="#fff"/><circle cx="18" cy="20.5" r="1.4" fill="#fff"/>`;
-      return `<span class="soif-svg-die red"><svg width="26" height="26" viewBox="0 0 28 28">${glyph}</svg></span>`;
+    let imgSrc = "";
+    let altTxt = String(val || "1");
+    if (isRed) {
+      const upper = String(val || "1").toUpperCase();
+      const key = upper === "ECLAIR" ? "eclair" : (upper === "BUS" ? "bus" : String(Math.max(1, Math.min(3, parseInt(val, 10) || 1))));
+      imgSrc = `/tv/soif_de_pouvoir/dice/speed_${key}.webp`;
+    } else {
+      const n = Math.max(1, Math.min(6, parseInt(val, 10) || 1));
+      imgSrc = `/tv/soif_de_pouvoir/dice/white_${n}.webp`;
     }
-    const n = parseInt(val, 10) || 1;
-    const pips = (pipPos[Math.max(1, Math.min(6, n))] || pipPos[1])
-      .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="2.15" fill="${fillPip}"/>`).join("");
-    return `<span class="soif-svg-die${isRed ? " red" : ""}"><svg width="26" height="26" viewBox="0 0 28 28">${pips}</svg></span>`;
+    return `<span class="soif-svg-die${isRed ? " red" : ""}"><img src="${imgSrc}" alt="${altTxt}" /></span>`;
   }
 
   const dicePill = document.getElementById("soif-dice-pill");

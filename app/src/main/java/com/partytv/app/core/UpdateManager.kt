@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.StatFs
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.FileProvider
@@ -306,6 +307,13 @@ class UpdateManager(
                 updatesDir.listFiles()?.forEach { file ->
                     if (file.extension == "apk") file.delete()
                 }
+                val expectedNeed = if (current.apkSizeBytes > 0L) (current.apkSizeBytes * 2L + 120_000_000L) else 450_000_000L
+                val availBytes = runCatching { StatFs(updatesDir.absolutePath).availableBytes }.getOrDefault(Long.MAX_VALUE)
+                if (availBytes < expectedNeed) {
+                    val availMb = availBytes / (1024L * 1024L)
+                    val needMb = expectedNeed / (1024L * 1024L)
+                    throw IllegalStateException("Espace insuffisant sur la TV ($availMb Mo libres, ~$needMb Mo requis). Vide le cache de quelques applis.")
+                }
                 val targetFile = File(updatesDir, "AperoClub-update.apk")
 
                 val conn = (URL(url).openConnection() as HttpURLConnection).apply {
@@ -350,6 +358,23 @@ class UpdateManager(
                 }
                 conn.disconnect()
 
+                if (totalBytes > 0 && downloaded < totalBytes) {
+                    targetFile.delete()
+                    throw IllegalStateException("Téléchargement incomplet (${downloaded / (1024 * 1024)} / ${totalBytes / (1024 * 1024)} Mo).")
+                }
+                if (!targetFile.exists() || targetFile.length() < 1_000_000L) {
+                    targetFile.delete()
+                    throw IllegalStateException("Fichier APK téléchargé invalide.")
+                }
+                @Suppress("DEPRECATION")
+                val pkgInfo = runCatching {
+                    context.packageManager.getPackageArchiveInfo(targetFile.absolutePath, 0)
+                }.getOrNull()
+                if (pkgInfo == null) {
+                    targetFile.delete()
+                    throw IllegalStateException("L'APK téléchargé est corrompu. Réessayez.")
+                }
+
                 downloadedApkFile = targetFile
                 withContext(Dispatchers.Main) {
                     launchInstallerOrRequestPermission(targetFile)
@@ -383,7 +408,14 @@ class UpdateManager(
             ).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            runCatching { context.startActivity(permIntent) }
+            val openedUnknown = runCatching { context.startActivity(permIntent) }.isSuccess
+            if (!openedUnknown) {
+                val fallbackIntent = Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:${context.packageName}")
+                ).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                runCatching { context.startActivity(fallbackIntent) }
+            }
             return
         }
 

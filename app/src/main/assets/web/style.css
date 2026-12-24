@@ -3102,20 +3102,26 @@ body.soif-full-mode #game-viewport {
   max-width: 100%;
 }
 .soif-svg-die {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
-  border: 1px solid #94a3b8;
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 0 #64748b, 0 5px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 #ffffff;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.soif-svg-die img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.72));
 }
 .soif-svg-die.red {
-  background: linear-gradient(155deg, #f87171 0%, #dc2626 55%, #991b1b 100%);
-  border-color: #fca5a5;
-  box-shadow: 0 3px 0 #7f1d1d, 0 5px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 .soif-mini-die {
   width: 24px;

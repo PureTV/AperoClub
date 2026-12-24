@@ -216,8 +216,10 @@ fun DrunkopolyTvScreen(state: DrunkopolyState) {
                                 val row = siblingIdx / 3
                                 val colsInRow = min(3, siblings.size - row * 3)
                                 val totalRows = (siblings.size + 2) / 3
-                                val ox = (col - (colsInRow - 1) / 2f) * 66f * camFitScale + (if (coord.id == 0) -14f * camFitScale else 0f)
-                                val oy = (row - (totalRows - 1) / 2f) * 44f * camFitScale + (if (coord.id == 0) -10f * camFitScale else -4f * camFitScale)
+                                val stepX = if (coord.id == 0) 44f else 56f
+                                val stepY = if (coord.id == 0) 36f else 42f
+                                val ox = (col - (colsInRow - 1) / 2f) * stepX * camFitScale + (if (coord.id == 0) 14f * camFitScale else 0f)
+                                val oy = (row - (totalRows - 1) / 2f) * stepY * camFitScale + (if (coord.id == 0) 4f * camFitScale else -4f * camFitScale)
                                 ox to oy
                             } else if (siblings.size >= 2) {
                                 // Alignement compact selon la tangente haute de la case (laisse le libellé lisible)

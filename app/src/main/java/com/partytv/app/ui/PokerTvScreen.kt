@@ -253,8 +253,8 @@ fun PokerTvScreen(state: PokerStatePayload?) {
                 val ryOuter = hPx * 0.374f
 
                 // Keep 34x48dp hole cards centered cleanly inside open blue felt (never touching leather rail, plaques, or board)
-                val rxCards = if (total <= 4) wPx * 0.214f else if (total <= 6) wPx * 0.224f else wPx * 0.234f
-                val ryCards = if (total <= 4) hPx * 0.178f else hPx * 0.178f
+                val rxCards = if (total <= 4) wPx * 0.228f else if (total <= 6) wPx * 0.244f else wPx * 0.250f
+                val ryCards = if (total <= 4) hPx * 0.178f else hPx * 0.176f
 
                 val compact = total >= 7
                 val safeEdgePx = with(density) { 28.dp.toPx() }.roundToInt()
@@ -302,26 +302,31 @@ fun PokerTvScreen(state: PokerStatePayload?) {
                         )
                     }
 
-                    // Active round Bet Chips & Dealer Button anchored cleanly on felt
+                    // Active round Bet Chips & Dealer Button anchored cleanly on open felt without overlapping center pot/flop
                     if (!p.folded && (p.isDealer || (p.currentBet > 0 && !isShowdown))) {
                         val isTopOrBot = abs(cosA) < 0.35f
                         val isMidSide = !isTopOrBot && abs(sinA) < 0.35f
+                        val signX = if (cosA < 0f) -1f else 1f
                         val bx = when {
                             isTopOrBot -> cxCards + with(density) { 78.dp.toPx() }
                             isMidSide -> cxCards
-                            else -> wPx / 2f + cosA * (wPx * 0.145f)
+                            else -> wPx / 2f + signX * maxOf(abs(cosA) * (wPx * 0.202f), wPx * 0.178f)
                         }
                         val by = when {
                             isTopOrBot -> cyCards
                             isMidSide -> cyCards - with(density) { 46.dp.toPx() }
-                            else -> centerY + sinA * (ryCards * 0.76f)
+                            else -> {
+                                val vShift = with(density) { (if (sinA < 0f) -26.dp else 28.dp).toPx() }
+                                (cyCards + vShift).coerceIn(hPx * 0.315f, hPx * 0.635f)
+                            }
                         }
-                        val chipW = with(density) { 64.dp.toPx() }
-                        val chipH = with(density) { 46.dp.toPx() }
+                        val chipW = with(density) { 72.dp.toPx() }
+                        val chipH = with(density) { 28.dp.toPx() }
                         Box(
                             modifier = Modifier.offset {
                                 IntOffset((bx - chipW / 2f).roundToInt(), (by - chipH / 2f).roundToInt())
-                            }
+                            },
+                            contentAlignment = Alignment.Center
                         ) {
                             PokerBetAndDealerOnFelt(
                                 player = p,
@@ -336,7 +341,7 @@ fun PokerTvScreen(state: PokerStatePayload?) {
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .offset(y = (-4).dp),
+                    .offset(y = (-6).dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 if (isShowdown && state.winners.isNotEmpty()) {
@@ -398,7 +403,7 @@ fun PokerTvScreen(state: PokerStatePayload?) {
                         }
                     }
                 }
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(10.dp))
                 Row(
                     modifier = Modifier
                         .shadow(10.dp, RoundedCornerShape(12.dp))
@@ -529,7 +534,7 @@ fun PokerTvScreen(state: PokerStatePayload?) {
                             fontWeight = FontWeight.Black,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(Modifier.height(6.dp))
+                        Spacer(Modifier.height(10.dp))
                         Text(
                             text = "Reconnecte le téléphone ou appuie sur son profil depuis l'appareil\u00A0hôte.",
                             color = Color(0xFFDFD2BE),
@@ -780,15 +785,15 @@ private fun DynamicPotChipsRow(pot: Int) {
         chips.forEach { (asset, layers) ->
             val bmp = rememberAssetImage(asset, 64, 64)
             if (bmp != null) {
-                Box(modifier = Modifier.size(width = 22.dp, height = (18 + layers * 3).dp)) {
+                Box(modifier = Modifier.size(width = 20.dp, height = (16 + layers * 2).dp)) {
                     repeat(layers) { layer ->
                         Image(
                             bitmap = bmp,
                             contentDescription = null,
                             modifier = Modifier
-                                .size(22.dp)
+                                .size(20.dp)
                                 .align(Alignment.BottomCenter)
-                                .offset(y = (-3 * layer).dp)
+                                .offset(y = (-2 * layer).dp)
                                 .shadow(3.dp, CircleShape)
                                 .clip(CircleShape)
                         )
@@ -862,7 +867,7 @@ private fun PokerBetAndDealerOnFelt(player: PokerPlayerView, showBet: Boolean) {
         else -> 1
     }
 
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         if (showBet && betChipBmp != null) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
