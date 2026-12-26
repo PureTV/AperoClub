@@ -20,9 +20,14 @@ const AVATARS = [
   "avatar_7", "avatar_8", "avatar_9", "avatar_10", "avatar_11"
 ];
 
+const _selfieCache = {};
 function playerAvatarSrc(p) {
-  if (p.selfieBase64) return p.selfieBase64;
-  const id = p.avatar && p.avatar.startsWith("avatar_") ? p.avatar : "avatar_1";
+  if (p && p.selfieBase64) {
+    if (p.id) _selfieCache[p.id] = p.selfieBase64;
+    return p.selfieBase64;
+  }
+  if (p && p.id && _selfieCache[p.id]) return _selfieCache[p.id];
+  const id = p && p.avatar && p.avatar.startsWith("avatar_") ? p.avatar : "avatar_1";
   return `/tv/tex/${id}.jpg?v=5.8`;
 }
 
@@ -239,11 +244,23 @@ function initPickers() {
   };
 }
 
+let lastWsMsgAt = Date.now();
+let wsWatchdogStarted = false;
+
 function connectWs() {
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
   ws = new WebSocket(`${proto}//${location.host}/ws`);
+  if (!wsWatchdogStarted) {
+    wsWatchdogStarted = true;
+    setInterval(() => {
+      if (ws && ws.readyState === WebSocket.OPEN && Date.now() - lastWsMsgAt > 30000) {
+        try { ws.close(); } catch {}
+      }
+    }, 10000);
+  }
   ws.onopen = () => {
+    lastWsMsgAt = Date.now();
     if ($("conn-text")) $("conn-text").textContent = "Connecté";
     if ($("conn-badge")) $("conn-badge").classList.add("ok");
     if ($("be-conn-text")) $("be-conn-text").textContent = "Connecté";
@@ -270,7 +287,11 @@ function connectWs() {
     if ($("be-conn-badge")) $("be-conn-badge").classList.remove("ok");
     setTimeout(connectWs, 1000);
   };
+  ws.onerror = () => {
+    try { ws.close(); } catch {}
+  };
   ws.onmessage = (ev) => {
+    lastWsMsgAt = Date.now();
     const data = JSON.parse(ev.data);
     if (data.type === "lobby_state") (window.handleLobbyState || handleLobbyState)(data);
     if (data.type === "game_state") (window.handleGameState || handleGameState)(data);

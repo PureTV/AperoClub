@@ -29,7 +29,7 @@ class BlindTestEngine(
     internal var roundIntroDelayMs: Long = 2000L
     internal var roundRevealDelayMs: Long = 5000L
     internal var audioWaitTimeoutMs: Int = 4500
-    internal var roundTickMs: Long = 200L
+    internal var roundTickMs: Long = 500L
 
     private data class PlayerRuntime(
         var player: Player,
@@ -746,7 +746,7 @@ class BlindTestEngine(
                     name = pr.player.name,
                     colorHex = String.format("#%06X", 0xFFFFFF and pr.player.color.hex.toInt()),
                     avatar = pr.player.avatar,
-                    selfieBase64 = pr.player.selfieBase64,
+                    selfieBase64 = if (playerId == null || phase == BlindTestPhase.SETUP || phase == BlindTestPhase.REVEAL || phase == BlindTestPhase.GAME_OVER) pr.player.selfieBase64 else null,
                     isHost = pr.player.isHost,
                     isBot = pr.player.isBot,
                     score = pr.score,

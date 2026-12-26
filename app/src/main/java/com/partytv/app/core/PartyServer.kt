@@ -279,7 +279,11 @@ class PartyServer(private val context: Context) {
     fun start(port: Int = 8080) {
         if (server != null) return
         server = embeddedServer(CIO, port = port) {
-            install(WebSockets)
+            install(WebSockets) {
+                pingPeriodMillis = 15_000L
+                timeoutMillis = 45_000L
+                maxFrameSize = Long.MAX_VALUE
+            }
             routing {
                 get("/") {
                     serveAsset(call, "web/index.html", ContentType.Text.Html)
@@ -2218,14 +2222,20 @@ class PartyServer(private val context: Context) {
     private fun broadcastBlindTestState() {
         val tvState = blindTestEngine.getStateFor(null)
         _blindTestTvState.value = tvState
-        scope.launch {
-            val tvJson = json.encodeToString(tvState)
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(tvJson)) }
+        val tvJson = json.encodeToString(tvState)
+        tvObservers.forEach { observer ->
+            scope.launch {
+                kotlinx.coroutines.withTimeoutOrNull(2000L) {
+                    runCatching { observer.send(Frame.Text(tvJson)) }
+                }
             }
-            sessions.forEach { (pid, session) ->
-                val pJson = json.encodeToString(blindTestEngine.getStateFor(pid))
-                runCatching { session.send(Frame.Text(pJson)) }
+        }
+        sessions.forEach { (pid, session) ->
+            scope.launch {
+                kotlinx.coroutines.withTimeoutOrNull(2000L) {
+                    val pJson = json.encodeToString(blindTestEngine.getStateFor(pid))
+                    runCatching { session.send(Frame.Text(pJson)) }
+                }
             }
         }
     }

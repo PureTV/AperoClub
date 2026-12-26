@@ -152,6 +152,9 @@
       if (st.phase === "ROUND_INTRO" && lastRoundKey !== roundKey) {
         const ti = document.getElementById("bt-m-type-input");
         if (ti) ti.value = "";
+        lastQcmSignature = "";
+        const qg = document.getElementById("bt-m-qcm-grid");
+        if (qg) qg.innerHTML = "";
       }
       lastRoundKey = roundKey;
 
@@ -372,7 +375,7 @@
           const letters = ["A", "B", "C", "D"];
           const opts = st.qcmOptions || [];
           const sig = `${st.round}|${opts.map((o) => `${o.id}:${o.label}`).join("|")}`;
-          if (lastQcmSignature !== sig) {
+          if (lastQcmSignature !== sig || grid.children.length === 0) {
             lastQcmSignature = sig;
             grid.innerHTML = "";
             opts.forEach((opt, i) => {
