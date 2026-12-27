@@ -149,6 +149,46 @@
       });
       bindLobbyButtons();
       renderLobbyColorPicker(state);
+      const GAME_MAX_PLAYERS = {
+        drunkopoly: 6, soif_de_pouvoir: 6,
+        solo: 8, casse_royal: 8, bancal: 8,
+        dix_cord: 11,
+        poker: 12, undercover: 12, blindtest: 12, sans_gene: 12, picasso: 12, mieux_avant: 12
+      };
+      const connectedCount = (state.players || []).filter((p) => p.connected !== false).length;
+      const maxP = GAME_MAX_PLAYERS[gid] || 12;
+      const startBtn = document.getElementById("btn-start-drunkopoly");
+      let warnEl = document.getElementById("lobby-max-players-warn");
+      if (!warnEl && startBtn && startBtn.parentElement) {
+        warnEl = document.createElement("div");
+        warnEl.id = "lobby-max-players-warn";
+        warnEl.className = "hidden";
+        warnEl.style.cssText = "margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.16);color:#fde68a;font-size:12px;font-weight:700;text-align:center;";
+        startBtn.parentElement.insertAdjacentElement("afterend", warnEl);
+      }
+      if (connectedCount > maxP) {
+        if (startBtn) {
+          startBtn.disabled = true;
+          startBtn.textContent = "Trop de joueurs";
+        }
+        if (warnEl) {
+          warnEl.textContent = `Trop de joueurs connectés (${connectedCount} / ${maxP} max pour ce jeu) — choisis un autre jeu ou retire des joueurs.`;
+          warnEl.classList.remove("hidden");
+        }
+      } else {
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.textContent = "Lancer !";
+        }
+        if (warnEl) {
+          if (state.error) {
+            warnEl.textContent = state.error;
+            warnEl.classList.remove("hidden");
+          } else {
+            warnEl.classList.add("hidden");
+          }
+        }
+      }
     } else if (viewName === "SOLO") {
       window.bindSoloControls?.();
       window.SoloUI?.update(state);

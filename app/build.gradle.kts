@@ -15,8 +15,8 @@ android {
         applicationId = "com.partytv.app.v2"
         minSdk = 24
         targetSdk = 34
-        versionCode = 20
-        versionName = "0.1.10"
+        versionCode = 21
+        versionName = "0.1.11"
     }
 
     val keystorePropsFile = rootProject.file("keystore.properties")

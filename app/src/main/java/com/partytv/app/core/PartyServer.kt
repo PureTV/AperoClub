@@ -1243,9 +1243,19 @@ class PartyServer(private val context: Context) {
                                         }
                                     }
                                     "start_game" -> {
-                                        if (isHost(boundPlayerId ?: msg.playerId)) {
+                                        val hostId = boundPlayerId ?: msg.playerId
+                                        if (isHost(hostId)) {
                                             val targetGame = msg.gameId ?: _selectedGameId.value
-                                            if (_showRulesOnStart.value && targetGame != "poker" && hasEnoughPlayersFor(targetGame)) {
+                                            val activeCount = _players.value.count { it.connected }
+                                            val maxAllowed = maxPlayersFor(targetGame)
+                                            if (activeCount > maxAllowed) {
+                                                val err = "Trop de joueurs connectés ($activeCount / $maxAllowed max pour ce jeu). Choisis un autre jeu ou retire des joueurs."
+                                                hostId?.let { id ->
+                                                    scope.launch {
+                                                        sendToPlayer(id, json.encodeToString(buildLobbyPayload(id, err)))
+                                                    }
+                                                }
+                                            } else if (_showRulesOnStart.value && targetGame != "poker" && hasEnoughPlayersFor(targetGame)) {
                                                 openRulesOverlay(targetGame, pageIdx = 0, blockingStart = true)
                                             } else {
                                                 launchGameNow(targetGame)
@@ -1468,18 +1478,13 @@ class PartyServer(private val context: Context) {
                 }
                 return null
             }
-            val maxLobby = when (_selectedGameId.value) {
-                "poker", "undercover", "blindtest", "sans_gene", "picasso" -> 12
-                "dix_cord" -> 11
-                "solo", "casse_royal", "bancal" -> 8
-                else -> 6
-            }
-            if (current.size >= maxLobby) {
+            val maxLobbyCapacity = 16
+            if (current.size >= maxLobbyCapacity) {
                 runCatching {
                     session.send(
                         Frame.Text(
                             json.encodeToString(
-                                buildLobbyPayload(null, "Le salon est complet pour ce jeu ($maxLobby joueurs max).")
+                                buildLobbyPayload(null, "Le salon est complet ($maxLobbyCapacity joueurs max).")
                             )
                         )
                     )
@@ -1489,7 +1494,7 @@ class PartyServer(private val context: Context) {
             val usedColors = current.map { it.color }.toSet()
             val chosenColor = msg.color?.takeIf { it !in usedColors }
                 ?: PlayerColor.entries.firstOrNull { it !in usedColors }
-                ?: PlayerColor.RED
+                ?: PlayerColor.entries[current.size % PlayerColor.entries.size]
             val hasActiveHost = current.any { !it.isBot && it.connected && it.isHost }
             player = Player(
                 id = existingId ?: UUID.randomUUID().toString().take(8),
@@ -1619,13 +1624,7 @@ class PartyServer(private val context: Context) {
 
     private suspend fun addVirtualPlayer() {
         val current = _players.value.toMutableList()
-        val maxPlayers = when (_selectedGameId.value) {
-            "poker", "undercover", "blindtest", "sans_gene", "picasso", "mieux_avant" -> 12
-            "dix_cord" -> 11
-            "solo", "casse_royal", "bancal" -> 8
-            "drunkopoly" -> 6
-            else -> 6
-        }
+        val maxPlayers = maxPlayersFor(_selectedGameId.value)
         if (current.size >= maxPlayers) return
         val usedColors = current.map { it.color }.toSet()
         val color = PlayerColor.entries.firstOrNull { it !in usedColors } ?: PlayerColor.entries[current.size % PlayerColor.entries.size]
@@ -1937,6 +1936,31 @@ class PartyServer(private val context: Context) {
         )
     }
 
+    private fun maxPlayersFor(gameId: String): Int = when (gameId) {
+        "poker", "undercover", "blindtest", "sans_gene", "picasso", "mieux_avant" -> 12
+        "dix_cord" -> 11
+        "solo", "casse_royal", "bancal" -> 8
+        "drunkopoly", "soif_de_pouvoir" -> 6
+        else -> 12
+    }
+
+    private fun broadcastToAllSessions(tvJson: String, perPlayerJson: (String) -> String) {
+        tvObservers.forEach { observer ->
+            scope.launch {
+                kotlinx.coroutines.withTimeoutOrNull(2000L) {
+                    runCatching { observer.send(Frame.Text(tvJson)) }
+                }
+            }
+        }
+        sessions.forEach { (pid, session) ->
+            scope.launch {
+                kotlinx.coroutines.withTimeoutOrNull(2000L) {
+                    runCatching { session.send(Frame.Text(perPlayerJson(pid))) }
+                }
+            }
+        }
+    }
+
     private fun hasEnoughPlayersFor(gameId: String): Boolean {
         val connectedCount = _players.value.count { it.connected }
         return when (gameId) {
@@ -2035,6 +2059,14 @@ class PartyServer(private val context: Context) {
     }
 
     private suspend fun launchGameNow(targetGame: String) {
+        val activeCount = _players.value.count { it.connected }
+        val maxAllowed = maxPlayersFor(targetGame)
+        if (activeCount > maxAllowed) {
+            val hostId = _players.value.firstOrNull { !it.isBot && it.isHost }?.id
+            val err = "Trop de joueurs connectés ($activeCount / $maxAllowed max pour ce jeu). Choisis un autre jeu ou retire des joueurs."
+            hostId?.let { id -> sendToPlayer(id, json.encodeToString(buildLobbyPayload(id, err))) }
+            return
+        }
         when (targetGame) {
             "poker" -> startPoker()
             "undercover" -> startUndercover()

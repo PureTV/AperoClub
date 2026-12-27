@@ -398,16 +398,19 @@ fun LobbyScreen(
                             val namesSuffix = if (players.isNotEmpty()) {
                                 " · " + players.take(3).joinToString(", ") { it.name }
                             } else ""
+                            val overLimit = players.size > maxPlayers
                             Text(
-                                text = if (selectedGameId == "drunkopoly") {
-                                    val label = if (players.size <= 1) "joueur connecté" else "joueurs connectés"
-                                    "${players.size} $label$namesSuffix"
-                                } else {
-                                    "${players.size} / $maxPlayers joueurs$namesSuffix"
+                                text = when {
+                                    overLimit -> "${players.size} joueurs (max $maxPlayers pour ce jeu)"
+                                    selectedGameId == "drunkopoly" -> {
+                                        val label = if (players.size <= 1) "joueur connecté" else "joueurs connectés"
+                                        "${players.size} $label$namesSuffix"
+                                    }
+                                    else -> "${players.size} / $maxPlayers joueurs$namesSuffix"
                                 },
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFFF3E7D2),
+                                color = if (overLimit) Color(0xFFFFB74D) else Color(0xFFF3E7D2),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
