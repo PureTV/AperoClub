@@ -254,8 +254,12 @@ function connectWs() {
   if (!wsWatchdogStarted) {
     wsWatchdogStarted = true;
     setInterval(() => {
-      if (ws && ws.readyState === WebSocket.OPEN && Date.now() - lastWsMsgAt > 30000) {
-        try { ws.close(); } catch {}
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        if (Date.now() - lastWsMsgAt > 30000) {
+          try { ws.close(); } catch {}
+        } else {
+          try { ws.send(JSON.stringify({ type: "ping" })); } catch {}
+        }
       }
     }, 10000);
   }
@@ -319,23 +323,41 @@ function connectWs() {
   };
 }
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) {
-    if (!ws || (ws.readyState !== WebSocket.OPEN && ws.readyState !== WebSocket.CONNECTING)) {
-      connectWs();
-    } else if (myPlayerId && ws.readyState === WebSocket.OPEN) {
-      const savedName = localStorage.getItem("partytv_name") || $("input-name")?.value?.trim();
-      send({
-        type: "join",
-        playerId: myPlayerId,
-        name: savedName || undefined,
-        color: selectedColor || undefined,
-        avatar: selectedAvatar || undefined,
-        selfieBase64: selfieBase64 || undefined
-      });
+let _screenWakeLock = null;
+async function requestScreenWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !document.hidden && !_screenWakeLock) {
+      _screenWakeLock = await navigator.wakeLock.request("screen");
+      _screenWakeLock.addEventListener("release", () => { _screenWakeLock = null; });
     }
+  } catch (_) {}
+}
+document.addEventListener("pointerdown", () => { requestScreenWakeLock(); }, { passive: true });
+
+function onPageWake() {
+  if (document.hidden) return;
+  requestScreenWakeLock();
+  if (!ws || (ws.readyState !== WebSocket.OPEN && ws.readyState !== WebSocket.CONNECTING)) {
+    connectWs();
+  } else if (ws.readyState === WebSocket.OPEN && Date.now() - lastWsMsgAt > 4000) {
+    try { ws.close(); } catch {}
+    connectWs();
+  } else if (myPlayerId && ws.readyState === WebSocket.OPEN) {
+    const savedName = localStorage.getItem("partytv_name") || $("input-name")?.value?.trim();
+    send({
+      type: "join",
+      playerId: myPlayerId,
+      name: savedName || undefined,
+      color: selectedColor || undefined,
+      avatar: selectedAvatar || undefined,
+      selfieBase64: selfieBase64 || undefined
+    });
   }
-});
+}
+
+document.addEventListener("visibilitychange", onPageWake);
+window.addEventListener("pageshow", onPageWake);
+window.addEventListener("online", onPageWake);
 
 // Fallback polling every 1.5s to guarantee phone UI stays synced even if WebSocket is throttled
 setInterval(async () => {

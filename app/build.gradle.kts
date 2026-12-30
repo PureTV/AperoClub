@@ -13,10 +13,10 @@ android {
 
     defaultConfig {
         applicationId = "com.partytv.app.v2"
-        minSdk = 24
+        minSdk = 22
         targetSdk = 34
-        versionCode = 21
-        versionName = "0.1.11"
+        versionCode = 22
+        versionName = "0.1.12"
     }
 
     val keystorePropsFile = rootProject.file("keystore.properties")
@@ -52,6 +52,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -75,6 +76,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
     implementation(platform("androidx.compose:compose-bom:2024.09.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")

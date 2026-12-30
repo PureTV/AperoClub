@@ -1583,7 +1583,7 @@ class PartyServer(private val context: Context) {
         sessions.remove(playerId)
         disconnectGraceJobs.remove(playerId)?.cancel()
         disconnectGraceJobs[playerId] = scope.launch {
-            delay(10_000)
+            delay(25_000)
             if (sessions.containsKey(playerId)) return@launch
             val current = _players.value.toMutableList()
             val idx = current.indexOfFirst { it.id == playerId }
@@ -2345,30 +2345,16 @@ class PartyServer(private val context: Context) {
     private fun broadcastMieuxAvantState() {
         val tvState = mieuxAvantEngine.getStateFor(null, includeSelfies = true)
         _mieuxAvantTvState.value = tvState
-        scope.launch {
-            val tvJson = json.encodeToString(tvState)
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(tvJson)) }
-            }
-            sessions.forEach { (pid, session) ->
-                val pJson = json.encodeToString(mieuxAvantEngine.getStateFor(pid, includeSelfies = false))
-                runCatching { session.send(Frame.Text(pJson)) }
-            }
+        broadcastToAllSessions(json.encodeToString(tvState)) { pid ->
+            json.encodeToString(mieuxAvantEngine.getStateFor(pid, includeSelfies = false))
         }
     }
 
     private fun broadcastBancalState(includeSelfies: Boolean = false) {
         val tvState = bancalEngine.getStateFor(null, includeSelfies = includeSelfies)
         _bancalTvState.value = tvState
-        scope.launch {
-            val tvJson = json.encodeToString(tvState)
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(tvJson)) }
-            }
-            sessions.forEach { (pid, session) ->
-                val pJson = json.encodeToString(bancalEngine.getStateFor(pid, includeSelfies = includeSelfies))
-                runCatching { session.send(Frame.Text(pJson)) }
-            }
+        broadcastToAllSessions(json.encodeToString(tvState)) { pid ->
+            json.encodeToString(bancalEngine.getStateFor(pid, includeSelfies = includeSelfies))
         }
     }
 
@@ -2391,15 +2377,8 @@ class PartyServer(private val context: Context) {
         if (_activeGameId.value == "casse_royal") {
             audioManager.setMusicMode(PartyAudioManager.MusicMode.CASSE_ROYAL, casseStage)
         }
-        scope.launch {
-            val tvJson = json.encodeToString(tvState)
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(tvJson)) }
-            }
-            sessions.forEach { (pid, session) ->
-                val pJson = json.encodeToString(casseRoyalEngine.getStateFor(pid))
-                runCatching { session.send(Frame.Text(pJson)) }
-            }
+        broadcastToAllSessions(json.encodeToString(tvState)) { pid ->
+            json.encodeToString(casseRoyalEngine.getStateFor(pid))
         }
     }
 
@@ -2418,15 +2397,8 @@ class PartyServer(private val context: Context) {
         if (_activeGameId.value == "undercover") {
             audioManager.setMusicMode(PartyAudioManager.MusicMode.UNDERCOVER, ucStage)
         }
-        scope.launch {
-            val tvJson = json.encodeToString(tvState)
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(tvJson)) }
-            }
-            sessions.forEach { (pid, session) ->
-                val pJson = json.encodeToString(undercoverEngine.getStateFor(pid))
-                runCatching { session.send(Frame.Text(pJson)) }
-            }
+        broadcastToAllSessions(json.encodeToString(tvState)) { pid ->
+            json.encodeToString(undercoverEngine.getStateFor(pid))
         }
     }
 
@@ -2443,32 +2415,14 @@ class PartyServer(private val context: Context) {
         if (_activeGameId.value == "poker") {
             audioManager.setMusicMode(PartyAudioManager.MusicMode.POKER, pokerStage)
         }
-        scope.launch {
-            val tvJson = json.encodeToString(tvState)
-            tvObservers.forEach { observer ->
-                runCatching { observer.send(Frame.Text(tvJson)) }
-            }
-            sessions.forEach { (pid, session) ->
-                val pJson = json.encodeToString(pokerEngine.getStateFor(pid))
-                runCatching { session.send(Frame.Text(pJson)) }
-            }
+        broadcastToAllSessions(json.encodeToString(tvState)) { pid ->
+            json.encodeToString(pokerEngine.getStateFor(pid))
         }
     }
 
     private fun broadcastGameState() {
         val stateJson = json.encodeToString(drunkopolyEngine.state.value)
-        scope.launch {
-            sessions.values.forEach { session ->
-                runCatching {
-                    session.send(Frame.Text(stateJson))
-                }
-            }
-            tvObservers.forEach { session ->
-                runCatching {
-                    session.send(Frame.Text(stateJson))
-                }
-            }
-        }
+        broadcastToAllSessions(stateJson) { stateJson }
     }
 
     private suspend fun sendToPlayer(playerId: String, payload: String) {
